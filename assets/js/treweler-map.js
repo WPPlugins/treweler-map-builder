@@ -2070,9 +2070,9 @@ jQuery.noConflict();
      */
 
     function init_map() {
-      let lat = $('#latitude').val().trim() != '' ? $('#latitude').val().trim() : '40.730610',
-          lng = $('#longitude').val().trim() != '' ? $('#longitude').val().trim() : '-73.935242',
-          zoom = $('#setZoom').val().trim() != '' ? $('#setZoom').val() : 5,
+      let lat = $('#latitude').val().trim() != '' ? $('#latitude').val().trim() : '0.1',
+          lng = $('#longitude').val().trim() != '' ? $('#longitude').val().trim() : '0.1',
+          zoom = $('#setZoom').val().trim() != '' ? $('#setZoom').val() : 0.00,
           minZ = parseFloat($('#setZoom_min_range').val()) != 0 ? parseFloat($('#setZoom_min_range').val()) : 0,
           maxZ = parseFloat($('#setZoom_max_range').val()) != 0 ? parseFloat($('#setZoom_max_range').val()) : 24,
           iniPitch = parseInt($initialPitch.val()) != 0 ? parseFloat($initialPitch.val()).toFixed(2) : 0,
@@ -2096,6 +2096,15 @@ jQuery.noConflict();
       }
 
       const projectionInput = document.getElementById('treweler_map_projection');
+
+      if (lng === '0') {
+        lng = 0.1;
+      }
+
+      if (lat === '0') {
+        lat = 0.1;
+      }
+
       TWER_MAPBOX.mapboxgl.accessToken = twer_ajax.api_key;
       TWER.map = new TWER_MAPBOX.mapboxgl.Map({
         container: 'map',

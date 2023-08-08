@@ -9,13 +9,16 @@
             {if !empty($field.label_inline)}
                 <label for="{$field.id}">{$field.label_inline}</label>
             {/if}
-
             {if in_array('multiple', $field.atts)}
-                <input type="hidden" name="{$field.name}" value="">
+                <input type="hidden" name="{$field.name}" value="" {' '|implode:$field.atts}>
                 {$field.name="`$field.name`[]"}
-                {html_select id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected multiple="multipe"}
+                {if in_array('disabled', $field.atts)}
+                    {html_options id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected disabled="disabled" multiple="multipe"}
+                {else}
+                {html_options id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected multiple="multipe"}
+                {/if}
             {else}
-                {html_select id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected}
+                {html_options id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected}
             {/if}
         {/if}
 
@@ -52,6 +55,8 @@
         {if 'textarea' === $field.type}
             <textarea class="{$field.class}" name="{$field.name}" id="{$field.id}" placeholder="{$field.placeholder}" {' '|implode:$field.atts}>{$field.value}</textarea>
         {/if}
+
+
 
         {if 'range' === $field.type}
             <input type="range" name="{$field.name}" id="{$field.id}" value="{$field.value}" class="custom-range {$field.class}" {' '|implode:$field.atts}>

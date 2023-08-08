@@ -28,30 +28,67 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
 
   protected $metabox = 'twer-templates';
 
-  protected function set_tabs() {
-    $this->tabs = [
-      'general'    => esc_html__( 'General', 'treweler' ),
-      'marker-styles' => esc_html__( 'Marker Styles', 'treweler' ),
-      'popup'         => esc_html__( 'Popup', 'treweler' ),
-      'label'         => esc_html__( 'Text Label', 'treweler' ),
-    ];
+  protected function setNestedTabs() {
     if ( ! empty( $this->get_all_custom_fields() ) ) {
-      $this->tabs['custom-fields'] = esc_html__( 'Custom Fields', 'treweler' );
+      $this->nestedTabs = [
+        'rootTab' => 'custom-fields',
+        'tabs'    => [
+          'popup-custom-fields'           => esc_html__( 'Popup', 'treweler' ),
+          'locator-preview-custom-fields' => esc_html__( 'Locator Preview', 'treweler' ),
+          'locator-custom-fields'         => esc_html__( 'Locator', 'treweler' )
+        ]
+      ];
     }
   }
 
-  protected function set_fields() {
-    $styles = $this->tabs_mapping( $this->get_styles_fields(), 'marker-styles' );
-    $popup = $this->tabs_mapping( $this->get_popup_fields(), 'popup' );
-    $general = $this->tabs_mapping( $this->get_general_fields(), 'general' );
-    $labels = $this->tabs_mapping( $this->get_label_fields(), 'label' );
-
-    $custom_fields = [];
+  protected function setNestedFields() {
+    $popupCustomFields = $locatorPreviewCustomFields = $locatorCustomFields = [];
     if ( ! empty( $this->get_all_custom_fields() ) ) {
-      $custom_fields = $this->tabs_mapping( $this->get_custom_fields(), 'custom-fields' );
-    }
+      $popupCustomFields = $this->tabs_mapping( $this->get_custom_fields(), 'popup-custom-fields' );
+      $locatorPreviewCustomFields = $this->tabs_mapping( $this->get_custom_fields( '_locator_preview' ), 'locator-preview-custom-fields' );
+      $locatorCustomFields = $this->tabs_mapping( $this->get_custom_fields( '_locator' ), 'locator-custom-fields' );
 
-    $this->fields = array_merge( $general, $styles, $popup, $labels, $custom_fields );
+
+      $this->nestedFields = array_merge( $popupCustomFields, $locatorPreviewCustomFields, $locatorCustomFields );
+    }
+  }
+
+  protected function set_tabs() {
+    $this->tabs = [
+      'general'       => esc_html__( 'General', 'treweler' ),
+      'marker-styles' => esc_html__( 'Marker Styles', 'treweler' ),
+      'popup-styles'  => esc_html__( 'Popup Styles', 'treweler' ),
+    ];
+
+    $this->tabs['custom-fields'] = esc_html__( 'Custom Fields', 'treweler' );
+    $this->tabs['text-label'] = esc_html__( 'Text Label', 'treweler' );
+  }
+
+  protected function set_fields() {
+    $general = $this->tabs_mapping( $this->get_general_fields(), 'general' );
+    $styles = $this->tabs_mapping( $this->get_styles_fields(), 'marker-styles' );
+    $popup = $this->tabs_mapping( $this->get_popup_fields(), 'popup-styles' );
+    $customFields = [];
+    if ( ! empty( $this->get_all_custom_fields() ) ) {
+      $customFields = $this->tabs_mapping( $this->get_custom_fields1(), 'custom-fields' );
+    } else {
+      $customFields = $this->tabs_mapping( $this->get_custom_fields_empty(), 'custom-fields' );
+    }
+    $labels = $this->tabs_mapping( $this->get_label_fields(), 'text-label' );
+
+    $this->fields = array_merge( $general, $styles, $popup, $labels, $customFields );
+  }
+
+  public function get_custom_fields_empty() {
+    return [
+      [
+        'type'  => 'message',
+        'name'  => 'message',
+        'label' => '',
+        'style' => 'style="padding: 26px 23px"',
+        'value' => esc_html__( 'No custom field created.', 'treweler' )
+      ],
+    ];
   }
 
   public function get_all_custom_fields() {
@@ -80,6 +117,14 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
 
         $tr_class = ! $hidden ? 'js-ui-slider-item' : 'js-hidden-item d-none';
         $disabled = ! $hidden ? '' : 'disabled';
+
+        $disableVisibilityField = '';
+
+        if ( $hidden ) {
+          $disableVisibilityField = 'disabled';
+        }
+
+
         switch ( $field_post_type ) {
           case 'separator' :
             $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : '';
@@ -91,6 +136,7 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
               'type'         => 'number',
               'append'       => 'px',
               'placeholder'  => '0',
+              'id'           => uniqid( 'separator-', true ),
               'group_class'  => [ 'col-130' ],
               'row_atts'     => 'data-id="' . $field_post_ID . '"',
               'atts'         => [ 'min="0"', 'step="1"', 'disabled' ],
@@ -99,42 +145,250 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
               'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
             ];
             break;
-          case 'text' :
+          case 'html' :
+            $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+            $html_default = isset( $default['html'] ) ? $default['html'] : '';
+            $value = [
+              [
+                'type'  => 'textarea',
+                'name'  => 'html',
+                'group_class'  => 'form-group col-auto',
+                'id'    => uniqid( 'html-', true ),
+                'atts'  => [ 'cols="60"', 'rows="13"', 'disabled' ],
+                'value' => $html_default
+              ],
+            ];
+
+            $current_custom_fields[] = [
+              'row_class'    => 'twer-tr-toggle twer-row js-twer-row ' . $tr_class,
+              'row_atts'     => 'data-id="' . $field_post_ID . '"',
+              'type'         => 'group',
+              'labelThClass' => 'flex-column align-items-baseline',
+              'name'         => $field_post_key,
+              'label'        => $field_post_title,
+              'group'        => $value,
+              'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
+            ];
+
+            break;
+          case 'multiselect' :
+            $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+            $multiselect_default = isset( $default['multiselect'] ) ? $default['multiselect'] : [];
+            $multiselect_default = explode( "\n", str_replace( "\r", "", $multiselect_default ) );
+
+            $selectedIds = [];
+            $verifiedSelected = [];
+            if ( is_array( $multiselect_default ) && ! empty( $multiselect_default ) ) {
+              foreach ( $multiselect_default as $idSelectValue => &$selectValue ) {
+                if ( empty( $selectValue ) ) {
+                  continue;
+                }
+
+                if ( $selectValue[0] === '"' && $selectValue[ strlen( $selectValue ) - 1 ] === '"' ) {
+                  $StrRepFirst = substr( $selectValue, 1 );
+                  $StrRepLast = substr( $StrRepFirst, 0, - 1 );
+                  $selectValue = $StrRepLast;
+                  $selectedIds[] = $idSelectValue;
+                }
+
+                $verifiedSelected[ $idSelectValue ] = $selectValue;
+              }
+              unset( $selectValue );
+            }
+
+
+            $value = [
+              [
+                'type'        => 'select',
+                'name'        => 'multiselect',
+                'id'          => uniqid( 'multiselect-', true ),
+                'class'       => [ 'js-field-multiselect' ],
+                'atts'        => [ 'multiple', 'disabled' ],
+                'group_class' => 'form-group col-441',
+                'options'     => $verifiedSelected,
+                'selected'    => $selectedIds
+              ],
+            ];
+            $current_custom_fields[] = [
+              'row_class'    => 'twer-tr-toggle twer-row js-twer-row ' . $tr_class,
+              'row_atts'     => 'data-id="' . $field_post_ID . '"',
+              'type'         => 'group',
+              'name'         => $field_post_key,
+              'label'        => $field_post_title,
+              'group'        => $value,
+              'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
+            ];
+            break;
+          case 'line' :
+            $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+            $margin_top_default = isset( $default['margin_top'] ) ? $default['margin_top'] : '';
+            $margin_bottom_default = isset( $default['margin_bottom'] ) ? $default['margin_bottom'] : '';
+            $value = [
+              [
+                'type'         => 'number',
+                'name'         => 'margin_top',
+                'placeholder'  => '14',
+                'append'       => 'px',
+                'id'           => uniqid( 'line-margin-top', true ),
+                'label_inline' => esc_html__( 'Top', 'treweler' ),
+                'atts'         => [ 'step="1"', 'disabled' ],
+                'value'        => $margin_top_default
+              ],
+              [
+                'type'         => 'number',
+                'name'         => 'margin_bottom',
+                'placeholder'  => '14',
+                'append'       => 'px',
+                'id'           => uniqid( 'line-margin-bottom', true ),
+                'label_inline' => esc_html__( 'Bottom', 'treweler' ),
+                'atts'         => [ 'step="1"', 'disabled' ],
+                'value'        => $margin_bottom_default
+              ],
+            ];
+
+            $current_custom_fields[] = [
+              'row_class'    => 'twer-tr-toggle twer-row js-twer-row ' . $tr_class,
+              'row_atts'     => 'data-id="' . $field_post_ID . '"',
+              'type'         => 'group',
+              'name'         => $field_post_key,
+              'label'        => $field_post_title,
+              'group'        => $value,
+              'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
+            ];
+
+            break;
+          case 'number' :
+            $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+            $number_default = isset( $default['number'] ) ? $default['number'] : '';
+            $value = [
+              [
+                'type'  => 'text',
+                'name'  => 'number',
+                'id'    => uniqid( 'number-', true ),
+                'atts'  => [ 'step="any"', 'disabled' ],
+                'value' => $number_default
+              ],
+            ];
+
+            $current_custom_fields[] = [
+              'row_class'    => 'twer-tr-toggle twer-row js-twer-row ' . $tr_class,
+              'row_atts'     => 'data-id="' . $field_post_ID . '"',
+              'type'         => 'group',
+              'name'         => $field_post_key,
+              'label'        => $field_post_title,
+              'group'        => $value,
+              'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
+            ];
+
+            break;
+          case 'category' :
             $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : '';
+            if ( is_array( $default ) ) {
+              $default = isset( $default['style'] ) ? $default['style'] : '';
+            }
             $current_custom_fields[] = [
               'row_class'    => 'twer-tr-toggle twer-row js-twer-row ' . $tr_class,
               'label'        => $field_post_title,
               'row_atts'     => 'data-id="' . $field_post_ID . '"',
-              'type'         => 'text',
-              'group_class'  => [ 'col-330' ],
-              'atts'         => [ 'disabled' ],
+              'type'         => 'textarea',
+              'labelThClass' => '',
+              'group_class'  => 'form-group col-200',
+              'id'    => uniqid( 'category-', true ),
+              'atts'         => [ 'cols="60"', 'rows="4"', 'disabled' ],
               'name'         => $field_post_key,
               'value'        => $default,
+              'class'        => 'hide-field',
               'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
             ];
+            break;
+          case 'text' :
+            $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : '';
+            $showAsMarkerTitle = false;
+            if ( is_array( $default ) ) {
+
+              $showAsMarkerTitle = isset( $default['showTitle'] ) ? $default['showTitle'] : '';
+              $showAsMarkerTitle = is_array( $showAsMarkerTitle ) ? reset( $showAsMarkerTitle ) : $showAsMarkerTitle;
+
+              $default = isset( $default['text'] ) ? $default['text'] : '';
+
+
+            }
+
+
+            $current_custom_fields[] = [
+              'row_class'    => 'twer-tr-toggle twer-row js-twer-row ' . $tr_class,
+              'label'        => $field_post_title,
+              'row_atts'     => 'data-id="' . $field_post_ID . '"',
+              'type'         => 'textarea',
+              'labelThClass' => $showAsMarkerTitle ? '' : 'flex-column align-items-start',
+              'group_class'  => $showAsMarkerTitle ? 'form-group col-200' : 'form-group col-auto',
+              'id'    => uniqid( 'text-', true ),
+              'atts'         => [ 'cols="60"', 'rows="4"', 'disabled' ],
+              'name'         => $field_post_key,
+              'value'        => $default,
+              'class'        => $showAsMarkerTitle ? 'hide-field' : 'form-control form-control-sm',
+              'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
+            ];
+            break;
+          case 'true_false' :
+            $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+            $true_false_default = isset( $default['true_false'] ) ? $default['true_false'] : [];
+            $true_false_default = is_array( $true_false_default ) ? reset( $true_false_default ) : $true_false_default;
+
+
+            $current_custom_fields[] = [
+              'row_class'    => 'twer-tr-toggle twer-row js-twer-row ' . $tr_class,
+              'row_atts'     => 'data-id="' . $field_post_ID . '"',
+              'type'         => 'group',
+              'name'         => $field_post_key,
+              'label'        => $field_post_title,
+              'group'        => [
+                [
+                  'type'    => 'checkbox',
+                  'name'    => 'target',
+                  'id'    => uniqid( 'true-false-', true ),
+                  'atts'    => [ 'disabled' ],
+                  'checked' => $true_false_default
+                ]
+              ],
+              'row_controls' => '<a href="#" class="js-twer-ui-del-tr twer-ui-del-tr"></a> <a href="#" class="js-twer-ui-sort-tr twer-ui-sort-tr"></a>'
+            ];
+
             break;
           case 'email' :
           case 'link' :
           case 'phone' :
+          case 'button' :
+
             $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
 
             $text_placeholder = esc_html__( 'URL', 'treweler' );
             $stype = '';
+            $fieldType = '';
+            $urlKey = '';
+            $targetKey = 'target';
             if ( $field_post_type === 'email' ) {
-              $stype = 'email';
+              $stype = $fieldType = $urlKey = 'email';
               $text_placeholder = esc_html__( 'Email', 'treweler' );
             } elseif ( $field_post_type === 'phone' ) {
-              $stype = 'tel';
+              $stype = $fieldType = $urlKey = 'tel';
               $text_placeholder = esc_html__( 'Phone Number', 'treweler' );
             } elseif ( $field_post_type === 'link' ) {
-              $stype = 'url';
+              $stype = $fieldType = $urlKey = 'url';
+            } elseif ( $field_post_type === 'button' ) {
+              $stype = 'btn';
+              $urlKey = 'btn_url';
+              $targetKey = 'btn_target';
+              $fieldType = 'url';
             }
+
+
             $key_default = $stype . '_label';
 
 
             $text_default = isset( $default[ $key_default ] ) ? $default[ $key_default ] : '';
-            $url_default = isset( $default[ $stype ] ) ? $default[ $stype ] : '';
-            $target_default = isset( $default['target'] ) ? $default['target'] : [];
+            $url_default = isset( $default[ $urlKey ] ) ? $default[ $urlKey ] : '';
+            $target_default = isset( $default[ $targetKey ] ) ? $default[ $targetKey ] : [];
             $target_default = is_array( $target_default ) ? reset( $target_default ) : $target_default;
 
             $value = [
@@ -143,13 +397,15 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
                 'name'        => 'text',
                 'placeholder' => esc_html__( 'Text', 'treweler' ),
                 'atts'        => [ 'disabled' ],
+                'id'    => uniqid( 'group-', true ),
                 'value'       => $text_default
               ],
               [
-                'type'        => $stype,
+                'type'        => $fieldType,
                 'name'        => 'url',
                 'placeholder' => $text_placeholder,
                 'atts'        => [ 'disabled' ],
+                'id'    => uniqid( 'group-', true ),
                 'value'       => $url_default
               ],
             ];
@@ -159,6 +415,16 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
               $value[] = [
                 'type'         => 'checkbox',
                 'name'         => 'target',
+                'atts'         => [ 'disabled' ],
+                'id'    => uniqid( 'group-', true ),
+                'label_inline' => esc_html__( 'Open in new tab', 'treweler' ),
+                'checked'      => $target_default
+              ];
+            } elseif ( $field_post_type === 'button' ) {
+              $value[] = [
+                'type'         => 'checkbox',
+                'name'         => 'btn_target',
+                'id'    => uniqid( 'group-', true ),
                 'atts'         => [ 'disabled' ],
                 'label_inline' => esc_html__( 'Open in new tab', 'treweler' ),
                 'checked'      => $target_default
@@ -182,13 +448,26 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
     return $current_custom_fields;
   }
 
-  public function get_custom_fields() {
+  public function get_custom_fields1() {
+    return [
+      [
+        'type'        => 'checkbox',
+        'name'        => 'popup_show',
+        'group_class' => 'form-group col-auto',
+        'label'       => esc_html__( 'Show popup', 'treweler' ),
+        'checked'     => false
+      ],
+    ];
+  }
+
+  public function get_custom_fields( $customFieldsListNamePostfix = '' ) {
     $meta_data = twer_get_data();
     $prefix = '_treweler_';
 
 
     // Get saved custom fields
-    $current_custom_fields_ids = isset( $meta_data->custom_fields_list ) ? $meta_data->custom_fields_list : '';
+    $customFieldsListName = 'custom_fields_list' . $customFieldsListNamePostfix;
+    $current_custom_fields_ids = isset( $meta_data->$customFieldsListName ) ? $meta_data->$customFieldsListName : '';
 
     // Get all includes/saved custom fields and save it to array
     $includes_custom_fields_posts = ! empty( $current_custom_fields_ids ) ? get_posts( [
@@ -200,47 +479,25 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
 
     $fields_custom = array_merge(
       [
+
+        [
+          'row_class'   => 'twer-tr-toggle twer-row js-twer-row',
+          'type'        => 'checkbox',
+          'name'        => 'custom_field_show' . $customFieldsListNamePostfix,
+          'group_class' => 'form-group col-auto',
+          'id'    => uniqid( 'show-custom-fields-' ),
+          'label'       => esc_html__( 'Show Custom Fields', 'treweler' ),
+          'checked'     => false
+        ],
         [
           'row_class' => 'twer-tr-toggle twer-row js-twer-row d-none',
           'label'     => esc_html__( 'Custom Fields', 'treweler' ),
           'type'      => 'text',
           'atts'      => [ 'hidden' ],
+          'id'    => uniqid( 'custom-fields-list-' ),
           'class'     => [ 'js-twer-custom-fields-list' ],
-          'name'      => 'custom_fields_list',
+          'name'      => 'custom_fields_list' . $customFieldsListNamePostfix,
           'value'     => '',
-        ],
-        [
-          'row_class'   => 'twer-tr-toggle twer-row js-twer-row',
-          'type'        => 'checkbox',
-          'name'        => 'custom_field_show',
-          'group_class' => 'form-group col-auto',
-          'label'       => esc_html__( 'Show Custom Fields', 'treweler' ),
-          'checked'     => false
-        ],
-
-        [
-          'row_class' => 'twer-tr-toggle twer-row js-twer-row',
-          'type'      => 'group',
-          'name'      => 'custom_fields_font',
-          'label'     => esc_html__( 'Font Style', 'treweler' ),
-          'group'     => [
-            [
-              'type'        => 'number',
-              'append'      => 'px',
-              'group_class' => [ 'col-130' ],
-              'name'        => 'size',
-              'atts'        => [ 'min="0"', 'step="1"' ],
-              'value'       => '',
-              'placeholder' => '13'
-            ],
-            [
-              'type'        => 'select',
-              'name'        => 'weight',
-              'group_class' => [ 'col-200' ],
-              'options'     => $this->font_weight_options,
-              'selected'    => '400'
-            ],
-          ]
         ],
       ],
       $this->fill_custom_fields( $includes_custom_fields_posts, $prefix, $meta_data ),
@@ -284,13 +541,15 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
           'type'        => 'select',
           'name'        => 'list',
           'group_class' => [ 'col-200' ],
-          'id'          => 'treweler-custom-field-add',
+          'id'    => uniqid( 'all-custom-fields-' ),
+          'class'       => [ 'js-custom-fields-list' ],
           'options'     => $select_fields,
           'selected'    => 'none',
         ],
         [
           'type'         => 'button',
           'name'         => 'add',
+          'id'    => uniqid( 'add-new-custom-field-' ),
           'group_class'  => 'form-group col-auto',
           'class'        => [ 'js-add-custom-field' ],
           'label_inline' => __( 'Add Field', 'treweler' )
@@ -299,6 +558,19 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
     ];
 
     return $fields_custom;
+  }
+
+
+  public function getLocatorFields() {
+    return [
+      [
+        'type'        => 'checkbox',
+        'name'        => 'some_field',
+        'group_class' => 'form-group col-auto',
+        'label'       => esc_html__( 'Some Control 2', 'treweler' ),
+        'checked'     => false
+      ],
+    ];
   }
 
   public function get_styles_fields() {
@@ -683,94 +955,6 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
         'checked'     => false
       ],
       [
-        'type'  => 'group',
-        'name'  => 'popup_heading',
-        'label' => esc_html__( 'Heading', 'treweler' ),
-        'group' => [
-          [
-            'type'        => 'text',
-            'group_class' => [ 'col-260' ],
-            'name'        => 'text',
-            'value'       => '',
-          ],
-          [
-            'type'        => 'number',
-            'name'        => 'size',
-            'atts'        => [ 'min="0"', 'step="1"' ],
-            'append'      => 'px',
-            'placeholder' => '16',
-            'group_class' => [ 'col-130' ],
-            'value'       => ''
-          ],
-          [
-            'type'        => 'select',
-            'name'        => 'weight',
-            'group_class' => [ 'col-200' ],
-            'options'     => $this->font_weight_options,
-            'selected'    => '400'
-          ],
-        ]
-      ],
-      [
-        'type'  => 'group',
-        'name'  => 'popup_subheading',
-        'label' => esc_html__( 'Subheading', 'treweler' ),
-        'group' => [
-          [
-            'type'        => 'text',
-            'group_class' => [ 'col-260' ],
-            'name'        => 'text',
-            'value'       => '',
-          ],
-          [
-            'type'        => 'number',
-            'name'        => 'size',
-            'atts'        => [ 'min="0"', 'step="1"' ],
-            'append'      => 'px',
-            'placeholder' => '13',
-            'group_class' => [ 'col-130' ],
-            'value'       => ''
-          ],
-          [
-            'type'        => 'select',
-            'name'        => 'weight',
-            'group_class' => [ 'col-200' ],
-            'options'     => $this->font_weight_options,
-            'selected'    => '400'
-          ],
-        ]
-      ],
-      [
-        'type'  => 'group',
-        'name'  => 'popup_description',
-        'label' => esc_html__( 'Description', 'treweler' ),
-        'group' => [
-          [
-            'type'        => 'textarea',
-            'group_class' => [ 'col-260' ],
-            'name'        => 'text',
-            'atts'        => [ 'cols="30"', 'rows="6" ' ],
-            'value'       => '',
-          ],
-          [
-            'type'        => 'number',
-            'name'        => 'size',
-            'atts'        => [ 'min="0"', 'step="1"' ],
-            'append'      => 'px',
-            'placeholder' => '13',
-            'group_class' => [ 'col-130' ],
-            'value'       => ''
-          ],
-          [
-            'type'        => 'select',
-            'name'        => 'weight',
-            'group_class' => [ 'col-200' ],
-            'options'     => $this->font_weight_options,
-            'selected'    => '400'
-          ],
-        ]
-      ],
-      [
         'type'        => 'gallery',
         'name'        => 'popup_gallery',
         'group_class' => 'form-group col-auto',
@@ -805,50 +989,6 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
         'label'       => esc_html__( 'Image width', 'treweler' ),
 
         'value' => ''
-      ],
-      [
-        'type'  => 'group',
-        'name'  => 'popup_button',
-        'label' => esc_html__( 'Button', 'treweler' ),
-        'group' => [
-          [
-            'type'         => 'text',
-            'name'         => 'text',
-            'label_inline' => esc_html__( 'Text', 'treweler' ),
-            'value'        => '',
-          ],
-          [
-            'type'         => 'url',
-            'name'         => 'url',
-            'label_inline' => esc_html__( 'URL', 'treweler' ),
-            'value'        => '',
-          ],
-          [
-            'type'         => 'colorpicker',
-            'name'         => 'color',
-            'group_class'  => 'form-group col-auto d-flex flex-column',
-            'label_inline' => esc_html__( 'Color', 'treweler' ),
-            'value'        => '#4a7805'
-          ],
-          [
-            'type'         => 'checkbox',
-            'name'         => 'target',
-            'group_class'  => 'form-group col-auto',
-            'label_inline' => esc_html__( 'Open in new tab', 'treweler' ),
-            'class'        => [ 'twer-switcher--vertical' ],
-            'checked'      => false
-          ],
-        ]
-      ],
-      [
-        'type'     => 'select',
-        'name'     => 'popup_content_align',
-        'label'    => esc_html__( 'Content align', 'treweler' ),
-        'options'  => [
-          'left'   => esc_html__( 'Left', 'treweler' ),
-          'center' => esc_html__( 'Center', 'treweler' ),
-        ],
-        'selected' => 'left'
       ],
       [
         'type'  => 'group',
@@ -920,6 +1060,30 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
           ],
         ]
       ],
+
+      [
+        'type'  => 'group',
+        'name'  => 'popup_close_button',
+        'label' => esc_html__( 'Show Close Icon', 'treweler' ),
+        'group' => [
+          [
+            'type'         => 'checkbox',
+            'name'         => 'show',
+            'group_class'  => 'form-group col-auto',
+            'checked'      => false
+          ],
+          [
+            'type'         => 'select',
+            'name'         => 'style',
+            'group_class'  => ['col-153'],
+            'options'      => [
+              'dark'       => esc_html__( 'Dark', 'treweler' ),
+              'light'       => esc_html__( 'Light', 'treweler' ),
+            ],
+            'selected'     => 'dark'
+          ],
+        ]
+      ],
     ];
   }
 
@@ -938,7 +1102,104 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
         'group_class' => 'form-group col-auto',
         'label'       => esc_html__( 'Center On Click', 'treweler' ),
         'checked'     => true
-      ]
+      ],
+      [
+        'type'        => 'checkbox',
+        'name'        => 'marker_hide_in_locator',
+        'group_class' => 'form-group col-auto',
+        'label'       => esc_html__( 'Hide in Locator', 'treweler' ),
+        'checked'     => false
+      ],
+      [
+        'type'        => 'checkbox',
+        'name'        => 'marker_ignore_filters',
+        'group_class' => 'form-group col-auto',
+        'label'       => esc_html__( 'Ignore Filters', 'treweler' ),
+        'checked'     => false
+      ],
+      [
+        'type'        => 'checkbox',
+        'name'        => 'marker_ignore_radius_filter',
+        'group_class' => 'form-group col-auto',
+        'label'       => esc_html__( 'Ignore Radius Filter', 'treweler' ),
+        'checked'     => false
+      ],
+      [
+        'type'  => 'group',
+        'name'  => 'marker_click_offset',
+        'label' => esc_html__( 'Marker Offset', 'treweler' ),
+        'group' => [
+          [
+            'type'         => 'number',
+            'name'         => 'top',
+            'atts'         => [ 'min="0"', 'step="1"' ],
+            'append'       => 'px',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '0',
+            'label_inline' => esc_html__( 'Top', 'treweler' ),
+            'value'        => ''
+          ],
+          [
+            'type'         => 'number',
+            'name'         => 'bottom',
+            'atts'         => [ 'min="0"', 'step="1"' ],
+            'append'       => 'px',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '0',
+            'label_inline' => esc_html__( 'Bottom', 'treweler' ),
+            'value'        => ''
+          ],
+          [
+            'type'         => 'number',
+            'name'         => 'left',
+            'atts'         => [ 'min="0"', 'step="1"' ],
+            'append'       => 'px',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '0',
+            'label_inline' => esc_html__( 'Left', 'treweler' ),
+            'value'        => ''
+          ],
+          [
+            'type'         => 'number',
+            'name'         => 'right',
+            'atts'         => [ 'min="0"', 'step="1"' ],
+            'append'       => 'px',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '0',
+            'label_inline' => esc_html__( 'Right', 'treweler' ),
+            'value'        => ''
+          ],
+        ]
+      ],
+      [
+        'type'        => 'checkbox',
+        'name'        => 'marker_open_link_by_click',
+        'label'       => esc_html__( 'Open Link On Click', 'treweler' ),
+        'checked'     => false,
+        'row_class'   => 'twer-tr-toggle twer-row js-twer-row',
+        'group_class' => 'form-group col-auto',
+      ],
+      [
+        'type'   => 'group',
+        'name'  => 'marker_link',
+        'label'  => esc_html__( 'Link', 'treweler' ),
+        'group'  => [
+          [
+            'type'        => 'url',
+            'name'        => 'url',
+            'placeholder' => esc_html__( 'URL', 'treweler' ),
+            'value'       => '',
+          ],
+          [
+            'type'         => 'checkbox',
+            'name'         => 'target',
+            'group_class'  => 'form-group col-auto',
+            'label_inline' => esc_html__( 'Open in new tab', 'treweler' ),
+            'checked'      => false
+          ],
+        ],
+        'toggle-row' => [ 'related' => 'marker_open_link_by_click', 'value' => true ]
+      ],
     ];
   }
 
@@ -960,11 +1221,11 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
         'value'       => ''
       ],
       [
-        'row_class'    => 'twer-tr-toggle twer-row js-twer-row',
+        'row_class'   => 'twer-tr-toggle twer-row js-twer-row',
         'type'        => 'checkbox',
         'name'        => 'label_has_bg',
         'group_class' => 'form-group col-auto',
-        'id' => 'treweler-label-has-bg',
+        'id'          => 'treweler-label-has-bg',
         'label'       => esc_html__( 'Show Background', 'treweler' ),
         'checked'     => true,
       ],
@@ -976,21 +1237,21 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
         'placeholder' => '0',
         'label'       => esc_html__( 'Corner Radius', 'treweler' ),
         'value'       => '',
-        'toggle-row' => [ 'related' => 'treweler-label-has-bg', 'value' => true ]
+        'toggle-row'  => [ 'related' => 'treweler-label-has-bg', 'value' => true ]
       ],
       [
-        'type'  => 'group',
-        'name'  => 'label_padding',
-        'label' => esc_html__( 'Text Padding', 'treweler' ),
+        'type'       => 'group',
+        'name'       => 'label_padding',
+        'label'      => esc_html__( 'Text Padding', 'treweler' ),
         'toggle-row' => [ 'related' => 'treweler-label-has-bg', 'value' => true ],
-        'group' => [
+        'group'      => [
           [
             'type'         => 'number',
             'name'         => 'top',
             'atts'         => [ 'min="0"', 'step="1"' ],
             'append'       => 'px',
-            'group_class' => [ 'col-130' ],
-            'placeholder' => '8',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '8',
             'label_inline' => esc_html__( 'Top', 'treweler' ),
             'value'        => ''
           ],
@@ -999,8 +1260,8 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
             'name'         => 'bottom',
             'atts'         => [ 'min="0"', 'step="1"' ],
             'append'       => 'px',
-            'group_class' => [ 'col-130' ],
-            'placeholder' => '6',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '6',
             'label_inline' => esc_html__( 'Bottom', 'treweler' ),
             'value'        => ''
           ],
@@ -1009,8 +1270,8 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
             'name'         => 'left',
             'atts'         => [ 'min="0"', 'step="1"' ],
             'append'       => 'px',
-            'group_class' => [ 'col-130' ],
-            'placeholder' => '17',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '17',
             'label_inline' => esc_html__( 'Left', 'treweler' ),
             'value'        => ''
           ],
@@ -1019,8 +1280,8 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
             'name'         => 'right',
             'atts'         => [ 'min="0"', 'step="1"' ],
             'append'       => 'px',
-            'group_class' => [ 'col-130' ],
-            'placeholder' => '17',
+            'group_class'  => [ 'col-130' ],
+            'placeholder'  => '17',
             'label_inline' => esc_html__( 'Right', 'treweler' ),
             'value'        => ''
           ],
@@ -1100,6 +1361,7 @@ class TWER_Meta_Box_Templates_Details extends TWER_Meta_Boxes {
     parent::__construct();
 
     add_filter( $this->metabox . '_assign_fields', [ $this, 'sort_tab_fields' ], 10, 2 );
+    add_filter( $this->metabox . '_assign_nestedFields', [ $this, 'sort_tab_fields' ], 11, 2 );
   }
 
 

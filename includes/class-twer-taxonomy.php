@@ -34,7 +34,11 @@ class TWER_Taxonomy {
 
 			$taxonomy     = 'map-category';
 			$map_taxonomy = get_taxonomy( $taxonomy );
-			$selected     = isset( $_REQUEST[ $taxonomy ] ) ? (string) $_REQUEST[ $taxonomy ] : '' ;
+			$selected     = '';
+
+			if ( isset( $_REQUEST[ $taxonomy ] ) ) {
+				$selected = $_REQUEST[ $taxonomy ]; //in case the current page is already filtered
+			}
 
 			wp_dropdown_categories( array(
 				'show_option_all' => esc_html__( "Show All {$map_taxonomy->label}", 'treweler' ),
@@ -53,7 +57,7 @@ class TWER_Taxonomy {
 	public static function dropdown_filter_taxonomy_query( $query ) {
 		global $pagenow;
 		global $typenow;
-		if ( $pagenow == 'edit.php' ) {
+		if ( $pagenow == 'edit.php' && $typenow !== 'ubicaciones'  ) {
 			$filters = get_object_taxonomies( $typenow );
 			foreach ( $filters as $tax_slug ) {
 				$var = &$query->query_vars[ $tax_slug ];

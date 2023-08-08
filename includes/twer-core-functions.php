@@ -11,6 +11,1084 @@ if ( ! defined( 'ABSPATH' ) ) {
   exit;
 }
 
+// Include core functions (available in both admin and frontend).
+require TWER_ABSPATH . 'includes/twer-conditional-functions.php';
+
+function twerGetTemplateIdForPost( int $postId = null ): int {
+  global $post;
+  $postId = $postId ?? $post->ID;
+
+  $templateId = get_post_meta( $postId, '_treweler_templates', true );
+
+  return $templateId === 'none' ? 0 : (int) $templateId;
+}
+
+function twerIsPostTemplateApplied( int $postId = null ): string {
+  global $post;
+  $postId = $postId ?? $post->ID;
+
+  $templateId = twerGetTemplateIdForPost( $postId );
+
+  return empty( $templateId ) || 'publish' !== get_post_status( $templateId ) ? 'no' : 'yes';
+}
+
+function twerGetUniqueCustomFieldsIds( $postId, $ignoreNotEditableFields = true ) {
+  if ( 'none' === $postId || empty( $postId ) || 'publish' !== get_post_status( $postId ) ) {
+    return false;
+  }
+
+  $customFieldsPositions = [ 'popup', 'locator_preview', 'locator' ];
+  $templateCustomFieldsIds = [];
+  foreach ( $customFieldsPositions as $customFieldsListNamePostfix1 ) {
+    $prefix1 = '';
+    if ( $customFieldsListNamePostfix1 !== 'popup' ) {
+      $prefix1 = '_' . $customFieldsListNamePostfix1;
+    }
+
+    $meta = get_post_meta( $postId, '_treweler_custom_fields_list' . $prefix1, true );
+    $customFieldsIds = ! empty( $meta ) ? array_map( 'intval', explode( ',', $meta ) ) : [];
+
+    if ( ! empty( $customFieldsIds ) ) {
+      foreach ( $customFieldsIds as $customFieldId ) {
+
+        if ( $ignoreNotEditableFields && ( 'category' === twerGetCustomFieldType( $customFieldId ) || 'yes' === twerIsCustomFieldTextShowAsTitle( $customFieldId ) ) ) {
+          continue;
+        }
+        $templateCustomFieldsIds[] = $customFieldId;
+      }
+    }
+  }
+
+  return array_values( array_unique( $templateCustomFieldsIds, SORT_NUMERIC ) );
+}
+
+
+function template_locks( $current_template, $field, $lock_meta ) {
+    if(TWER_IS_FREE) return;
+    ?>
+    <div class="twer-defaults js-twer-defaults <?php echo $current_template === 'none' || 'publish' !== get_post_status( $current_template ) ? 'd-none' : ''; ?>" style="right:0;">
+      <?php
+      if ( $field['type'] === 'group' || $field['type'] === 'group_simple' ) {
+        foreach ( $field['value'] as $group_field ) {
+          $lock_input = '<input type="hidden" name="%s" value="%s">';
+          $lock_link = '<a href="#" class="twer-lock js-twer-lock-default %s" title="">%s</a>';
+
+          $lock_name = strpos( $group_field['name'], '_treweler_' ) !== false ? $group_field['name'] . '_lock' : $field['name'] . '_' . $group_field['name'] . '_lock';
+          $lock_meta_name = str_replace( '_treweler_', '', $lock_name );
+
+          if ( $current_template === 'none' ) {
+            $lock_value = 'open';
+          } else {
+            $lock_value = isset( $lock_meta->$lock_meta_name ) ? $lock_meta->$lock_meta_name : 'close';
+          }
+
+          $lock_input = sprintf( $lock_input, $lock_name, $lock_value );
+          echo sprintf( $lock_link, 'twer-lock--' . $lock_value, $lock_input );
+        }
+      } else {
+        $lock_input = '<input type="hidden" name="%s" value="%s">';
+        $lock_link = '<a href="#" class="twer-lock js-twer-lock-default %s" title="">%s</a>';
+        $lock_name = $field['name'] . '_lock';
+        $lock_meta_name = str_replace( '_treweler_', '', $lock_name );
+
+        if ( $current_template === 'none' ) {
+          $lock_value = 'open';
+        } else {
+          $lock_value = isset( $lock_meta->$lock_meta_name ) ? $lock_meta->$lock_meta_name : 'close'; // $lock_meta->$lock_meta_name; //
+        }
+
+        $lock_input = sprintf( $lock_input, $lock_name, $lock_value );
+        echo sprintf( $lock_link, 'twer-lock--' . $lock_value, $lock_input );
+      } ?>
+    </div>
+  <?php
+}
+
+function template_meta_diff( $data ) {
+  $new_data = [];
+  foreach ( $data as $data_key => $data_item ) {
+    switch ( $data_key ) {
+      case 'label_marker_hide' :
+        $new_data['marker_hide'] = $data_item;
+        break;
+      case 'label_weight' :
+        $new_data['label_font_weight'] = $data_item;
+        break;
+      case 'label_size' :
+        $new_data['label_font_size'] = $data_item;
+        break;
+      case 'label_color' :
+        $new_data['label_font_color'] = $data_item;
+        break;
+      case 'label_enable' :
+        $new_data['marker_enable_labels'] = $data_item;
+        break;
+      case 'popup_open_on' :
+        $new_data['popup_open_group']['open_on'] = $data_item['action'];
+        $new_data['popup_open_group']['open_default'] = $data_item['default'];
+        break;
+      case 'popup_gallery' :
+        $new_data['popup_image'] = $data_item;
+        break;
+      case 'popup_gallery_position' :
+        $new_data['popup_image_position'] = $data_item;
+        break;
+      case 'popup_gallery_width' :
+        $new_data['popup_image_width'] = $data_item;
+        break;
+      case 'point_color' :
+        $new_data['marker_color'] = $data_item;
+        break;
+      case 'point_halo_color' :
+        $new_data['marker_halo_color'] = $data_item;
+        break;
+      case 'dot_icon_show' :
+        $new_data['picker_dot'] = $data_item;
+        break;
+      case 'dot_icon' :
+        $new_data['dot_icon_color'] = $data_item['color'];
+        $new_data['dot_icon_size'] = $data_item['size'];
+        break;
+      case 'dot' :
+        $new_data['marker_dotcenter_color'] = $data_item['color'];
+        $new_data['marker_size'] = $data_item['size'];
+        break;
+      case 'dot_border' :
+        $new_data['marker_border_color'] = $data_item['color'];
+        $new_data['marker_border_width'] = $data_item['size'];
+        break;
+      case 'dot_corner_radius' :
+        $new_data['marker_corner_radius'] = $data_item['size'];
+        $new_data['marker_corner_radius_units'] = $data_item['units'];
+        break;
+      case 'balloon_icon_show' :
+        $new_data['picker'] = $data_item;
+        break;
+      case 'balloon_icon' :
+        $new_data['balloon_icon_color'] = $data_item['color'];
+        $new_data['balloon_icon_size'] = $data_item['size'];
+        break;
+      case 'balloon' :
+        $new_data['marker_color_balloon'] = $data_item['color'];
+        $new_data['marker_size_balloon'] = $data_item['size'];
+        break;
+      case 'balloon_border' :
+        $new_data['marker_border_color_balloon'] = $data_item['color'];
+        $new_data['marker_border_width_balloon'] = $data_item['size'];
+        break;
+      case 'balloon_dot' :
+        $new_data['marker_dot_color'] = $data_item['color'];
+        $new_data['marker_dot_size'] = $data_item['size'];
+        break;
+      case 'triangle_color' :
+        $new_data['marker_color_triangle'] = $data_item;
+        break;
+      case 'triangle_width' :
+        $new_data['marker_width_triangle'] = $data_item;
+        break;
+      case 'triangle_height' :
+        $new_data['marker_height_triangle'] = $data_item;
+        break;
+      case 'custom_marker_img' :
+        $new_data['thumbnail_id'] = $data_item;
+        break;
+      case 'custom_marker_position' :
+        $new_data['marker_position'] = $data_item;
+        break;
+      case 'custom_marker_size' :
+        $new_data['marker_img_size'] = $data_item;
+        break;
+      case 'custom_marker_cursor' :
+        $new_data['marker_cursor'] = $data_item;
+        break;
+      case 'point_halo_opacity' :
+        $new_data['marker_halo_opacity'] = $data_item;
+        break;
+      default :
+        $new_data[ $data_key ] = $data_item;
+        break;
+    }
+  }
+
+  return (object) $new_data;
+}
+
+function template_apply( $fields, $meta_data, $template_data, $params = [] ) {
+  if ( TWER_IS_FREE ) {
+    return $fields;
+  }
+
+  $current_template = isset( $meta_data->templates ) ? $meta_data->templates : 'none';
+
+  if ( 'none' !== $current_template ) {
+    if ( 'publish' === get_post_status( $current_template ) ) {
+      foreach ( $fields as &$field ) {
+        if ( $field['type'] === 'group' || $field['type'] === 'group_simple' ) {
+          $field['value'] = template_apply( $field['value'], $meta_data, $template_data, [ 'is_group' => true, 'group_name' => $field['name'] ] );
+        } else {
+          $group_name = isset( $params['group_name'] ) ? $params['group_name'] : '';
+          $is_group = isset( $params['is_group'] ) ? $params['is_group'] : false;
+          $format = strpos( $field['name'], '_treweler_' ) !== false && $is_group ? 'old' : 'new';
+
+          if ( 'old' === $format && $is_group ) {
+            $meta_key = str_replace( '_treweler_', '', $field['name'] );
+            $template_value = isset( $template_data->$meta_key ) ? $template_data->$meta_key : '';
+            $lock_name = $meta_key . '_lock';
+            $lock_value = isset( $meta_data->$lock_name ) ? $meta_data->$lock_name : '';
+          } else if ( 'new' === $format && $is_group ) {
+            $meta_name = $is_group ? [ $group_name => $field['name'] ] : [ $field['name'] => '' ];
+            $meta_key = str_replace( '_treweler_', '', array_keys( $meta_name )[0] );
+            $meta_value = reset( $meta_name );
+
+            $template_value = isset( $template_data->$meta_key[ $meta_value ] ) ? $template_data->$meta_key[ $meta_value ] : '';
+
+            $lock_name = $meta_key . '_' . $meta_value . '_lock';
+            $lock_value = isset( $meta_data->$lock_name ) ? $meta_data->$lock_name : 'close';
+          } else {
+            $meta_key = str_replace( '_treweler_', '', $field['name'] );
+            $template_value = isset( $template_data->$meta_key ) ? $template_data->$meta_key : '';
+            $lock_name = $meta_key . '_lock';
+            $lock_value = isset( $meta_data->$lock_name ) ? $meta_data->$lock_name : 'close';
+          }
+
+
+          if ( is_array( $template_value ) && $field['type'] === 'checkbox' ) {
+            $template_value = reset( $template_value );
+          }
+
+          $atts = [ 'data-default="' . $template_value . '"' ];
+
+          if ( $field['type'] === 'image_custom' ) {
+            $attachment = wp_get_attachment_image_src( $template_value, 'full' );
+            $attachment = isset( $attachment[0] ) ? $attachment[0] : $template_value;
+            $atts = [ 'data-default="' . $attachment . '"' ];
+          }
+
+          if ( 'close' === $lock_value ) {
+            $atts[] = 'data-readonly="true"';
+            switch ( $field['type'] ) {
+              case 'checkbox' :
+                $field['value'][0]['checked'] = $template_value;
+                break;
+              case 'select' :
+                foreach ( $field['value'] as $select_key => $select_value ) {
+                  if ( $select_value['value'] === $template_value ) {
+                    $field['value'][ $select_key ]['selected'] = true;
+                  } else {
+                    $field['value'][ $select_key ]['selected'] = false;
+                  }
+                }
+                break;
+              case 'image_custom' :
+                $attachment = wp_get_attachment_image_src( $template_value, 'full' );
+                $field['value'] = isset( $attachment[0] ) ? $attachment[0] : $template_value;
+                $atts = [ 'data-default="' . $field['value'] . '"', 'data-readonly="true"' ];
+                break;
+              case 'text' :
+              case 'url' :
+              case 'textarea' :
+              case 'colorpicker_default' :
+              case 'colorpicker' :
+              case 'picker' :
+              case 'gallery' :
+                $field['value'] = $template_value;
+                break;
+            }
+          }
+
+          if ( ! empty( $atts ) ) {
+            $field['data_template'] = $atts;
+          }
+
+
+        }
+      }
+    }
+  }
+
+  return $fields;
+}
+
+function fill_custom_fields( $includes_custom_fields_posts, $prefix, $meta_data, $hidden = false, $customFieldsListNamePostfix = '', $locksBehaviour = 'default' ) {
+  $current_custom_fields = [];
+  if ( ! empty( $includes_custom_fields_posts ) ) {
+    foreach ( $includes_custom_fields_posts as $field_post ) {
+      $field_post_ID = isset( $field_post->ID ) ? $field_post->ID : 0;
+      $field_post_title = isset( $field_post->post_title ) ? $field_post->post_title : '';
+      $meta = twer_get_data( $field_post_ID );
+
+      $field_post_type = isset( $meta->custom_field_type ) ? $meta->custom_field_type : 'text';
+      $field_post_key = isset( $meta->custom_field_key ) ? $meta->custom_field_key : 'field-1488228';
+      //$field_post_show = isset($meta->custom_field_show) ? $meta->custom_field_show : '';
+
+
+      $tr_class = ! $hidden ? 'js-ui-slider-item' : 'js-hidden-item d-none';
+      $disabled = ! $hidden ? '' : 'disabled';
+      switch ( $field_post_type ) {
+        case 'separator' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : '';
+          $current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value = $locksBehaviour;
+          } else {
+            $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : 'close';
+          }
+
+          if ( ! $hidden && empty( $lock_value ) ) {
+            $lock_value = 'open';
+          }
+
+          if ( ! $hidden && 'close' === $lock_value && $default !== $current ) {
+            $current = $default;
+          }
+
+          $current_custom_fields[] = [
+            'tr-class'    => $tr_class,
+            'tr-id'       => $field_post_ID,
+            'label'       => $field_post_title,
+            'type'        => 'number',
+            'postfix'     => 'px',
+            'size'        => 'small-2',
+            'placeholder' => '0',
+            'id'          => uniqid( 'separator-' ),
+            'disabled'    => $disabled,
+            'readonly'    => $lock_value === 'open' ? '' : 'readonly',
+            'lock_fields' => 1,
+            'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock',
+            'lock_value'  => $lock_value,
+            'lock_open'   => $lock_value === 'open',
+            'data_atts'   => 'min="0" step="1" data-default="' . $default . '" data-current=""',
+            'name'        => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'value'       => $current,
+          ];
+          break;
+        case 'html' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+          $html_default = isset( $default['html'] ) ? $default['html'] : '';
+
+          $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value_html = $locksBehaviour;
+          } else {
+            $lock_value_html = isset( $lock_value['html'] ) ? $lock_value['html'] : 'close';
+          }
+
+          $html_current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['html'] ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix}['html'] : '';
+
+          if ( ! $hidden && empty( $lock_value_html ) ) {
+            $lock_value_html = 'open';
+          }
+
+          if ( ! $hidden && 'close' === $lock_value_html && $html_default !== $html_current ) {
+            $html_current = $html_default;
+          }
+
+
+          $value = [
+            [
+              'type'        => 'textarea',
+              'name'        => 'html',
+              'label'       => '',
+              'lock_fields' => 1,
+              'size'        => 'small-1',
+              'id'          => uniqid( 'html-' ),
+              'disabled'    => $disabled,
+              'lock_open'   => $lock_value_html === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[html]',
+              'lock_value'  => $lock_value_html,
+              'readonly'    => $lock_value_html === 'open' ? '' : 'readonly',
+              'data_atts'   => 'data-default="' . esc_attr( $html_default ) . '" data-current=""',
+              'value'       => $html_current
+            ],
+          ];
+
+          $current_custom_fields[] = [
+            'tr-class'    => $tr_class . ' vert-top-align ',
+            'tr-id'       => $field_post_ID,
+            'lock_fields' => count( $value ),
+            'type'        => 'group',
+            'name'        => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'label'       => $field_post_title,
+            'value'       => $value
+          ];
+
+          break;
+        case 'number' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+          $number_default = isset( $default['number'] ) ? $default['number'] : '';
+
+          $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value_number = $locksBehaviour;
+          } else {
+            $lock_value_number = isset( $lock_value['number'] ) ? $lock_value['number'] : 'close';
+          }
+
+          $number_current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['number'] ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix}['number'] : '';
+
+          if ( ! $hidden && empty( $lock_value_number ) ) {
+            $lock_value_number = 'open';
+          }
+
+          if ( ! $hidden && 'close' === $lock_value_number && $number_default !== $number_current ) {
+            $number_current = $number_default;
+          }
+
+          $number_default = str_replace( ',', '.', $number_default );
+
+          $value = [
+            [
+              'type'        => 'number',
+              'name'        => 'number',
+              'label'       => '',
+              'lock_fields' => 1,
+              'id'          => uniqid( 'number-' ),
+              'disabled'    => $disabled,
+              'lock_open'   => $lock_value_number === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[number]',
+              'lock_value'  => $lock_value_number,
+              'readonly'    => $lock_value_number === 'open' ? '' : 'readonly',
+              'data_atts'   => 'step="any" data-default="' . $number_default . '" data-current=""',
+              'value'       => str_replace( ',', '.', $number_current )
+            ],
+          ];
+
+          $current_custom_fields[] = [
+            'tr-class'    => $tr_class,
+            'tr-id'       => $field_post_ID,
+            'lock_fields' => count( $value ),
+            'type'        => 'group',
+            'name'        => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'label'       => $field_post_title,
+            'value'       => $value
+          ];
+
+          break;
+        case 'multiselect' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+          $multiselect_default = isset( $default['multiselect'] ) ? $default['multiselect'] : '';
+          $multiselectList = ! empty( $multiselect_default ) ? explode( "\n", str_replace( "\r", "", $multiselect_default ) ) : [];
+          $multiselectListNew = [];
+
+          $multiselectDefaultIds = [];
+          if ( is_array( $multiselectList ) && ! empty( $multiselectList ) ) {
+            foreach ( $multiselectList as $idSelectValue => $selectValue ) {
+              $selectValueLabel = $selectValue;
+              if ( empty( $selectValueLabel ) ) {
+                continue;
+              }
+
+              if ( $selectValueLabel[0] === '"' && $selectValueLabel[ strlen( $selectValueLabel ) - 1 ] === '"' ) {
+                $StrRepFirst = substr( $selectValueLabel, 1 );
+                $StrRepLast = substr( $StrRepFirst, 0, - 1 );
+                $selectValueLabel = $StrRepLast;
+                $multiselectDefaultIds[] = (int) $idSelectValue;
+              }
+
+              $multiselectListNew[] = [
+                'label'    => $selectValueLabel,
+                'selected' => false,
+                'value'    => (int) $idSelectValue
+              ];
+            }
+          }
+
+          $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value_multiselect = $locksBehaviour;
+          } else {
+            $lock_value_multiselect = isset( $lock_value['multiselect'] ) ? $lock_value['multiselect'] : 'close';
+          }
+
+
+          if ( ! $hidden && empty( $lock_value_multiselect ) ) {
+            $lock_value_multiselect = 'open';
+          }
+
+          $multiselectCurrentIds = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['multiselect'] ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix}['multiselect'] : [];
+
+          if ( ! empty( $multiselectCurrentIds ) ) {
+            foreach ( $multiselectCurrentIds as &$multiselectCurrentId ) {
+              $multiselectCurrentId = (int) $multiselectCurrentId;
+            }
+            unset( $multiselectCurrentId );
+          }
+
+          if ( ! $hidden && 'close' === $lock_value_multiselect && $multiselectCurrentIds !== $multiselectDefaultIds ) {
+            $multiselectCurrentIds = $multiselectDefaultIds;
+          }
+
+
+
+          if ( is_array( $multiselectListNew ) && ! empty( $multiselectListNew ) ) {
+            foreach ( $multiselectListNew as &$multiselectOption ) {
+
+              if ( is_array( $multiselectCurrentIds ) && !empty($multiselectCurrentIds) ) {
+                if ( in_array( $multiselectOption['value'], $multiselectCurrentIds, true ) ) {
+                  $multiselectOption['selected'] = true;
+                }
+              }
+            }
+            unset( $multiselectOption );
+          }
+
+
+          $value = [
+            [
+              'type'          => 'select',
+              'name'          => 'multiselect',
+              'id'            => uniqid( 'multiselect-' ),
+              'class'         => [ 'js-field-multiselect' ],
+              'label'         => '',
+              'lock_fields'   => 1,
+              'disabled'      => $disabled,
+              'lock_open'     => $lock_value_multiselect === 'open',
+              'lock_name'     => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[multiselect]',
+              'lock_value'    => $lock_value_multiselect,
+              'readonly'      => $lock_value_multiselect === 'open' ? '' : 'readonly',
+              'data_atts'     => 'multiple data-default="' . htmlspecialchars( json_encode( $multiselectDefaultIds ) ) . '" data-current=""',
+              'value'         => $multiselectListNew,
+              'isMultiselect' => true
+            ],
+          ];
+
+          $current_custom_fields[] = [
+            'tr-class'    => $tr_class,
+            'tr-id'       => $field_post_ID,
+            'lock_fields' => count( $value ),
+            'type'        => 'group',
+            'name'        => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'label'       => $field_post_title,
+            'value'       => $value
+          ];
+
+
+          break;
+        case 'line' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+          $margin_top_default = isset( $default['margin_top'] ) ? $default['margin_top'] : '';
+          $margin_bottom_default = isset( $default['margin_bottom'] ) ? $default['margin_bottom'] : '';
+
+          $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value_margin_top = $locksBehaviour;
+            $lock_value_margin_bottom = $locksBehaviour;
+          } else {
+            $lock_value_margin_top = isset( $lock_value['margin_top'] ) ? $lock_value['margin_top'] : 'close';
+            $lock_value_margin_bottom = isset( $lock_value['margin_bottom'] ) ? $lock_value['margin_bottom'] : 'close';
+          }
+
+          $margin_top_current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['margin_top'] ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix}['margin_top'] : '';
+          $margin_bottom_current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['margin_bottom'] ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix}['margin_bottom'] : '';
+
+          if ( ! $hidden && empty( $lock_value_margin_top ) ) {
+            $lock_value_margin_top = 'open';
+          }
+
+          if ( ! $hidden && empty( $lock_value_margin_bottom ) ) {
+            $lock_value_margin_bottom = 'open';
+          }
+
+          if ( ! $hidden && 'close' === $lock_value_margin_top && $margin_top_default !== $margin_top_current ) {
+            $margin_top_current = $margin_top_default;
+          }
+          if ( ! $hidden && 'close' === $lock_value_margin_bottom && $margin_bottom_default !== $margin_bottom_current ) {
+            $margin_bottom_current = $margin_bottom_default;
+          }
+
+          $value = [
+            [
+              'type'        => 'number',
+              'name'        => 'margin_top',
+              'label'       => '',
+              'lock_fields' => 1,
+              'id'          => uniqid( 'line-margin-top', true ),
+              'disabled'    => $disabled,
+              'postfix'     => 'px',
+              'lock_open'   => $lock_value_margin_top === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[margin_top]',
+              'lock_value'  => $lock_value_margin_top,
+              'readonly'    => $lock_value_margin_top === 'open' ? '' : 'readonly',
+              'placeholder' => '14',
+              'data_atts'   => 'step="1" data-default="' . $margin_top_default . '" data-current=""',
+              'value'       => $margin_top_current
+            ],
+            [
+              'type'        => 'number',
+              'name'        => 'margin_bottom',
+              'disabled'    => $disabled,
+              'postfix'     => 'px',
+              'label'       => '',
+              'lock_fields' => 1,
+              'id'          => uniqid( 'line-margin-bottom', true ),
+              'lock_open'   => $lock_value_margin_bottom === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[margin_bottom]',
+              'lock_value'  => $lock_value_margin_bottom,
+              'readonly'    => $lock_value_margin_bottom === 'open' ? '' : 'readonly',
+              'placeholder' => '14',
+              'data_atts'   => 'step="1" data-default="' . $margin_bottom_default . '" data-current=""',
+              'value'       => $margin_bottom_current
+            ],
+          ];
+
+          $current_custom_fields[] = [
+            'tr-class'    => $tr_class,
+            'tr-id'       => $field_post_ID,
+            'lock_fields' => count( $value ),
+            'type'        => 'group',
+            'name'        => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'label'       => $field_post_title,
+            'value'       => $value
+          ];
+
+          break;
+        case 'text' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : '';
+          $showAsMarkerTitle = false;
+          if ( is_array( $default ) ) {
+            $showAsMarkerTitle = isset( $default['showTitle'] ) ? $default['showTitle'] : '';
+            $showAsMarkerTitle = is_array( $showAsMarkerTitle ) ? reset( $showAsMarkerTitle ) : $showAsMarkerTitle;
+            $default = isset( $default['text'] ) ? $default['text'] : '';
+          }
+
+          $current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value = $locksBehaviour;
+          } else {
+            $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : 'close';
+          }
+
+          if ( ! $hidden && empty( $lock_value ) ) {
+            $lock_value = 'open';
+          }
+
+
+          if ( ! $hidden && 'close' === $lock_value && $default !== $current ) {
+            $current = $default;
+          }
+
+          $current_custom_fields[] = [
+            'tr-class'     => $tr_class,
+            'tr-id'        => $field_post_ID,
+            'label'        => $field_post_title,
+            'type'         => 'textarea',
+            'size'         => 'small-1',
+            'id'           => uniqid( 'text-' ),
+            'classFieldTh' => $showAsMarkerTitle ? 'hide-lock' : 'vert-top-align',
+            'lock_fields'  => 1,
+            'lock_name'    => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock',
+            'lock_value'   => $lock_value,
+            'lock_open'    => $lock_value === 'open',
+            'disabled'     => $disabled,
+            'readonly'     => $lock_value === 'open' ? '' : 'readonly',
+            'data_atts'    => 'data-default="' . $default . '" data-current=""',
+            'name'         => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'class'        => $showAsMarkerTitle ? 'hide-field' : '',
+            'value'        => $current,
+          ];
+          break;
+        case 'category' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : '';
+          if ( is_array( $default ) ) {
+            $default = isset( $default['style'] ) ? $default['style'] : '';
+          }
+
+          $current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value = $locksBehaviour;
+          } else {
+            $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : 'close';
+          }
+
+          if ( ! $hidden && empty( $lock_value ) ) {
+            $lock_value = 'open';
+          }
+
+
+          if ( ! $hidden && 'close' === $lock_value && $default !== $current ) {
+            $current = $default;
+          }
+
+          $current_custom_fields[] = [
+            'tr-class'     => $tr_class,
+            'tr-id'        => $field_post_ID,
+            'label'        => $field_post_title,
+            'type'         => 'textarea',
+            'size'         => 'small-1',
+            'id'           => uniqid( 'category-' ),
+            'classFieldTh' => 'hide-lock',
+            'lock_fields'  => 1,
+            'lock_name'    => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock',
+            'lock_value'   => $lock_value,
+            'lock_open'    => $lock_value === 'open',
+            'disabled'     => $disabled,
+            'readonly'     => $lock_value === 'open' ? '' : 'readonly',
+            'data_atts'    => 'data-default="' . $default . '" data-current=""',
+            'name'         => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'class'        => 'hide-field',
+            'value'        => $current,
+          ];
+          break;
+        case 'true_false' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+          $true_false_default = isset( $default['true_false'] ) ? $default['true_false'] : [];
+          $true_false_default = is_array( $true_false_default ) ? reset( $true_false_default ) : $true_false_default;
+
+          $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value_true_false = $locksBehaviour;
+          } else {
+            $lock_value_true_false = isset( $lock_value['true_false'] ) ? $lock_value['true_false'] : 'close';
+          }
+          $true_false_current = in_array( 'true_false', isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['true_false'] ) ? (array) $meta_data->{$field_post_key . $customFieldsListNamePostfix}['true_false'] : [] );
+
+          if ( ! $hidden && empty( $lock_value_true_false ) ) {
+            $lock_value_true_false = 'open';
+          }
+
+          if ( ! $hidden && 'close' === $lock_value_true_false && $true_false_default !== $true_false_current ) {
+            $true_false_current = $true_false_default;
+          }
+
+          $value = [
+            [
+              'type'        => 'checkbox',
+              'name'        => 'true_false',
+              'disabled'    => $disabled,
+              'lock_fields' => 1,
+              'id'          => uniqid( 'true-false-' ),
+              'lock_open'   => $lock_value_true_false === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[true_false]',
+              'lock_value'  => $lock_value_true_false,
+              'readonly'    => $lock_value_true_false === 'open' ? '' : 'readonly',
+              'data_atts'   => 'data-default="' . $true_false_default . '" data-current=""',
+              'value'       => [
+                [
+                  'label'   => '',
+                  'checked' => $true_false_current,
+                  'value'   => 'true_false'
+                ]
+              ]
+            ]
+          ];
+
+          $current_custom_fields[] = [
+            'tr-class'    => $tr_class,
+            'tr-id'       => $field_post_ID,
+            'lock_fields' => count( $value ),
+            'type'        => 'group',
+            'name'        => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'label'       => $field_post_title,
+            'value'       => $value
+          ];
+
+          break;
+        case 'email' :
+        case 'link' :
+        case 'phone' :
+        case 'button' :
+          $default = isset( $meta->{$field_post_key} ) ? $meta->{$field_post_key} : [];
+
+          $text_placeholder = esc_html__( 'URL', 'treweler' );
+          $stype = '';
+          $fieldType = '';
+          $urlKey = '';
+          $targetKey = 'target';
+          if ( $field_post_type === 'email' ) {
+            $stype = $fieldType = $urlKey = 'email';
+            $text_placeholder = esc_html__( 'Email', 'treweler' );
+          } elseif ( $field_post_type === 'phone' ) {
+            $stype = $fieldType = $urlKey = 'tel';
+            $text_placeholder = esc_html__( 'Phone Number', 'treweler' );
+          } elseif ( $field_post_type === 'link' ) {
+            $stype = $fieldType = $urlKey = 'url';
+          } elseif ( $field_post_type === 'button' ) {
+            $stype = 'btn';
+            $urlKey = 'btn_url';
+            $targetKey = 'btn_target';
+            $fieldType = 'url';
+          }
+          $key_default = $stype . '_label';
+
+
+          $text_default = isset( $default[ $key_default ] ) ? $default[ $key_default ] : '';
+          $url_default = isset( $default[ $urlKey ] ) ? $default[ $urlKey ] : '';
+          $target_default = isset( $default[ $targetKey ] ) ? $default[ $targetKey ] : [];
+          $target_default = is_array( $target_default ) ? reset( $target_default ) : $target_default;
+
+          $lock_value = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix . '_lock'} : '';
+
+          if ( $locksBehaviour !== 'default' ) {
+            $lock_value_text = $locksBehaviour;
+            $lock_value_url = $locksBehaviour;
+            $lock_value_target = $locksBehaviour;
+          } else {
+            $lock_value_text = isset( $lock_value['text'] ) ? $lock_value['text'] : 'close';
+            $lock_value_url = isset( $lock_value['url'] ) ? $lock_value['url'] : 'close';
+            $lock_value_target = isset( $lock_value[ $targetKey ] ) ? $lock_value[ $targetKey ] : 'close';
+          }
+
+
+          $text_current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['text'] ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix}['text'] : '';
+          $url_current = isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}['url'] ) ? $meta_data->{$field_post_key . $customFieldsListNamePostfix}['url'] : '';
+          $target_current = false;
+          if ( $field_post_type === 'link' ) {
+            $target_current = in_array( 'target', isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}[ $targetKey ] ) ? (array) $meta_data->{$field_post_key . $customFieldsListNamePostfix}[ $targetKey ] : [] );
+          } elseif ( $field_post_type === 'button' ) {
+            $target_current = in_array( 'btn_target', isset( $meta_data->{$field_post_key . $customFieldsListNamePostfix}[ $targetKey ] ) ? (array) $meta_data->{$field_post_key . $customFieldsListNamePostfix}[ $targetKey ] : [] );
+          }
+
+
+          if ( ! $hidden && empty( $lock_value_text ) ) {
+            $lock_value_text = 'open';
+          }
+
+          if ( ! $hidden && empty( $lock_value_url ) ) {
+            $lock_value_url = 'open';
+          }
+
+          if ( ! $hidden && empty( $lock_value_target ) ) {
+            $lock_value_target = 'open';
+          }
+
+          if ( ! $hidden && 'close' === $lock_value_text && $text_default !== $text_current ) {
+            $text_current = $text_default;
+          }
+          if ( ! $hidden && 'close' === $lock_value_url && $url_default !== $url_current ) {
+            $url_current = $url_default;
+          }
+          if ( ! $hidden && 'close' === $lock_value_target && $target_default !== $target_current ) {
+            $target_current = $target_default;
+          }
+
+          $value = [
+            [
+              'type'        => 'text',
+              'name'        => 'text',
+              'label'       => '',
+              'lock_fields' => 1,
+              'disabled'    => $disabled,
+              'lock_open'   => $lock_value_text === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[text]',
+              'lock_value'  => $lock_value_text,
+              'id'          => uniqid( 'group-', true ),
+              'readonly'    => $lock_value_text === 'open' ? '' : 'readonly',
+              'placeholder' => esc_html__( 'Text', 'treweler' ),
+              'data_atts'   => 'data-default="' . $text_default . '" data-current=""',
+              'value'       => $text_current
+            ],
+            [
+              'type'        => $fieldType,
+              'name'        => 'url',
+              'disabled'    => $disabled,
+              'label'       => '',
+              'lock_fields' => 1,
+              'lock_open'   => $lock_value_url === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[url]',
+              'lock_value'  => $lock_value_url,
+              'id'          => uniqid( 'group-', true ),
+              'readonly'    => $lock_value_url === 'open' ? '' : 'readonly',
+              'placeholder' => $text_placeholder,
+              'data_atts'   => 'data-default="' . $url_default . '" data-current=""',
+              'value'       => $url_current
+            ],
+          ];
+
+
+          if ( $field_post_type === 'link' ) {
+            $value[] = [
+              'type'        => 'checkbox',
+              'name'        => 'target',
+              'place'       => 'inline',
+              'disabled'    => $disabled,
+              'lock_fields' => 1,
+              'id'          => uniqid( 'group-', true ),
+              'lock_open'   => $lock_value_target === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[target]',
+              'lock_value'  => $lock_value_target,
+              'readonly'    => $lock_value_target === 'open' ? '' : 'readonly',
+              'data_atts'   => 'data-default="' . $target_default . '" data-current=""',
+              'label'       => esc_html__( 'Open in new tab', 'treweler' ),
+              'value'       => [
+                [
+                  'label'   => '',
+                  'checked' => $target_current,
+                  'value'   => 'target'
+                ]
+              ]
+            ];
+          } elseif ( $field_post_type === 'button' ) {
+            $value[] = [
+              'type'        => 'checkbox',
+              'name'        => 'btn_target',
+              'place'       => 'inline',
+              'disabled'    => $disabled,
+              'lock_fields' => 1,
+              'id'          => uniqid( 'group-', true ),
+              'lock_open'   => $lock_value_target === 'open',
+              'lock_name'   => $prefix . $field_post_key . $customFieldsListNamePostfix . '_lock[btn_target]',
+              'lock_value'  => $lock_value_target,
+              'readonly'    => $lock_value_target === 'open' ? '' : 'readonly',
+              'data_atts'   => 'data-default="' . $target_default . '" data-current=""',
+              'label'       => esc_html__( 'Open in new tab', 'treweler' ),
+              'value'       => [
+                [
+                  'label'   => '',
+                  'checked' => $target_current,
+                  'value'   => 'btn_target'
+                ]
+              ]
+            ];
+          }
+
+          $current_custom_fields[] = [
+            'tr-class'    => $tr_class,
+            'tr-id'       => $field_post_ID,
+            'lock_fields' => count( $value ),
+            'type'        => 'group',
+            'name'        => $prefix . $field_post_key . $customFieldsListNamePostfix,
+            'label'       => $field_post_title,
+            'value'       => $value
+          ];
+          break;
+      }
+    }
+  }
+
+  return $current_custom_fields;
+}
+
+
+function twerGetCustomFieldType( $fieldId ) {
+  return get_post_meta( $fieldId, '_treweler_custom_field_type', true );
+}
+
+function twerGetCustomFieldKey( $fieldId ) {
+  return get_post_meta( $fieldId, '_treweler_custom_field_key', true );
+}
+
+
+function twerGetShowNameStatusForCustomField( $fieldId ) {
+  $showNameStatus = get_post_meta( $fieldId, '_treweler_custom_field_show', true );
+
+  return twerGetNormalMetaCheckboxValue( $showNameStatus );
+}
+
+function twerGetWidthFieldName($fieldId) {
+  $width = get_post_meta( $fieldId, '_treweler_custom_field_name_width', true );
+
+  return empty($width) && !is_numeric($width) ? twerGetDefaultCustomFieldNameWidth() : (int) $width;
+}
+
+function twerGetCustomFieldAllDefaultData( $fieldId ) {
+  $fieldKey = twerGetCustomFieldKey( $fieldId );
+
+  return get_post_meta( $fieldId, '_treweler_' . $fieldKey, true );
+}
+
+function twerGetCustomFieldMultiselectData( int $fieldId ): array {
+  $fieldData = twerGetCustomFieldAllDefaultData( $fieldId );
+  $multiselectValue = ! empty( $fieldData['multiselect'] ) ? explode( "\n", str_replace( "\r", "", $fieldData['multiselect'] ) ) : [];
+  $multiselectSelectedValues = [];
+  $multiselectCleanedValues = [];
+  $multiselectSelectedCleanedValues = [];
+  if ( is_array( $multiselectValue ) && ! empty( $multiselectValue ) ) {
+    foreach ( $multiselectValue as $id => $value ) {
+      $selectValueLabel = $value;
+      if ( empty( $selectValueLabel ) ) {
+        continue;
+      }
+      if ( $selectValueLabel[0] === '"' && $selectValueLabel[ strlen( $selectValueLabel ) - 1 ] === '"' ) {
+        $StrRepFirst = substr( $selectValueLabel, 1 );
+        $StrRepLast = substr( $StrRepFirst, 0, - 1 );
+        $selectValueLabel = $StrRepLast;
+        $multiselectCleanedValues[] = $selectValueLabel;
+        $multiselectSelectedValues[] = [
+          'label' => $selectValueLabel,
+          'value' => (int) $id
+        ];
+        $multiselectSelectedCleanedValues[] = (int) $id;
+      } else {
+        $multiselectCleanedValues[] = $selectValueLabel;
+      }
+    }
+  }
+
+  return [
+    'valueCleaned'    => $multiselectCleanedValues,
+    'value'           => $multiselectValue,
+    'selectedCleaned' => $multiselectSelectedCleanedValues,
+    'selected'        => $multiselectSelectedValues
+  ];
+}
+
+function twerGetNormalMetaCheckboxValue( $metaValue ) {
+  $result = '';
+  if ( empty( $metaValue ) ) {
+    $result = 'no';
+  } elseif ( is_array( $metaValue ) ) {
+    $result = 'yes';
+  }
+
+  return '' === $result ? $metaValue : $result;
+}
+
+
+function twerGetCustomFieldPost( int $fieldId ): array {
+  $fieldData = twerGetCustomFieldAllDefaultData( $fieldId );
+  $fieldType = twerGetCustomFieldType( $fieldId );
+  $showName  = twerGetShowNameStatusForCustomField( $fieldId );
+  $nameWidth = 'yes' === $showName ? twerGetWidthFieldName($fieldId) : twerGetDefaultCustomFieldNameWidth();
+  $defaultData = [
+    'showName' => $showName,
+    'key'      => twerGetCustomFieldKey( $fieldId ),
+    'name'     => get_the_title( $fieldId ),
+    'type'     => $fieldType
+  ];
+  $fieldDataBasedOfType = [];
+  switch ( $fieldType ) {
+    case 'text' :
+      $fieldDataBasedOfType = [
+		'align'          => $fieldData['align'] ?? 'left',
+        'value'         => $fieldData['text'] ?? '',
+        'size'          => $fieldData['size'] ?? 14,
+        'weight'        => $fieldData['weight'] ?? 400,
+        'marginTop'     => $fieldData['marginTop'] ?? 10,
+        'marginBottom'  => $fieldData['marginBottom'] ?? 10,
+        'nameWidth' => $nameWidth,
+        'outputAsTitle' => twerGetNormalMetaCheckboxValue( $fieldData['showTitle'] ?? 'no' )
+      ];
+      break;
+    case 'multiselect' :
+      $fieldDataBasedOfType = twerGetCustomFieldMultiselectData( $fieldId );
+      break;
+    case 'number' :
+      $fieldDataBasedOfType = [
+        'prefix' => $fieldData['prefix'] ?? '',
+        'suffix' => $fieldData['suffix'] ?? '',
+        'nameWidth' => $nameWidth,
+        'value'  => $fieldData['number'] ?? 0,
+      ];
+      break;
+    case 'true_false' :
+      $fieldDataBasedOfType = [
+        'value' => twerGetNormalMetaCheckboxValue( $fieldData['true_false'] ?? 'no' ),
+      ];
+      break;
+  }
+
+  return apply_filters( 'twerSetCustomFieldEntry', wp_parse_args( $fieldDataBasedOfType, $defaultData ), $fieldId, $fieldData, $fieldType );
+}
+
+
 /**
  * Wrapper for _doing_it_wrong().
  *
@@ -115,6 +1193,16 @@ function twer_maybe_define_constant( $name, $value ) {
   if ( ! defined( $name ) ) {
     define( $name, $value );
   }
+}
+
+/**
+ * Wrapper for nocache_headers which also disables page caching.
+ *
+ * @since 1.13
+ */
+function twer_nocache_headers() {
+  TWER_Cache_Helper::set_nocache_constants();
+  nocache_headers();
 }
 
 /**
@@ -434,6 +1522,34 @@ if ( ! function_exists( 'twer_get_map_id' ) ) {
   }
 }
 
+if ( ! function_exists( 'twer_hex_to_rgb' ) ) {
+  /**
+   * Convert HEX color to RGB(A)
+   *
+   * @param      $hex_color
+   * @param bool $normal
+   * @param int $opacity
+   *
+   * @return array|string
+   */
+  function twer_hex_to_rgb( $hex_color, $normal = false, $opacity = 1 ) {
+    $hex_color = $hex_color['0'] !== '#' ? '#' . $hex_color : $hex_color;
+    $hex_int = hexdec( ltrim( sanitize_hex_color( $hex_color ), '#' ) );
+    $rgb = array(
+      'red'   => 0xFF & ( $hex_int >> 0x10 ),
+      'green' => 0xFF & ( $hex_int >> 0x8 ),
+      'blue'  => 0xFF & $hex_int
+    );
+    if ( $normal ) {
+      $opacity_value = is_numeric( $opacity ) ? $opacity : 1;
+      $rgb = 'rgba(' . implode( ',', array_values( $rgb ) ) . ',' . $opacity_value . ')';
+    }
+
+    return $rgb;
+  }
+}
+
+
 if ( ! function_exists( 'twer_is_map_iframe' ) ) {
   /**
    * Check if current map show via ONLY iframe
@@ -670,7 +1786,7 @@ if ( ! function_exists( 'wp_dropdown_cpt' ) ) {
     $html = $output;
 
     if ( $parsed_args['echo'] ) {
-      printf('%s',  $html);
+      echo $html;
     }
 
     return $html;
@@ -947,20 +2063,264 @@ if ( ! function_exists( 'twer_map_has_routes' ) ) {
 function twerGetAllPublishedMaps() {
   $allMapsForOutput = [];
 
-  $allMaps = get_posts(apply_filters('treweler_get_all_published_maps', [
+  $allMaps = get_posts( apply_filters( 'treweler_get_all_published_maps', [
     'post_type'      => 'map',
     'post_status'    => 'publish',
     'posts_per_page' => - 1,
     'orderby'        => 'title',
     'order'          => 'ASC',
-    'fields' => 'ids'
-  ]));
+    'fields'         => 'ids'
+  ] ) );
 
   if ( ! empty( $allMaps ) ) {
     foreach ( $allMaps as $mapId ) {
-      $allMapsForOutput[$mapId] = get_the_title($mapId);
+      $allMapsForOutput[ $mapId ] = get_the_title( $mapId );
     }
   }
 
   return $allMapsForOutput;
 }
+
+function twerGetAllPublishedMarkersIds() {
+  return get_posts( apply_filters( 'treweler_get_all_published_markers_ids', [
+    'post_type'      => 'marker',
+    'post_status'    => 'publish',
+    'posts_per_page' => - 1,
+    'fields'         => 'ids'
+  ] ) );
+}
+
+function twerGetAllPublishedCustomFields(): array {
+  return get_posts( [
+    'post_status'    => 'publish',
+    'post_type'      => 'twer-custom-fields',
+    'numberposts'    => - 1,
+    'posts_per_page' => - 1,
+    'order'          => 'ASC',
+    'fields'         => 'ids'
+  ] );
+
+}
+
+/**
+ * Locate a template and return the path for inclusion.
+ * This is the load order:
+ * yourtheme/$template_path/$template_name
+ * yourtheme/$template_name
+ * $default_path/$template_name
+ *
+ * @param string $template_name Template name.
+ * @param string $template_path Template path. (default: '').
+ * @param string $default_path Default path. (default: '').
+ *
+ * @return string
+ */
+function twer_locate_template( $template_name, $template_path = '', $default_path = '' ) {
+  if ( ! $template_path ) {
+    $template_path = TWER()->template_path();
+  }
+
+  if ( ! $default_path ) {
+    $default_path = TWER()->plugin_path() . '/templates/';
+  }
+
+  // Look within passed path within the theme - this is priority.
+  if ( false !== strpos( $template_name, 'map-category' ) ) {
+    $cs_template = str_replace( '_', '-', $template_name );
+    $template = locate_template(
+      array(
+        trailingslashit( $template_path ) . $cs_template,
+        $cs_template,
+      )
+    );
+  }
+
+  if ( empty( $template ) ) {
+    $template = locate_template(
+      array(
+        trailingslashit( $template_path ) . $template_name,
+        $template_name,
+      )
+    );
+  }
+
+  // Get default template/.
+  if ( ! $template || TWER_TEMPLATE_DEBUG_MODE ) {
+    if ( empty( $cs_template ) ) {
+      $template = $default_path . $template_name;
+    } else {
+      $template = $default_path . $cs_template;
+    }
+  }
+
+  // Return what we found.
+  return apply_filters( 'treweler_locate_template', $template, $template_name, $template_path );
+}
+
+/**
+ * Given a path, this will convert any of the subpaths into their corresponding tokens.
+ *
+ * @param string $path The absolute path to tokenize.
+ * @param array $path_tokens An array keyed with the token, containing paths that should be replaced.
+ *
+ * @return string The tokenized path.
+ * @since 1.13
+ */
+function twer_tokenize_path( $path, $path_tokens ) {
+  // Order most to least specific so that the token can encompass as much of the path as possible.
+  uasort(
+    $path_tokens,
+    function( $a, $b ) {
+      $a = strlen( $a );
+      $b = strlen( $b );
+
+      if ( $a > $b ) {
+        return - 1;
+      }
+
+      if ( $b > $a ) {
+        return 1;
+      }
+
+      return 0;
+    }
+  );
+
+  foreach ( $path_tokens as $token => $token_path ) {
+    if ( 0 !== strpos( $path, $token_path ) ) {
+      continue;
+    }
+
+    $path = str_replace( $token_path, '{{' . $token . '}}', $path );
+  }
+
+  return $path;
+}
+
+/**
+ * Fetches an array containing all of the configurable path constants to be used in tokenization.
+ *
+ * @return array The key is the define and the path is the constant.
+ */
+function twer_get_path_define_tokens() {
+  $defines = array(
+    'ABSPATH',
+    'WP_CONTENT_DIR',
+    'WP_PLUGIN_DIR',
+    'WPMU_PLUGIN_DIR',
+    'PLUGINDIR',
+    'WP_THEME_DIR',
+  );
+
+  $path_tokens = array();
+  foreach ( $defines as $define ) {
+    if ( defined( $define ) ) {
+      $path_tokens[ $define ] = constant( $define );
+    }
+  }
+
+  return apply_filters( 'treweler_get_path_define_tokens', $path_tokens );
+}
+
+/**
+ * Add a template to the template cache.
+ *
+ * @param string $cache_key Object cache key.
+ * @param string $template Located template.
+ *
+ * @since 1.12
+ */
+function twer_set_template_cache( $cache_key, $template ) {
+  wp_cache_set( $cache_key, $template, 'treweler' );
+
+  $cached_templates = wp_cache_get( 'cached_templates', 'treweler' );
+  if ( is_array( $cached_templates ) ) {
+    $cached_templates[] = $cache_key;
+  } else {
+    $cached_templates = array( $cache_key );
+  }
+
+  wp_cache_set( 'cached_templates', $cached_templates, 'treweler' );
+}
+
+/**
+ * Given a tokenized path, this will expand the tokens to their full path.
+ *
+ * @param string $path The absolute path to expand.
+ * @param array $path_tokens An array keyed with the token, containing paths that should be expanded.
+ *
+ * @return string The absolute path.
+ * @since 1.13
+ */
+function twer_untokenize_path( $path, $path_tokens ) {
+  foreach ( $path_tokens as $token => $token_path ) {
+    $path = str_replace( '{{' . $token . '}}', $token_path, $path );
+  }
+
+  return $path;
+}
+
+/**
+ * Get other templates (e.g. map elements) passing attributes and including the file.
+ *
+ * @param string $template_name Template name.
+ * @param array $args Arguments. (default: array).
+ * @param string $template_path Template path. (default: '').
+ * @param string $default_path Default path. (default: '').
+ */
+function twer_get_template( $template_name, $args = array(), $template_path = '', $default_path = '' ) {
+  $cache_key = sanitize_key( implode( '-', array( 'template', $template_name, $template_path, $default_path, TWER_VERSION ) ) );
+  $template = (string) wp_cache_get( $cache_key, 'treweler' );
+
+  if ( ! $template ) {
+    $template = twer_locate_template( $template_name, $template_path, $default_path );
+
+    // Don't cache the absolute path so that it can be shared between web servers with different paths.
+    $cache_path = twer_tokenize_path( $template, twer_get_path_define_tokens() );
+
+    twer_set_template_cache( $cache_key, $cache_path );
+  } else {
+    // Make sure that the absolute path to the template is resolved.
+    $template = twer_untokenize_path( $template, twer_get_path_define_tokens() );
+  }
+
+  // Allow 3rd party plugin filter template file from their plugin.
+  $filter_template = apply_filters( 'twer_get_template', $template, $template_name, $args, $template_path, $default_path );
+
+  if ( $filter_template !== $template ) {
+    if ( ! file_exists( $filter_template ) ) {
+      /* translators: %s template */
+      twer_doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'treweler' ), '<code>' . $filter_template . '</code>' ), '1.13' );
+
+      return;
+    }
+    $template = $filter_template;
+  }
+
+  $action_args = array(
+    'template_name' => $template_name,
+    'template_path' => $template_path,
+    'located'       => $template,
+    'args'          => $args,
+  );
+
+  if ( ! empty( $args ) && is_array( $args ) ) {
+    if ( isset( $args['action_args'] ) ) {
+      twer_doing_it_wrong(
+        __FUNCTION__,
+        __( 'action_args should not be overwritten when calling wc_get_template.', 'woocommerce' ),
+        '3.6.0'
+      );
+      unset( $args['action_args'] );
+    }
+    extract( $args ); // @codingStandardsIgnoreLine
+  }
+
+  do_action( 'treweler_before_template_part', $action_args['template_name'], $action_args['template_path'], $action_args['located'], $action_args['args'] );
+
+  include $action_args['located'];
+
+  do_action( 'treweler_after_template_part', $action_args['template_name'], $action_args['template_path'], $action_args['located'], $action_args['args'] );
+}
+
+

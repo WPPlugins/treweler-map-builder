@@ -35,12 +35,19 @@ abstract class TWER_Meta_Boxes {
 
   protected $fields = [];
 
+  protected $nestedFields = [];
+
   protected $tabs = [];
+
+  protected $nestedTabs = [];
 
   protected $meta_box_settings = [];
 
+  abstract protected function setNestedTabs();
 
   abstract protected function set_fields();
+
+  abstract protected function setNestedFields();
 
   abstract protected function set_tabs();
 
@@ -71,9 +78,15 @@ abstract class TWER_Meta_Boxes {
 
     if ( $current_screen_id === $screen && $id === $this->meta_box_id ) {
       $this->set_tabs();
+      $this->setNestedTabs();
+
       $this->pre_init();
+
       $this->set_fields();
+      $this->setNestedFields();
+
       $this->fields = $this->prepare( $this->fields );
+      $this->nestedFields = $this->prepare( $this->nestedFields );
 
       if ( ! empty( $this->tabs ) ) {
         $sorted_fields = [];
@@ -83,6 +96,16 @@ abstract class TWER_Meta_Boxes {
         }
 
         $this->fields = $sorted_fields;
+      }
+
+      if ( ! empty( $this->nestedTabs ) ) {
+        $sorted_fields = [];
+
+        foreach ( $this->nestedFields as $field ) {
+          $sorted_fields[ $field['tab'] ][] = $field;
+        }
+
+        $this->nestedFields = $sorted_fields;
       }
 
       $this->meta_box_settings = $this->set_meta_box_settings($context, $id);
@@ -117,9 +140,15 @@ abstract class TWER_Meta_Boxes {
 
     if ( $screen_id === $this->metabox ) {
       $this->set_tabs();
+      $this->setNestedTabs();
+
       $this->pre_init();
+
       $this->set_fields();
+      $this->setNestedFields();
       $this->fields = $this->prepare( $this->fields );
+      $this->nestedFields = $this->prepare( $this->nestedFields );
+
       $this->meta_box_settings = $this->set_meta_box_settings();
     }
   }
@@ -265,6 +294,10 @@ abstract class TWER_Meta_Boxes {
             }
           } else {
             $value = $field['value'];
+          }
+
+          if($field['type'] === 'number') {
+            $value = str_replace(',', '.', $value);
           }
 
           $field['value'] = $value;
@@ -435,7 +468,9 @@ abstract class TWER_Meta_Boxes {
         'label_image_add'    => esc_html__( 'Select Image', 'treweler' ),
         'gallery_images'     => [],
 
-        'row_controls' => []
+        'row_controls' => [],
+        'labelThDescription' => '',
+        'labelThClass' => ''
       ] );
     }
     unset( $field );
@@ -448,9 +483,10 @@ abstract class TWER_Meta_Boxes {
     $smarty = new TWER_Smarty();
     wp_nonce_field( 'treweler_save_data', 'treweler_meta_nonce');
 
-
+    $smarty->assign( 'nestedTabs', apply_filters( $this->metabox . '_assign_nestedTabs', $this->nestedTabs, $this->metabox ) );
     $smarty->assign( 'tabs', apply_filters( $this->metabox . '_assign_tabs', $this->tabs, $this->metabox ) );
     $smarty->assign( 'fields', apply_filters( $this->metabox . '_assign_fields', $this->fields, $this->metabox ) );
+    $smarty->assign( 'nestedFields', apply_filters( $this->metabox . '_assign_nestedFields', $this->nestedFields, $this->metabox ) );
     $smarty->assign( 'settings', apply_filters( $this->metabox . '_assign_settings', $this->meta_box_settings, $this->metabox ) );
     $smarty->display( 'metabox.tpl' );
   }

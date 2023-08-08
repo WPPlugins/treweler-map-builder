@@ -26,6 +26,12 @@ if ( ! class_exists( 'TWER_Meta_Boxes', false ) ) {
  */
 class TWER_Meta_Box_Shape_Details extends TWER_Meta_Boxes {
 
+  protected function setNestedFields() {
+
+  }
+
+  protected function setNestedTabs() {
+  }
   protected function set_tabs() {
     $this->tabs = [
       'styles' => esc_html__( 'Styles', 'treweler' )
@@ -53,14 +59,14 @@ class TWER_Meta_Box_Shape_Details extends TWER_Meta_Boxes {
         'name'        => 'map_lnglat',
         'row_class'   => 'twer-row js-twer-row d-none',
         'label'       => esc_html__( 'Map Coordinates', 'treweler' ),
-        'value'       => '[-74.5, 40]'
+        'value'       => '[0.1, 0.1]'
       ],
       [
         'type'        => 'text',
         'name'        => 'map_zoom',
         'row_class'   => 'twer-row js-twer-row d-none',
         'label'       => esc_html__( 'Map Zoom', 'treweler' ),
-        'value'       => '9'
+        'value'       => '0.00'
       ],
       [
         'type'        => 'textarea',

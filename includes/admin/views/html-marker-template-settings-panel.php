@@ -9,9 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$post_id = isset( $post->ID ) ? $post->ID : '';
+$post_id = get_the_ID();
 
 $setMap = get_post_meta( $post_id, '_treweler_marker_map_id', true );
+
+
 $args   = [
 	'post_type'      => 'map',
 	'post_status'    => 'publish',
@@ -38,7 +40,7 @@ if ( ( isset( $ll1 ) && trim( $ll1 ) == "" ) || ! isset( $ll1 ) ) {
 	$ll1 = 0;
 }
 
-$marker_zoom = isset( $cust["_treweler_marker_zoom"] ) ? $cust["_treweler_marker_zoom"][0] : 0;
+$marker_zoom = isset( $cust["_treweler_marker_zoom"] ) ? $cust["_treweler_marker_zoom"][0] : 0.00;
 
 $marker_color = isset( $cust["_treweler_marker_color"] ) ? $cust["_treweler_marker_color"][0] : '#4b7715';
 
@@ -64,8 +66,12 @@ $markerIconSize = isset( $cust["_treweler_marker_icon_size"] ) ? $cust["_trewele
 					$map_style = trim( get_post_meta( $p->ID, '_treweler_map_custom_style',
 						true ) ) != "" ? get_post_meta( $p->ID, '_treweler_map_custom_style',
 						true ) : get_post_meta( $p->ID, '_treweler_map_styles', true );
+
+                    $mapProjection = get_post_meta($p->ID, '_treweler_map_projection', true);
+                    $mapProjection = !empty($mapProjection) ? $mapProjection : 'mercator';
 					?>
                     <option value="<?php echo esc_attr( $p->ID ); ?>"
+                            data-map-projection="<?php echo esc_attr($mapProjection); ?>"
                             data-map_style="<?php echo esc_attr( $map_style ); ?>" <?php echo( $setMap == $p->ID ? 'selected' : '' ); ?>><?php echo esc_html( $p->post_title ); ?></option>
 				<?php }
 			} ?>

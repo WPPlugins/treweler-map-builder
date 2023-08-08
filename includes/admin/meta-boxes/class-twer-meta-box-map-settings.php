@@ -28,6 +28,12 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
 
   protected $metabox = 'twer-map-settings';
 
+  protected function setNestedFields() {
+
+  }
+  protected function setNestedTabs() {
+  }
+
   protected function set_tabs() {
   }
 
@@ -41,18 +47,18 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
         'group_class' => 'form-group col-12',
         'label'       => esc_html__( 'Styles', 'treweler' ),
         'options'     => [
-          "mapbox://styles/mapbox/streets-v11"                  => esc_html__( 'Streets', 'treweler' ),
-          "mapbox://styles/mapbox/outdoors-v11"                 => esc_html__( 'Outdoors', 'treweler' ),
-          "mapbox://styles/mapbox/light-v10"                    => esc_html__( 'Streets Light', 'treweler' ),
-          "mapbox://styles/mapbox/dark-v10"                     => esc_html__( 'Streets Dark', 'treweler' ),
+          "mapbox://styles/mapbox/streets-v12"                  => esc_html__( 'Streets', 'treweler' ),
+          "mapbox://styles/mapbox/outdoors-v12"                 => esc_html__( 'Outdoors', 'treweler' ),
+          "mapbox://styles/mapbox/light-v11"                    => esc_html__( 'Streets Light', 'treweler' ),
+          "mapbox://styles/mapbox/dark-v11"                     => esc_html__( 'Streets Dark', 'treweler' ),
           "mapbox://styles/mapbox/satellite-v9"                 => esc_html__( 'Satellite', 'treweler' ),
-          "mapbox://styles/mapbox/satellite-streets-v11"        => esc_html__( 'Satellite Streets', 'treweler' ),
-          "mapbox://styles/mapbox/navigation-preview-day-v4"    => esc_html__( 'Navigations Preview Day', 'treweler' ),
-          "mapbox://styles/mapbox/navigation-preview-night-v4"  => esc_html__( 'Navigations Preview Night', 'treweler' ),
+          "mapbox://styles/mapbox/satellite-streets-v12"        => esc_html__( 'Satellite Streets', 'treweler' ),
+          "mapbox://styles/mapbox/navigation-day-v1"    => esc_html__( 'Navigation Day', 'treweler' ),
+          "mapbox://styles/mapbox/navigation-night-v1"  => esc_html__( 'Navigation Night', 'treweler' ),
           "mapbox://styles/mapbox/navigation-guidance-day-v4"   => esc_html__( 'Navigations Guidance Day', 'treweler' ),
           "mapbox://styles/mapbox/navigation-guidance-night-v4" => esc_html__( 'Navigations Guidance Night', 'treweler' ),
         ],
-        'selected'    => 'mapbox://styles/mapbox/streets-v11'
+        'selected'    => 'mapbox://styles/mapbox/streets-v12'
       ],
       [
         'type'        => 'text',
@@ -74,7 +80,7 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
             'id'          => 'latitude',
             'atts'        => [ 'min="-85"', 'max="85"', 'step=".00000000000000001"' ],
             'group_class' => 'form-group col-12',
-            'value'       => '40.730610',
+            'value'       => '0',
             'placeholder' => esc_html__( 'Latitude', 'treweler' )
           ],
           [
@@ -83,7 +89,7 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
             'id'          => 'longitude',
             'group_class' => 'form-group col-12',
             'atts'        => [ 'min="-180"', 'max="180"', 'step=".00000000000000001"' ],
-            'value'       => '-73.935242',
+            'value'       => '0',
             'placeholder' => esc_html__( 'Longitude', 'treweler' )
           ],
           [
@@ -94,15 +100,6 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
             'style'        => 'default',
             'label_inline' => esc_html__( 'Use the map preview', 'treweler' ),
             'checked'      => true
-          ],
-          [
-            'type'         => 'checkbox',
-            'name'         => 'geoposition',
-            'id'           => '_treweler_map_geoposition',
-            'group_class'  => 'form-group col-12 twer-is-pro-field',
-            'style'        => 'default',
-            'label_inline' => esc_html__( 'Use user\'s current location', 'treweler' ),
-            'checked'      => false
           ],
         ]
       ],
@@ -237,20 +234,17 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
         }
       }
 
-      $ll0 = isset( $ll0 ) ? $ll0 : 40.730610;
-      $ll1 = isset( $ll1 ) ? $ll1 : - 73.935242;
+      $ll0 = isset( $ll0 ) ? $ll0 : 0;
+      $ll1 = isset( $ll1 ) ? $ll1 : 0;
 
       $prevVal = isset( $meta_data->map_latlng_prev ) ? $meta_data->map_latlng_prev : is_int( $post_id );
       if(is_array($prevVal)) {
         $prevVal = reset($prevVal);
       }
 
-      $posVal = isset( $meta_data->map_geoposition ) ? $meta_data->map_geoposition : '';
-      if(is_array($posVal)) {
-        $posVal = reset($posVal);
-      }
+
       $map_latlng_prev = checked( $prevVal, true, false );
-      $map_geoposition = checked( $posVal, true, false );
+
 
       $map_zoom = isset( $post_meta_old["_treweler_map_zoom"] ) ? $post_meta_old["_treweler_map_zoom"][0] : 0;
       $map_min_zoom = isset( $post_meta_old["_treweler_map_min_zoom"] ) ? $post_meta_old["_treweler_map_min_zoom"][0] : 0;
@@ -284,9 +278,6 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
                   break;
                 case '_treweler_map_initial_point[latlng_prev]':
                   $group['checked'] = empty( $map_latlng_prev ) ? false : true;
-                  break;
-                case '_treweler_map_initial_point[geoposition]':
-                  $group['checked'] = empty( $map_geoposition ) ? false : true;
                   break;
               }
             }

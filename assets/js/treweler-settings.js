@@ -5238,10 +5238,21 @@ let _properties = null;
 
 function properties() {
   if (!_properties && typeof document == "object" && document.body) {
-    let names = [];
+    let {
+      style
+    } = document.body,
+        names = [],
+        seen = new Set();
 
-    for (let prop in document.body.style) {
-      if (!/[A-Z]|^-|^(item|length)$/.test(prop)) names.push(prop);
+    for (let prop in style) if (prop != "cssText" && prop != "cssFloat") {
+      if (typeof style[prop] == "string") {
+        if (/[A-Z]/.test(prop)) prop = prop.replace(/[A-Z]/g, ch => "-" + ch.toLowerCase());
+
+        if (!seen.has(prop)) {
+          names.push(prop);
+          seen.add(prop);
+        }
+      }
     }
 
     _properties = names.sort().map(name => ({
@@ -5253,7 +5264,7 @@ function properties() {
   return _properties || [];
 }
 
-const pseudoClasses = /*@__PURE__*/["active", "after", "before", "checked", "default", "disabled", "empty", "enabled", "first-child", "first-letter", "first-line", "first-of-type", "focus", "hover", "in-range", "indeterminate", "invalid", "lang", "last-child", "last-of-type", "link", "not", "nth-child", "nth-last-child", "nth-last-of-type", "nth-of-type", "only-of-type", "only-child", "optional", "out-of-range", "placeholder", "read-only", "read-write", "required", "root", "selection", "target", "valid", "visited"].map(name => ({
+const pseudoClasses = /*@__PURE__*/["active", "after", "any-link", "autofill", "backdrop", "before", "checked", "cue", "default", "defined", "disabled", "empty", "enabled", "file-selector-button", "first", "first-child", "first-letter", "first-line", "first-of-type", "focus", "focus-visible", "focus-within", "fullscreen", "has", "host", "host-context", "hover", "in-range", "indeterminate", "invalid", "is", "lang", "last-child", "last-of-type", "left", "link", "marker", "modal", "not", "nth-child", "nth-last-child", "nth-last-of-type", "nth-of-type", "only-child", "only-of-type", "optional", "out-of-range", "part", "placeholder", "placeholder-shown", "read-only", "read-write", "required", "right", "root", "scope", "selection", "slotted", "target", "target-text", "valid", "visited", "where"].map(name => ({
   type: "class",
   label: name
 }));
@@ -5339,6 +5350,7 @@ highlighting and indentation information.
 
 
 const cssLanguage = /*@__PURE__*/_codemirror_language__WEBPACK_IMPORTED_MODULE_1__.LRLanguage.define({
+  name: "css",
   parser: /*@__PURE__*/_lezer_css__WEBPACK_IMPORTED_MODULE_0__.parser.configure({
     props: [/*@__PURE__*/_codemirror_language__WEBPACK_IMPORTED_MODULE_1__.indentNodeProp.add({
       Declaration: /*@__PURE__*/(0,_codemirror_language__WEBPACK_IMPORTED_MODULE_1__.continuedIndent)()

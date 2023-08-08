@@ -151,15 +151,15 @@ function smarty_function_html_select( $params, Smarty_Internal_Template $templat
 
 
   if ( $multipleInputHidden ) {
-    echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="">';
+    echo '<input type="hidden" name="' . $name . '" value="">';
     $name = $name . '[]';
   }
 
   if ( ! empty( $name ) ) {
-    $_html_class = ! empty( $class ) ? ' class="' . esc_attr($class) . '"' : '';
-    $_html_id = ! empty( $id ) ? ' id="' . esc_attr($id) . '"' : '';
+    $_html_class = ! empty( $class ) ? ' class="' . $class . '"' : '';
+    $_html_id = ! empty( $id ) ? ' id="' . $id . '"' : '';
     $_html_result =
-      '<select name="' . esc_attr($name) . '"' . $_html_class . $_html_id . $extra . ' ' . implode(' ', $atts) .'>' . "\n" . $_html_result .
+      '<select name="' . $name . '"' . $_html_class . $_html_id . $extra . ' ' . implode(' ', $atts) .'>' . "\n" . $_html_result .
       '</select>' . "\n";
   }
 
@@ -179,7 +179,7 @@ function smarty_function_html_select( $params, Smarty_Internal_Template $templat
 function smarty_function_html_select_optoutput( $key, $value, $selected, $id, $class, &$idx ) {
   if ( ! is_array( $value ) ) {
     $_key = smarty_function_escape_special_chars( $key );
-    $_html_result = '<option value="' . esc_attr($_key) . '"';
+    $_html_result = '<option value="' . $_key . '"';
     if ( is_array( $selected ) ) {
       if ( isset( $selected[ $_key ] ) ) {
         $_html_result .= ' selected="selected"';
@@ -204,7 +204,7 @@ function smarty_function_html_select_optoutput( $key, $value, $selected, $id, $c
     } else {
       $value = smarty_function_escape_special_chars( (string) $value );
     }
-    $_html_result .= $_html_class . $_html_id . '>' . esc_html($value) . '</option>' . "\n";
+    $_html_result .= $_html_class . $_html_id . '>' . $value . '</option>' . "\n";
     $idx ++;
   } else {
     $_idx = 0;

@@ -26,6 +26,12 @@ if ( ! class_exists( 'TWER_Meta_Boxes', false ) ) {
  */
 class TWER_Meta_Box_Page_Map extends TWER_Meta_Boxes {
 
+  protected function setNestedFields() {
+
+  }
+
+  protected function setNestedTabs() {
+  }
   protected function set_tabs() {
   }
 
@@ -106,7 +112,7 @@ class TWER_Meta_Box_Page_Map extends TWER_Meta_Boxes {
             'atts' => ['min="-85"', 'max="85"', 'step=".00000000000000001"'],
             'group_class' => 'form-group col-12',
             'value' => '',
-            'placeholder' => esc_html__('Latitude', 'treweler' )
+            'placeholder' => esc_html__('Latitude', 'treweler')
           ],
           [
             'type'  => 'number',
@@ -114,7 +120,7 @@ class TWER_Meta_Box_Page_Map extends TWER_Meta_Boxes {
             'group_class' => 'form-group col-12',
             'atts' => ['min="-180"', 'max="180"', 'step=".00000000000000001"'],
             'value' => '',
-            'placeholder' => esc_html__('Longitude', 'treweler' )
+            'placeholder' => esc_html__('Longitude', 'treweler')
           ],
         ]
       ],

@@ -3,7 +3,7 @@
  * Post Types Admin
  *
  * @package  Treweler/admin
- * @version  1.0
+ * @version  0.24
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -195,6 +195,18 @@ class TWER_Admin_Post_Types {
         include_once 'list-tables/class-twer-admin-list-table-route.php';
         $twer_list_table = new TWER_Admin_List_Table_Route();
         break;
+      case 'edit-twer-custom-fields':
+        include_once 'list-tables/class-twer-admin-list-table-custom-fields.php';
+        $twer_list_table = new TWER_Admin_List_Table_Custom_Fields();
+        break;
+      case 'edit-twer-templates':
+        include_once 'list-tables/class-twer-admin-list-table-templates.php';
+        $twer_list_table = new TWER_Admin_List_Table_Templates();
+        break;
+      case 'edit-twer-shapes':
+        include_once 'list-tables/class-twer-admin-list-table-shapes.php';
+        $twer_list_table = new TWER_Admin_List_Table_Shapes();
+        break;
     }
 
     // Ensure the table handler is only loaded once. Prevents multiple loads if a plugin calls check_ajax_referer many times.
@@ -249,6 +261,63 @@ class TWER_Admin_Post_Types {
         '<strong>' . date_i18n( esc_html__( 'M j, Y @ G:i', 'treweler' ), strtotime( $post->post_date ) ) . '</strong>'
       ),
       10 => esc_html__( 'Route draft updated.', 'treweler' )
+    ];
+
+    $messages['twer-custom-fields'] = [
+      0  => '', // Unused. Messages start at index 1.
+      1  => esc_html__( 'Custom field updated.', 'treweler' ),
+      2  => esc_html__( 'Custom field updated.', 'treweler' ),
+      3  => esc_html__( 'Custom field deleted.', 'treweler' ),
+      4  => esc_html__( 'Custom field updated.', 'treweler' ),
+      5  => esc_html__( 'Custom field restored.', 'treweler' ),
+      6  => esc_html__( 'Custom field updated.', 'treweler' ),
+      7  => esc_html__( 'Custom field saved.', 'treweler' ),
+      8  => esc_html__( 'Custom field submitted.', 'treweler' ),
+      9  => sprintf(
+      /* translators: %s: date */
+        '%s %s.',
+        esc_html__( 'Custom field scheduled for:', 'treweler' ),
+        '<strong>' . date_i18n( esc_html__( 'M j, Y @ G:i', 'treweler' ), strtotime( $post->post_date ) ) . '</strong>'
+      ),
+      10 => esc_html__( 'Custom field draft updated.', 'treweler' )
+    ];
+
+    $messages['twer-templates'] = [
+      0  => '', // Unused. Messages start at index 1.
+      1  => esc_html__( 'Template updated.', 'treweler' ),
+      2  => esc_html__( 'Template updated.', 'treweler' ),
+      3  => esc_html__( 'Template deleted.', 'treweler' ),
+      4  => esc_html__( 'Template updated.', 'treweler' ),
+      5  => esc_html__( 'Template restored.', 'treweler' ),
+      6  => esc_html__( 'Template updated.', 'treweler' ),
+      7  => esc_html__( 'Template saved.', 'treweler' ),
+      8  => esc_html__( 'Template submitted.', 'treweler' ),
+      9  => sprintf(
+      /* translators: %s: date */
+        '%s %s.',
+        esc_html__( 'Template scheduled for:', 'treweler' ),
+        '<strong>' . date_i18n( esc_html__( 'M j, Y @ G:i', 'treweler' ), strtotime( $post->post_date ) ) . '</strong>'
+      ),
+      10 => esc_html__( 'Template draft updated.', 'treweler' )
+    ];
+
+    $messages['twer-shapes'] = [
+      0  => '', // Unused. Messages start at index 1.
+      1  => esc_html__( 'Shape updated.', 'treweler' ),
+      2  => esc_html__( 'Shape updated.', 'treweler' ),
+      3  => esc_html__( 'Shape deleted.', 'treweler' ),
+      4  => esc_html__( 'Shape updated.', 'treweler' ),
+      5  => esc_html__( 'Shape restored.', 'treweler' ),
+      6  => esc_html__( 'Shape updated.', 'treweler' ),
+      7  => esc_html__( 'Shape saved.', 'treweler' ),
+      8  => esc_html__( 'Shape submitted.', 'treweler' ),
+      9  => sprintf(
+      /* translators: %s: date */
+        '%s %s.',
+        esc_html__( 'Shape scheduled for:', 'treweler' ),
+        '<strong>' . date_i18n( esc_html__( 'M j, Y @ G:i', 'treweler' ), strtotime( $post->post_date ) ) . '</strong>'
+      ),
+      10 => esc_html__( 'Shape draft updated.', 'treweler' )
     ];
 
     $messages['marker'] = [
@@ -333,6 +402,57 @@ class TWER_Admin_Post_Types {
         $bulk_counts['untrashed'], 'treweler' ),
     ];
 
+    $bulk_messages['twer-custom-fields'] = [
+      /* translators: %s: custom field count */
+      'updated'   => _n( '%s custom field updated.', '%s custom fields updated.', $bulk_counts['updated'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'locked'    => _n( '%s custom field not updated, somebody is editing it.',
+        '%s custom fields not updated, somebody is editing them.', $bulk_counts['locked'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'deleted'   => _n( '%s custom field permanently deleted.', '%s custom fields permanently deleted.',
+        $bulk_counts['deleted'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'trashed'   => _n( '%s custom field moved to the Trash.', '%s custom fields moved to the Trash.',
+        $bulk_counts['trashed'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'untrashed' => _n( '%s custom field restored from the Trash.', '%s custom fields restored from the Trash.',
+        $bulk_counts['untrashed'], 'treweler' ),
+    ];
+
+    $bulk_messages['twer-templates'] = [
+      /* translators: %s: custom field count */
+      'updated'   => _n( '%s template updated.', '%s templates updated.', $bulk_counts['updated'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'locked'    => _n( '%s template not updated, somebody is editing it.',
+        '%s templates not updated, somebody is editing them.', $bulk_counts['locked'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'deleted'   => _n( '%s template permanently deleted.', '%s templates permanently deleted.',
+        $bulk_counts['deleted'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'trashed'   => _n( '%s template moved to the Trash.', '%s templates moved to the Trash.',
+        $bulk_counts['trashed'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'untrashed' => _n( '%s template restored from the Trash.', '%s templates restored from the Trash.',
+        $bulk_counts['untrashed'], 'treweler' ),
+    ];
+
+    $bulk_messages['twer-shapes'] = [
+      /* translators: %s: custom field count */
+      'updated'   => _n( '%s shape updated.', '%s shapes updated.', $bulk_counts['updated'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'locked'    => _n( '%s shape not updated, somebody is editing it.',
+        '%s shapes not updated, somebody is editing them.', $bulk_counts['locked'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'deleted'   => _n( '%s shape permanently deleted.', '%s shapes permanently deleted.',
+        $bulk_counts['deleted'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'trashed'   => _n( '%s shape moved to the Trash.', '%s shapes moved to the Trash.',
+        $bulk_counts['trashed'], 'treweler' ),
+      /* translators: %s: custom field count */
+      'untrashed' => _n( '%s shape restored from the Trash.', '%s shapes restored from the Trash.',
+        $bulk_counts['untrashed'], 'treweler' ),
+    ];
+
     return $bulk_messages;
   }
 
@@ -364,6 +484,15 @@ class TWER_Admin_Post_Types {
         break;
       case 'route':
         $text = esc_html__( 'Route name', 'treweler' );
+        break;
+      case 'twer-custom-fields':
+        $text = esc_html__( 'Field Name', 'treweler' );
+        break;
+      case 'twer-templates':
+        $text = esc_html__( 'Template Name', 'treweler' );
+        break;
+      case 'twer-shapes':
+        $text = esc_html__( 'Shape Name', 'treweler' );
         break;
     }
 
@@ -414,7 +543,24 @@ class TWER_Admin_Post_Types {
               <div id="directions"></div>
           </div>
         <?php
+      } elseif ( 'twer-shapes' === $post_type ) {
+        $message_text = '';
+        ob_start();
+        ?>
+          <p><?php printf( esc_html__( 'In draw mode :%s
+    - Alt + Drag with left click to create nodes with bezier handles.%s
+    - Left click to create nodes without handles.', 'treweler' ), '<br>', '<br>' ); ?></p>
+
+          <p><?php printf( esc_html__( 'In edit mode :%s
+              - Drag with Left click on a handle to move it.%s
+              - Alt + Drag with left click on a handle to break handle symetry.', 'treweler' ), '<br>', '<br>' ); ?></p>
+        <?php
+        $message_text = ob_get_clean();
+
+        echo '<div id="js-twer-map-msg" class="twer-map-message">' . $message_text . '</div>';
+        echo '<div id="js-twer-map" class="twer-map"></div>';
       }
+
       echo '</div>';
     }
   }

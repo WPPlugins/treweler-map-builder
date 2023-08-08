@@ -11078,8 +11078,8 @@ jQuery.noConflict();
       }
     }
 
-    var tabs = $('.nav-tabs'),
-        $tab = $('a[data-toggle="tab"]'); // Open default saved active Tab
+    var tabs = $('.nav-tabs:not(.js-not-save-state-for-tab)'),
+        $tab = $('a[data-toggle="tab"]:not(.js-not-save-state-for-tab)'); // Open default saved active Tab
 
     if (tabs.length > 0) {
       tabs.each(function () {
@@ -11104,102 +11104,20 @@ jQuery.noConflict();
         let id = $(e.target).closest('.nav-tabs').attr('id');
         id += window.location.href.replace(/\//g, '_');
         id = id.replace(/\./g, '_');
-        localStorage.setItem("nav_" + id, $(e.target).attr('href')); //console.log("nav_" + id, '------------', $(e.target).attr('href'));
+        localStorage.setItem("nav_" + id, $(e.target).attr('href'));
       }
 
       $('.CodeMirror').each(function (i, el) {
         el.CodeMirror.refresh();
       });
-    }); //$(document).on('click', '.js-twer-colorpicker .btn', function(e){
-    //    e.preventDefault();
-    //
-    //    const $colorPicker = $(this);
-    //    const $colorPickerCell = $colorPicker.children('span');
-    //    const $colorPickerWrap = $colorPicker.closest('.js-twer-colorpicker');
-    //    const $palette = $colorPickerWrap.find('.js-twer-colorpicker-palette');
-    //    const $colorInput = $colorPickerWrap.find('.js-twer-colorpicker-color');
-    //    const $colorDefaultInput = $colorPickerWrap.find('.js-twer-colorpicker-custom-color');
-    //
-    //    if ($palette.find('.a-color-picker').length === 0) {
-    //        TWER_HELPERS.AColorPicker.from($palette[0]).on('change', (picker, color) => {
-    //            $colorPickerCell.css('background-color', picker.color);
-    //            $colorInput.val(picker.color);
-    //            $palette.attr('acp-color', picker.color);
-    //        }).on('coloradd', (picker, color) => {
-    //            let cca = $colorDefaultInput;
-    //            if (cca.val().indexOf('|' + color) === -1) {
-    //                cca.val(cca.val() + '|' + color);
-    //                jQuery.ajax({
-    //                    url: twer_ajax.url,
-    //                    type: 'POST',
-    //                    data: {action: 'treweler_add_colorpicker_custom_color', cust_color: cca.val()},
-    //                    success: function (response) {
-    //                        let defaultCP = $palette.attr('default-palette');
-    //                        $palette.attr('acp-palette', defaultCP + '' + response);
-    //                        $palette.attr('acp-palette', defaultCP + '' + response);
-    //                        $palette.attr('acp-palette', defaultCP + '' + response);
-    //                    }
-    //                });
-    //            }
-    //        }).on('colorremove', (picker, color) => {
-    //            let ccr = $colorDefaultInput;
-    //            if (ccr.val().indexOf('|' + color) !== -1) {
-    //                let sc = ccr.val().replace('|' + color, '');
-    //                ccr.val(sc);
-    //                jQuery.ajax({
-    //                    url: twer_ajax.url,
-    //                    type: 'POST',
-    //                    data: {action: 'treweler_add_colorpicker_custom_color', cust_color: ccr.val()},
-    //                    success: function (response) {
-    //                        let defaultCP = $palette.attr('default-palette');
-    //                        $palette.attr('acp-palette', defaultCP + '' + response);
-    //                    }
-    //                });
-    //            }
-    //        });
-    //    } else {
-    //        $palette.find('.a-color-picker').remove();
-    //    }
-    //
-    //});
-    //$(document).on('click', '.js-twer-colorpicker-palette',function (event) {
-    //    event.stopPropagation();
-    //});
-    //
-    //
-    //
-    //
-    //const $picker = jQuery( '.js-twer-iconpicker' ).fontIconPicker( {
-    //    iconGenerator: function( icon ) {
-    //        return '<i class="material-icons">'+icon+'</i>';
-    //    }
-    //} ).on('change', function() {
-    //    //pickerMapApply(['treweler-picker','treweler-picker-dot'], ['treweler-balloon-icon-picker', 'treweler-dot-icon-picker'], ['balloon_icon_color', 'dot_icon_color'], ['treweler-balloon-icon-size', 'treweler-dot-icon-size']);
-    //}).on('open', function(){
-    //
-    //});
-    //const xhr = new XMLHttpRequest();
-    //
-    //xhr.open('GET', twer_ajax.fonts_url + 'material-icons.json');
-    //xhr.send();
-    //
-    //xhr.onload = () => {
-    //    if (xhr.status >= 200 && xhr.status < 300) {
-    //        const icons = xhr.response;
-    //
-    //        if (icons) {
-    //            $picker.setIcons(JSON.parse(icons));
-    //
-    //        }
-    //    } else {
-    //        console.log(`Error: ${xhr.status}: ${xhr.statusText}`);
-    //    }
-    //};
-    //
-    //xhr.onerror = () => console.log(xhr.statusText);
-
+    });
     $('.js-twer-select-2').select2({
       placeholder: 'No maps selected'
+    });
+    $('.twer-tr-toggle:not(.d-none) select.js-field-multiselect').select2({
+      placeholder: 'No values selected',
+      width: '100%',
+      minimumResultsForSearch: -1
     });
     $('#treweler-store-locator-radius-size').select2({
       placeholder: '',

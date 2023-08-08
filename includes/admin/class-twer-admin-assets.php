@@ -26,6 +26,22 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
       add_action( 'admin_print_scripts', [ $this, 'admin_print_scripts' ] );
       add_action( 'admin_footer', [ $this, 'print_uploader_scripts' ], 1 );
       add_action( 'admin_head', [ $this, 'printAdminHeadStyles' ], 1 );
+
+      add_action('admin_enqueue_scripts', [$this, 'admin_scripts_unloader'], 999);
+    }
+
+    function admin_scripts_unloader() {
+      $screen = get_current_screen();
+      $screen_id = $screen->id ?? '';
+
+      if ( in_array( $screen_id, twer_get_screen_ids(), true ) ) {
+        wp_dequeue_style( 'select2' );
+        wp_deregister_style( 'select2' );
+
+        wp_dequeue_script( 'select2' );
+        wp_deregister_script( 'select2' );
+
+      }
     }
 
     function printAdminHeadStyles() {
@@ -34,7 +50,7 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
 
       if ( $screen_id === 'plugins' && TWER_IS_FREE ) { ?>
           <style>
-            [data-slug="treweler-map-builder"] .row-actions {
+            [data-slug="treweler"] .row-actions {
               white-space: nowrap;
             }
           </style>
@@ -67,7 +83,7 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
       $suffix = defined( 'STYLE_DEBUG' ) && STYLE_DEBUG ? '' : '.min';
 
 
-      if ( in_array( $screen_id, twer_get_free_screen_ids() ) ) {
+      if ( TWER_IS_FREE && in_array( $screen_id, twer_get_free_screen_ids() ) ) {
         wp_enqueue_style( 'treweler-free', TWER()->plugin_url() . '/assets/css/treweler-free' . $suffix . '.css', [], TWER_VERSION );
       }
 
@@ -75,7 +91,7 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
       // Register admin styles.
       if ( in_array( $screen_id, twer_get_screen_ids() ) || $screen_id === 'page' ) {
         if ( $screen_id === 'marker' || $screen_id === 'twer-templates' ) {
-          wp_enqueue_style( 'treweler-icons', 'https://fonts.googleapis.com/css2?family=Material+Icons', [], TWER_VERSION );
+          wp_enqueue_style( 'treweler-icons', 'https://fonts.googleapis.com/css2?family=Material+Icons&display=block', [], TWER_VERSION );
         }
 
         if ( $screen_id !== 'twer-custom-fields' && $screen_id !== 'treweler_page_treweler-settings' && $screen_id !== 'page' ) {
@@ -100,7 +116,7 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
      */
     public function admin_scripts() {
       $screen = get_current_screen();
-      $screen_id = $screen ? $screen->id : '';
+      $screen_id = $screen->id ?? '';
       $suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
       $custom_color = get_option( 'treweler_mapbox_colorpicker_custom_color' );
@@ -124,6 +140,8 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
       // Register scripts.
       if ( in_array( $screen_id, twer_get_screen_ids() ) ) {
 
+
+
         wp_enqueue_media();
         wp_enqueue_script( 'jquery-ui-slider' );
         wp_enqueue_script( 'jquery-ui-sortable' );
@@ -140,7 +158,10 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
           wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-map' . $suffix . '.js', [ 'jquery', 'jquery-ui-sortable' ], TWER_VERSION, true );
           if(!TWER_IS_FREE) {
             wp_enqueue_script( 'treweler-boundaries', TWER()->plugin_url() . '/assets/js/treweler-manage-boundaries' . $suffix . '.js', [ 'treweler-script' ], TWER_VERSION, true );
+            wp_enqueue_script( 'treweler-store-locator', TWER()->plugin_url() . '/assets/js/treweler-manage-store-locator' . $suffix . '.js', [ 'treweler-script' ], TWER_VERSION, true );
+            wp_enqueue_script( 'treweler-tour', TWER()->plugin_url() . '/assets/js/treweler-manage-tour' . $suffix . '.js', ['treweler-script'], TWER_VERSION, true );
           }
+
           wp_enqueue_script( 'treweler-shortcode', TWER()->plugin_url() . '/assets/js/treweler-manage-shortcode' . $suffix . '.js', [ 'treweler-script' ], TWER_VERSION, true );
         } elseif ( $screen_id === 'marker' ) {
 
@@ -157,7 +178,7 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
             foreach ( $cpt_templates as $template ) {
               $id = isset( $template->ID ) ? $template->ID : 0;
               $meta = twer_get_data( $id );
-
+              $meta->uniqueTemplateCustomFieldsIds = twerGetUniqueCustomFieldsIds($id);
               $templates[ $id ] = $meta;
             }
 
@@ -193,8 +214,8 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
               $map_style = trim( get_post_meta( $id, '_treweler_map_custom_style',
                 true ) ) != "" ? get_post_meta( $id, '_treweler_map_custom_style',
                 true ) : get_post_meta( $id, '_treweler_map_styles', true );
-
-              $maps[ $id ] = $map_style;
+              $mapProjection = get_post_meta($id, '_treweler_map_projection', true);
+              $maps[ $id ] = [ 'style' =>  $map_style, 'projection' => $mapProjection ];
             }
           }
           $wp_localize_script['maps'] = $maps;
@@ -204,7 +225,8 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
           $map_id = get_post_meta( $post_id, '_treweler_map_id', true );
 
 
-          $current_style_map = 'mapbox://styles/mapbox/streets-v11';
+          $current_style_map = 'mapbox://styles/mapbox/streets-v12';
+          $mapProjection = 'mercator';
 
           if ( ! empty( $map_id ) ) {
             if ( is_array( $map_id ) ) {
@@ -216,9 +238,13 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
             $current_style_map = trim( get_post_meta( $current_style_map_id, '_treweler_map_custom_style',
               true ) ) != "" ? get_post_meta( $current_style_map_id, '_treweler_map_custom_style',
               true ) : get_post_meta( $current_style_map_id, '_treweler_map_styles', true );
+
+            $mapProjection = get_post_meta($current_style_map_id, '_treweler_map_projection', true);
+            $mapProjection = !empty($mapProjection) ? $mapProjection : 'mercator';
           }
 
           $wp_localize_script['current_style_map'] = $current_style_map;
+          $wp_localize_script['mapProjection'] = $mapProjection;
 
         } elseif ( $screen_id === 'treweler_page_treweler-settings' ) {
           wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-settings' . $suffix . '.js', [ 'jquery', 'wp-i18n' ], TWER_VERSION, true );

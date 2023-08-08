@@ -108,7 +108,20 @@ class TWER_Admin_List_Table_Custom_Fields extends TWER_Admin_List_Table {
   protected function render_field_type_column() {
     $post_id = isset( $this->object->ID ) ? $this->object->ID : 0;
     $data = twer_get_data( $post_id );
-    $field_type = isset( $data->custom_field_type ) ? ucfirst( $data->custom_field_type ) : '';
+    $field_type = isset( $data->custom_field_type ) ? $data->custom_field_type : '';
+
+    switch ( $field_type ) {
+      case 'true_false' :
+        $field_type = __( 'True/False', 'treweler' );
+        break;
+      case 'text' :
+        $field_type = __( 'Text & Title', 'treweler' );
+        break;
+      default :
+        $field_type = ucfirst( $field_type );
+        break;
+    }
+
     echo esc_html( $field_type );
   }
 

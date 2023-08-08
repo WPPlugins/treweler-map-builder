@@ -25,330 +25,286 @@ $projection = get_post_meta( $post_id, '_treweler_map_projection', true );
 $custom_color = get_option( 'treweler_mapbox_colorpicker_custom_color' );
 $defaultColors = '#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F71|#008A43|#238C28|#4B7715|#756B11|#C06018|#9B5A45|#505050|#00B0F6|#00C5AF|#00BC5B|#18AF1F|#5DA900|#A19100|#FF7814|#FF5D28|#FFFFFF|#000000|';
 $logoSize = get_post_meta( $post_id, '_treweler_map_details_logo_size', true );
+$map_css_class = get_post_meta( $post_id, '_treweler_map_css_class', true );
 
-$fields_attribution = [
+
+$fields_widgets = [
   [
-    'type'  => 'select',
-    'name'  => $prefix . 'wordmark_position',
-    'label' => esc_html__( 'Wordmark position', 'treweler' ),
-    'id'    => 'twer-wordmark-position',
+    'type'  => 'checkbox',
+    'name'  => $prefix . 'widgets_show',
+    'label' => esc_html__( 'Show Widgets', 'treweler' ),
     'value' => [
-      'top-left'     => [
-        'title'    => esc_html__( 'Top Left', 'treweler' ),
-        'selected' => in_array( 'top-left',
-          isset( $meta_data->wordmark_position ) ? (array) $meta_data->wordmark_position : [] )
-      ],
-      'top-right'    => [
-        'title'    => esc_html__( 'Top Right', 'treweler' ),
-        'selected' => in_array( 'top-right',
-          isset( $meta_data->wordmark_position ) ? (array) $meta_data->wordmark_position : [] )
-      ],
-      'bottom-left'  => [
-        'title'    => esc_html__( 'Bottom Left', 'treweler' ),
-        'selected' => in_array( 'bottom-left',
-          isset( $meta_data->wordmark_position ) ? (array) $meta_data->wordmark_position : [ 'bottom-left' ] )
-      ],
-      'bottom-right' => [
-        'title'    => esc_html__( 'Bottom Right', 'treweler' ),
-        'selected' => in_array( 'bottom-right',
-          isset( $meta_data->wordmark_position ) ? (array) $meta_data->wordmark_position : [] )
+      [
+        'label'   => '',
+        'checked' => in_array( 'widgets_show',
+          isset( $meta_data->widgets_show ) ? (array) $meta_data->widgets_show : [] ),
+        'value'   => 'widgets_show'
       ]
     ]
   ],
   [
-    'type'  => 'select',
-    'name'  => $prefix . 'attribution_position',
-    'label' => esc_html__( 'Attribution position', 'treweler' ),
-    'id'    => 'twer-attribution-position',
+    'type'  => 'widgets',
+    'name'  => $prefix . 'widgets',
+    'label' => esc_html__( 'Widgets', 'treweler' ),
     'value' => [
-      'top-left'     => [
-        'title'    => esc_html__( 'Top Left', 'treweler' ),
-        'selected' => in_array( 'top-left',
-          isset( $meta_data->attribution_position ) ? (array) $meta_data->attribution_position : [] )
+      [
+        [
+          'type'  => 'widget',
+          'name'  => 'top_left',
+          'label' => esc_html__( 'Top Left', 'treweler' ),
+          'value' => [
+            [
+              'type'  => 'text',
+              'name'  => 'value',
+              'label' => esc_html__( 'Value', 'treweler' ),
+              'value' => ''
+            ],
+            [
+              'type'  => 'text',
+              'name'  => 'description',
+              'label' => esc_html__( 'Description', 'treweler' ),
+              'value' => ''
+            ]
+          ]
+        ],
+        [
+          'type'  => 'widget',
+          'name'  => 'middle_left',
+          'label' => esc_html__( 'Middle Left', 'treweler' ),
+          'value' => [
+            [
+              'type'  => 'text',
+              'name'  => 'value',
+              'label' => esc_html__( 'Value', 'treweler' ),
+
+              'value' => ''
+            ],
+            [
+              'type'  => 'text',
+              'name'  => 'description',
+              'label' => esc_html__( 'Description', 'treweler' ),
+              'value' => ''
+            ]
+          ]
+        ],
+        [
+          'type'  => 'widget',
+          'name'  => 'bottom_left',
+          'label' => esc_html__( 'Bottom Left', 'treweler' ),
+          'value' => [
+            [
+              'type'  => 'text',
+              'name'  => 'value',
+              'label' => esc_html__( 'Value', 'treweler' ),
+              'value' => ''
+            ],
+            [
+              'type'  => 'text',
+              'name'  => 'description',
+              'label' => esc_html__( 'Description', 'treweler' ),
+              'value' => ''
+            ]
+          ]
+        ],
       ],
-      'top-right'    => [
-        'title'    => esc_html__( 'Top Right', 'treweler' ),
-        'selected' => in_array( 'top-right',
-          isset( $meta_data->attribution_position ) ? (array) $meta_data->attribution_position : [] )
-      ],
-      'bottom-left'  => [
-        'title'    => esc_html__( 'Bottom Left', 'treweler' ),
-        'selected' => in_array( 'bottom-left',
-          isset( $meta_data->attribution_position ) ? (array) $meta_data->attribution_position : [] )
-      ],
-      'bottom-right' => [
-        'title'    => esc_html__( 'Bottom Right', 'treweler' ),
-        'selected' => in_array( 'bottom-right',
-          isset( $meta_data->attribution_position ) ? (array) $meta_data->attribution_position : [ 'bottom-right' ] )
+      [
+        [
+          'type'  => 'widget',
+          'name'  => 'top_right',
+          'label' => esc_html__( 'Top Right', 'treweler' ),
+          'value' => [
+            [
+              'type'  => 'text',
+              'name'  => 'value',
+              'label' => esc_html__( 'Value', 'treweler' ),
+              'value' => ''
+            ],
+            [
+              'type'  => 'text',
+              'name'  => 'description',
+              'label' => esc_html__( 'Description', 'treweler' ),
+              'value' => ''
+            ]
+          ]
+        ],
+        [
+          'type'  => 'widget',
+          'name'  => 'middle_right',
+          'label' => esc_html__( 'Middle Right', 'treweler' ),
+          'value' => [
+            [
+              'type'  => 'text',
+              'name'  => 'value',
+              'label' => esc_html__( 'Value', 'treweler' ),
+              'value' => ''
+            ],
+            [
+              'type'  => 'text',
+              'name'  => 'description',
+              'label' => esc_html__( 'Description', 'treweler' ),
+              'value' => ''
+            ]
+          ]
+        ],
+        [
+          'type'  => 'widget',
+          'name'  => 'bottom_right',
+          'label' => esc_html__( 'Bottom Right', 'treweler' ),
+          'value' => [
+            [
+              'type'  => 'text',
+              'name'  => 'value',
+              'label' => esc_html__( 'Value', 'treweler' ),
+              'value' => ''
+            ],
+            [
+              'type'  => 'text',
+              'name'  => 'description',
+              'label' => esc_html__( 'Description', 'treweler' ),
+              'value' => ''
+            ]
+          ]
+        ]
       ]
     ]
   ],
   [
     'type'  => 'checkbox',
-    'name'  => $prefix . 'compact_attribution',
-    'id'    => 'twer-compact-attribution',
-    'label' => esc_html__( 'Compact attribution', 'treweler' ),
+    'name'  => $prefix . 'widgets_bg',
+    'label' => esc_html__( 'Show Background', 'treweler' ),
     'value' => [
-      'compact_attribution' => [
-        'title'   => '',
-        'checked' => in_array( 'compact_attribution',
-          isset( $meta_data->compact_attribution ) ? (array) $meta_data->compact_attribution : [] )
+      [
+        'label'   => '',
+        'checked' => in_array( 'widgets_bg',
+          isset( $meta_data->widgets_bg ) ? (array) $meta_data->widgets_bg : ['widgets_bg'] ),
+        'value'   => 'widgets_bg'
+      ]
+    ]
+  ],
+  [
+    'type'  => 'colorpicker',
+    'name'  => $prefix . 'widgets_color',
+    'label' => esc_html__( 'Color', 'treweler' ),
+    'value' => isset( $meta_data->widgets_color ) ? $meta_data->widgets_color : '#000'
+  ],
+  [
+    'type'  => 'select',
+    'name'  => $prefix . 'widgets_font_weight',
+    'label' => esc_html__( 'Font Weight', 'treweler' ),
+    'value' => [
+      [
+        'label'    => esc_html__( 'Thin 100', 'treweler' ),
+        'selected' => in_array( '100',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [] ),
+        'value'    => '100'
+      ],
+      [
+        'label'    => esc_html__( 'Extra Light 200', 'treweler' ),
+        'selected' => in_array( '200',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [] ),
+        'value'    => '200'
+      ],
+      [
+        'label'    => esc_html__( 'Light 300', 'treweler' ),
+        'selected' => in_array( '300',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [] ),
+        'value'    => '300'
+      ],
+      [
+        'label'    => esc_html__( 'Regular 400', 'treweler' ),
+        'selected' => in_array( '400',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [ '400'] ),
+        'value'    => '400'
+      ],
+      [
+        'label'    => esc_html__( 'Medium 500', 'treweler' ),
+        'selected' => in_array( '500',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [] ),
+        'value'    => '500'
+      ],
+      [
+        'label'    => esc_html__( 'Semi Bold 600', 'treweler' ),
+        'selected' => in_array( '600',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [] ),
+        'value'    => '600'
+      ],
+      [
+        'label'    => esc_html__( 'Bold 700', 'treweler' ),
+        'selected' => in_array( '700',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [ ] ),
+        'value'    => '700'
+      ],
+      [
+        'label'    => esc_html__( 'Extra Bold 800', 'treweler' ),
+        'selected' => in_array( '800',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [] ),
+        'value'    => '800'
+      ],
+      [
+        'label'    => esc_html__( 'Black 900', 'treweler' ),
+        'selected' => in_array( '900',
+          isset( $meta_data->widgets_font_weight ) ? (array) $meta_data->widgets_font_weight : [] ),
+        'value'    => '900'
+      ],
+    ]
+  ],
+  [
+    'type'  => 'checkbox',
+    'name'  => $prefix . 'widgets_gradient',
+    'label' => esc_html__( 'Show Gradient', 'treweler' ),
+    'value' => [
+      [
+        'label'   => '',
+        'checked' => in_array( 'widgets_gradient',
+          isset( $meta_data->widgets_gradient ) ? (array) $meta_data->widgets_gradient : [] ),
+        'value'   => 'widgets_gradient'
+      ]
+    ]
+  ],
+  [
+    'type'  => 'colorpicker',
+    'name'  => $prefix . 'widgets_gradient_color',
+    'label' => esc_html__( 'Gradient Color', 'treweler' ),
+    'value' => isset( $meta_data->widgets_gradient_color ) ? $meta_data->widgets_gradient_color : '#ffffff'
+  ],
+  [
+    'type'  => 'range',
+    'name'  => $prefix . 'widgets_gradient_opacity',
+    'label' => esc_html__( 'Gradient Opacity', 'treweler' ),
+    'value' => [
+      'current' => isset( $meta_data->widgets_gradient_opacity ) ? $meta_data->widgets_gradient_opacity : '1',
+      'min'     => '0',
+      'max'     => '1',
+      'step'    => '0.01'
+    ],
+    'help'  => esc_html__( 'The opacity property can take a value from 0.0 - 1.0. The lower value, the more transparent.',
+      'treweler' )
+  ],
+  [
+    'type'  => 'select',
+    'name'  => $prefix . 'widgets_gradient_position',
+    'label' => esc_html__( 'Gradient Position', 'treweler' ),
+    'value' => [
+      [
+        'label'    => esc_html__( 'Left', 'treweler' ),
+        'selected' => in_array( 'left',
+          isset( $meta_data->widgets_gradient_position ) ? (array) $meta_data->widgets_gradient_position : [ 'left' ] ),
+        'value'    => 'left'
+      ],
+      [
+        'label'    => esc_html__( 'Right', 'treweler' ),
+        'selected' => in_array( 'right',
+          isset( $meta_data->widgets_gradient_position ) ? (array) $meta_data->widgets_gradient_position : [] ),
+        'value'    => 'right'
+      ],
+      [
+        'label'    => esc_html__( 'Left and Right', 'treweler' ),
+        'selected' => in_array( 'left-right',
+          isset( $meta_data->widgets_gradient_position ) ? (array) $meta_data->widgets_gradient_position : [] ),
+        'value'    => 'left-right'
       ]
     ]
   ]
-];
-
-$fields_controls = [
-  [
-    'type'  => 'group',
-    'name'  => $prefix . 'map_controls',
-    'label' => esc_html__( 'Distance Scale', 'treweler' ),
-    'value' => [
-      [
-        'type'  => 'checkbox',
-        'name'  => 'distance_scale',
-        'class' => 'col-fixed col-fixed--90',
-        'value' => [
-          [
-            'label'   => '',
-            'checked' => in_array( 'distance_scale',
-              isset( $meta_data->map_controls['distance_scale'] ) ? (array) $meta_data->map_controls['distance_scale'] : [] ),
-            'value'   => 'distance_scale'
-          ]
-        ]
-      ],
-      [
-        'type'  => 'select',
-        'name'  => 'distance_position',
-        'value' => [
-          [
-            'label'    => esc_html__( 'Top Left', 'treweler' ),
-            'selected' => in_array( 'top-left',
-              isset( $meta_data->map_controls['distance_position'] ) ? (array) $meta_data->map_controls['distance_position'] : [] ),
-            'value'    => 'top-left'
-          ],
-          [
-            'label'    => esc_html__( 'Top Right', 'treweler' ),
-            'selected' => in_array( 'top-right',
-              isset( $meta_data->map_controls['distance_position'] ) ? (array) $meta_data->map_controls['distance_position'] : [] ),
-            'value'    => 'top-right'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Left', 'treweler' ),
-            'selected' => in_array( 'bottom-left',
-              isset( $meta_data->map_controls['distance_position'] ) ? (array) $meta_data->map_controls['distance_position'] : [] ),
-            'value'    => 'bottom-left'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Right', 'treweler' ),
-            'selected' => in_array( 'bottom-right',
-              isset( $meta_data->map_controls['distance_position'] ) ? (array) $meta_data->map_controls['distance_position'] : [ 'bottom-right' ] ),
-            'value'    => 'bottom-right'
-          ],
-        ]
-      ],
-    ]
-  ],
-  [
-    'type'  => 'group',
-    'name'  => $prefix . 'map_controls',
-    'label' => esc_html__( 'Fullscreen', 'treweler' ),
-    'value' => [
-      [
-        'type'  => 'checkbox',
-        'name'  => 'fullscreen',
-        'class' => 'col-fixed col-fixed--90',
-        'value' => [
-          [
-            'label'   => '',
-            'checked' => in_array( 'fullscreen',
-              isset( $meta_data->map_controls['fullscreen'] ) ? (array) $meta_data->map_controls['fullscreen'] : [] ),
-            'value'   => 'fullscreen'
-          ]
-        ]
-      ],
-      [
-        'type'  => 'select',
-        'name'  => 'fullscreen_position',
-        'value' => [
-          [
-            'label'    => esc_html__( 'Top Left', 'treweler' ),
-            'selected' => in_array( 'top-left',
-              isset( $meta_data->map_controls['fullscreen_position'] ) ? (array) $meta_data->map_controls['fullscreen_position'] : [] ),
-            'value'    => 'top-left'
-          ],
-          [
-            'label'    => esc_html__( 'Top Right', 'treweler' ),
-            'selected' => in_array( 'top-right',
-              isset( $meta_data->map_controls['fullscreen_position'] ) ? (array) $meta_data->map_controls['fullscreen_position'] : [ 'top-right' ] ),
-            'value'    => 'top-right'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Left', 'treweler' ),
-            'selected' => in_array( 'bottom-left',
-              isset( $meta_data->map_controls['fullscreen_position'] ) ? (array) $meta_data->map_controls['fullscreen_position'] : [] ),
-            'value'    => 'bottom-left'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Right', 'treweler' ),
-            'selected' => in_array( 'bottom-right',
-              isset( $meta_data->map_controls['fullscreen_position'] ) ? (array) $meta_data->map_controls['fullscreen_position'] : [] ),
-            'value'    => 'bottom-right'
-          ],
-        ]
-      ],
-    ]
-  ],
-  [
-    'type'  => 'group',
-    'name'  => $prefix . 'map_controls',
-    'label' => esc_html__( 'Search', 'treweler' ),
-    'value' => [
-      [
-        'type'  => 'checkbox',
-        'name'  => 'search',
-        'class' => 'col-fixed col-fixed--90',
-        'value' => [
-          [
-            'label'   => '',
-            'checked' => in_array( 'search',
-              isset( $meta_data->map_controls['search'] ) ? (array) $meta_data->map_controls['search'] : [] ),
-            'value'   => 'search'
-          ]
-        ]
-      ],
-      [
-        'type'  => 'select',
-        'name'  => 'search_position',
-        'value' => [
-          [
-            'label'    => esc_html__( 'Top Left', 'treweler' ),
-            'selected' => in_array( 'top-left',
-              isset( $meta_data->map_controls['search_position'] ) ? (array) $meta_data->map_controls['search_position'] : [ 'top-left' ] ),
-            'value'    => 'top-left'
-          ],
-          [
-            'label'    => esc_html__( 'Top Right', 'treweler' ),
-            'selected' => in_array( 'top-right',
-              isset( $meta_data->map_controls['search_position'] ) ? (array) $meta_data->map_controls['search_position'] : [] ),
-            'value'    => 'top-right'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Left', 'treweler' ),
-            'selected' => in_array( 'bottom-left',
-              isset( $meta_data->map_controls['search_position'] ) ? (array) $meta_data->map_controls['search_position'] : [] ),
-            'value'    => 'bottom-left'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Right', 'treweler' ),
-            'selected' => in_array( 'bottom-right',
-              isset( $meta_data->map_controls['search_position'] ) ? (array) $meta_data->map_controls['search_position'] : [] ),
-            'value'    => 'bottom-right'
-          ],
-        ]
-      ],
-    ]
-  ],
-  [
-    'type'  => 'group',
-    'name'  => $prefix . 'map_controls',
-    'label' => esc_html__( 'Zoom & Pan', 'treweler' ),
-    'value' => [
-      [
-        'type'  => 'checkbox',
-        'name'  => 'zoom_pan',
-        'class' => 'col-fixed col-fixed--90',
-        'value' => [
-          [
-            'label'   => '',
-            'checked' => in_array( 'zoom_pan',
-              isset( $meta_data->map_controls['zoom_pan'] ) ? (array) $meta_data->map_controls['zoom_pan'] : [] ),
-            'value'   => 'zoom_pan'
-          ]
-        ]
-      ],
-      [
-        'type'  => 'select',
-        'name'  => 'zoom_pan_position',
-        'value' => [
-          [
-            'label'    => esc_html__( 'Top Left', 'treweler' ),
-            'selected' => in_array( 'top-left',
-              isset( $meta_data->map_controls['zoom_pan_position'] ) ? (array) $meta_data->map_controls['zoom_pan_position'] : [] ),
-            'value'    => 'top-left'
-          ],
-          [
-            'label'    => esc_html__( 'Top Right', 'treweler' ),
-            'selected' => in_array( 'top-right',
-              isset( $meta_data->map_controls['zoom_pan_position'] ) ? (array) $meta_data->map_controls['zoom_pan_position'] : [ 'top-right' ] ),
-            'value'    => 'top-right'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Left', 'treweler' ),
-            'selected' => in_array( 'bottom-left',
-              isset( $meta_data->map_controls['zoom_pan_position'] ) ? (array) $meta_data->map_controls['zoom_pan_position'] : [] ),
-            'value'    => 'bottom-left'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Right', 'treweler' ),
-            'selected' => in_array( 'bottom-right',
-              isset( $meta_data->map_controls['zoom_pan_position'] ) ? (array) $meta_data->map_controls['zoom_pan_position'] : [] ),
-            'value'    => 'bottom-right'
-          ],
-        ]
-      ],
-    ]
-  ],
-  [
-    'type'  => 'group',
-    'name'  => $prefix . 'map_controls',
-    'label' => esc_html__( 'Geolocate', 'treweler' ),
-    'value' => [
-      [
-        'type'  => 'checkbox',
-        'name'  => 'geolocate',
-        'class' => 'col-fixed col-fixed--90',
-        'value' => [
-          [
-            'label'   => '',
-            'checked' => in_array( 'geolocate',
-              isset( $meta_data->map_controls['geolocate'] ) ? (array) $meta_data->map_controls['geolocate'] : [] ),
-            'value'   => 'geolocate'
-          ]
-        ]
-      ],
-      [
-        'type'  => 'select',
-        'name'  => 'geolocate_position',
-        'value' => [
-          [
-            'label'    => esc_html__( 'Top Left', 'treweler' ),
-            'selected' => in_array( 'top-left',
-              isset( $meta_data->map_controls['geolocate_position'] ) ? (array) $meta_data->map_controls['geolocate_position'] : [] ),
-            'value'    => 'top-left'
-          ],
-          [
-            'label'    => esc_html__( 'Top Right', 'treweler' ),
-            'selected' => in_array( 'top-right',
-              isset( $meta_data->map_controls['geolocate_position'] ) ? (array) $meta_data->map_controls['geolocate_position'] : [ 'top-right' ] ),
-            'value'    => 'top-right'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Left', 'treweler' ),
-            'selected' => in_array( 'bottom-left',
-              isset( $meta_data->map_controls['geolocate_position'] ) ? (array) $meta_data->map_controls['geolocate_position'] : [] ),
-            'value'    => 'bottom-left'
-          ],
-          [
-            'label'    => esc_html__( 'Bottom Right', 'treweler' ),
-            'selected' => in_array( 'bottom-right',
-              isset( $meta_data->map_controls['geolocate_position'] ) ? (array) $meta_data->map_controls['geolocate_position'] : [] ),
-            'value'    => 'bottom-right'
-          ],
-        ]
-      ],
-    ]
-  ],
 ];
 
 $fields_camera = [
@@ -421,6 +377,8 @@ $fields_camera = [
   ],
 ];
 
+
+
 $fields_preloader = [
   [
     'type'  => 'checkbox',
@@ -487,123 +445,748 @@ $fields_preloader = [
   ],
 ];
 
-$fields_languanges = [
+$fields_tour = [
   [
-    'type'  => 'select',
-    'name'  => $prefix . 'map_languanges',
-    'label' => esc_html__( 'Languanges', 'treweler' ),
-    'id'    => 'twer-map-languanges',
+    'type'  => 'checkbox',
+    'name'  => $prefix . 'enable_tour',
+    'label' => esc_html__( 'Enable Tour', 'treweler' ),
     'value' => [
       [
-        'value'    => 'browser',
-        'label'    => esc_html__( 'Browser Language', 'treweler' ),
-        'selected' => in_array( 'browser',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [ 'browser' ] )
-      ],
-      [
-        'value'    => 'mul',
-        'label'    => esc_html__( 'Multilingual', 'treweler' ),
-        'selected' => in_array( 'mul',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'ar',
-        'label'    => esc_html__( 'Arabic', 'treweler' ),
-        'selected' => in_array( 'ar',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'zh-Hans',
-        'label'    => esc_html__( 'Chinese Simplified', 'treweler' ),
-        'selected' => in_array( 'zh-Hans',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'zh-Hant',
-        'label'    => esc_html__( 'Chinese Traditional', 'treweler' ),
-        'selected' => in_array( 'zh-Hant',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'en',
-        'label'    => esc_html__( 'English', 'treweler' ),
-        'selected' => in_array( 'en',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'fr',
-        'label'    => esc_html__( 'French', 'treweler' ),
-        'selected' => in_array( 'fr',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'de',
-        'label'    => esc_html__( 'German', 'treweler' ),
-        'selected' => in_array( 'de',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'it',
-        'label'    => esc_html__( 'Italian', 'treweler' ),
-        'selected' => in_array( 'it',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'ja',
-        'label'    => esc_html__( 'Japanese', 'treweler' ),
-        'selected' => in_array( 'ja',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'ko',
-        'label'    => esc_html__( 'Korean', 'treweler' ),
-        'selected' => in_array( 'ko',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'pt',
-        'label'    => esc_html__( 'Portuguese', 'treweler' ),
-        'selected' => in_array( 'pt',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'ru',
-        'label'    => esc_html__( 'Russian', 'treweler' ),
-        'selected' => in_array( 'ru',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
-      ],
-      [
-        'value'    => 'es',
-        'label'    => esc_html__( 'Spanish', 'treweler' ),
-        'selected' => in_array( 'es',
-          isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
+        'label'   => '',
+        'checked' => in_array( 'enable_tour',
+          isset( $meta_data->enable_tour ) ? (array) $meta_data->enable_tour : [] ),
+        'value'   => 'enable_tour'
       ]
-    ],
-    'help'  => esc_html__( 'Language settings are not fully supported for Streets, Outdoors, Satellite and custom styles.',
-      'treweler' )
+    ]
   ],
+  [
+    'type'  => 'select',
+    'name'  => $prefix . 'tour_arrows_position',
+    'label' => esc_html__( 'Arrows Position', 'treweler' ),
+    'id'    => 'twer-tour-arrows-position',
+    'value' => [
+      [
+        'value'    => 'top-left',
+        'label'    => esc_html__( 'Top Left', 'treweler' ),
+        'selected' => in_array( 'top-left',
+          isset( $meta_data->tour_arrows_position ) ? (array) $meta_data->tour_arrows_position : [] )
+      ],
+      [
+        'value'    => 'top-right',
+        'label'    => esc_html__( 'Top Right', 'treweler' ),
+        'selected' => in_array( 'top-right',
+          isset( $meta_data->tour_arrows_position ) ? (array) $meta_data->tour_arrows_position : [] )
+      ],
+      [
+        'value'    => 'bottom-left',
+        'label'    => esc_html__( 'Bottom Left', 'treweler' ),
+        'selected' => in_array( 'bottom-left',
+          isset( $meta_data->tour_arrows_position ) ? (array) $meta_data->tour_arrows_position : [] )
+      ],
+      [
+        'value'    => 'bottom-right',
+        'label'    => esc_html__( 'Bottom Right', 'treweler' ),
+        'selected' => in_array( 'bottom-right',
+          isset( $meta_data->tour_arrows_position ) ? (array) $meta_data->tour_arrows_position : [ 'bottom-right' ] )
+      ]
+    ]
+  ],
+  [
+    'type'  => 'group-tour-text',
+    'name'  => $prefix . 'group_tour_text',
+    'label' => esc_html__( 'Tour Information', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'text',
+        'name'  => $prefix . 'tour_start_message',
+        'label' => esc_html__( 'Start Message', 'treweler' ),
+        'value' => isset( $meta_data->tour_start_message ) ? $meta_data->tour_start_message : ''
+      ],
+      [
+        'type'  => 'checkbox',
+        'name'  => $prefix . 'tour_show_marker_names',
+        'label' => esc_html__( 'Show Marker Names', 'treweler' ),
+        'value' => [
+          [
+            'label'   => '',
+            'checked' => in_array( 'tour_show_marker_names',
+              isset( $meta_data->tour_show_marker_names ) ? (array) $meta_data->tour_show_marker_names : [ 'tour_show_marker_names' ] ),
+            'value'   => 'tour_show_marker_names'
+          ]
+        ]
+      ],
+    ]
+  ],
+  [
+    'type'  => 'select',
+    'name'  => $prefix . 'tour_type',
+    'label' => esc_html__( 'Tour Type', 'treweler' ),
+    'id'    => 'twer-tour-type',
+    'value' => [
+      [
+        'value'    => 'jump',
+        'label'    => esc_html__( 'Jump', 'treweler' ),
+        'selected' => in_array( 'jump',
+          isset( $meta_data->tour_type ) ? (array) $meta_data->tour_type : [ 'jump' ] )
+      ],
+      [
+        'value'    => 'fly',
+        'label'    => esc_html__( 'Fly', 'treweler' ),
+        'selected' => in_array( 'fly',
+          isset( $meta_data->tour_type ) ? (array) $meta_data->tour_type : [] )
+      ],
+    ]
+  ],
+  [
+    'type'  => 'range',
+    'name'  => $prefix . 'marker_zoom_level',
+    'label' => esc_html__( 'Marker Zoom Level', 'treweler' ),
+    'value' => [
+      'current' => $meta_data->marker_zoom_level ?? ( $meta_data->map_zoom ?? '15' ),
+      'min'     => '0',
+      'max'     => '24',
+      'step'    => '0.01'
+    ],
+  ],
+  [
+    'type'  => 'number-v2',
+    'name'  => $prefix . 'tour_fly_speed',
+    'label' => esc_html__( 'Speed', 'treweler' ),
+    'value' => [
+      'placeholder' => '1,2',
+      'current'     => isset( $meta_data->tour_fly_speed ) ? $meta_data->tour_fly_speed : '',
+      'min'         => '0',
+      'max'         => '24',
+      'step'        => '0.01'
+    ],
+    'help'  => 'The average speed of the animation defined in relation to the Curve.'
+  ],
+  [
+    'type'  => 'number-v2',
+    'name'  => $prefix . 'tour_fly_curve',
+    'label' => esc_html__( 'Curve', 'treweler' ),
+    'value' => [
+      'placeholder' => '1,42',
+      'current'     => isset( $meta_data->tour_fly_curve ) ? $meta_data->tour_fly_curve : '',
+      'min'         => '0',
+      'max'         => '24',
+      'step'        => '0.01'
+    ],
+    'help'  => 'The zooming "curve" that will occur along the flight path.'
+  ],
+  [
+    'type'  => 'checkbox',
+    'name'  => $prefix . 'tour_show_marker_popups',
+    'label' => esc_html__( 'Show Marker Popups', 'treweler' ),
+    'value' => [
+      [
+        'label'   => '',
+        'checked' => in_array( 'tour_show_marker_popups',
+          isset( $meta_data->tour_show_marker_popups ) ? (array) $meta_data->tour_show_marker_popups : [] ),
+        'value'   => 'tour_show_marker_popups'
+      ]
+    ]
+  ],
+
+  [
+    'type'  => 'checkbox',
+    'name'  => $prefix . 'tour_auto_run',
+    'label' => esc_html__( 'Start Tour After Load', 'treweler' ),
+    'value' => [
+      [
+        'label'   => '',
+        'checked' => in_array( 'tour_auto_run',
+          isset( $meta_data->tour_auto_run ) ? (array) $meta_data->tour_auto_run : [ 'tour_auto_run' ] ),
+        'value'   => 'tour_auto_run'
+      ]
+    ]
+  ],
+  [
+    'type'  => 'checkbox',
+    'name'  => $prefix . 'tour_numbered_markers',
+    'label' => esc_html__( 'Numbered Markers', 'treweler' ),
+    'value' => [
+      [
+        'label'   => '',
+        'checked' => in_array( 'tour_numbered_markers',
+          isset( $meta_data->tour_numbered_markers ) ? (array) $meta_data->tour_numbered_markers : [  ] ),
+        'value'   => 'tour_numbered_markers'
+      ]
+    ]
+  ],
+  [
+    'type'  => 'group',
+    'name'  => $prefix . 'tour_numbered_markers_style',
+    'label' => esc_html__( 'Number Styles', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'colorpicker',
+        'name'  => 'color',
+        'label' => '',
+        'value' => isset( $meta_data->tour_numbered_markers_style['color'] ) ? $meta_data->tour_numbered_markers_style['color'] : '#000000'
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'font_size',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'placeholder' => '12',
+        'label'       => '',
+        'value'       => isset( $meta_data->tour_numbered_markers_style['font_size'] ) ? $meta_data->tour_numbered_markers_style['font_size'] : ''
+      ],
+      [
+        'type'  => 'select',
+        'name'  =>  'font_weight',
+        'label' => '',
+        'class' => 'col-fixed',
+        'value' => [
+          [
+            'label'    => esc_html__( 'Thin 100', 'treweler' ),
+            'selected' => in_array( '100',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [] ),
+            'value'    => '100'
+          ],
+          [
+            'label'    => esc_html__( 'Extra Light 200', 'treweler' ),
+            'selected' => in_array( '200',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [] ),
+            'value'    => '200'
+          ],
+          [
+            'label'    => esc_html__( 'Light 300', 'treweler' ),
+            'selected' => in_array( '300',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [] ),
+            'value'    => '300'
+          ],
+          [
+            'label'    => esc_html__( 'Regular 400', 'treweler' ),
+            'selected' => in_array( '400',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [ '400'] ),
+            'value'    => '400'
+          ],
+          [
+            'label'    => esc_html__( 'Medium 500', 'treweler' ),
+            'selected' => in_array( '500',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [] ),
+            'value'    => '500'
+          ],
+          [
+            'label'    => esc_html__( 'Semi Bold 600', 'treweler' ),
+            'selected' => in_array( '600',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [] ),
+            'value'    => '600'
+          ],
+          [
+            'label'    => esc_html__( 'Bold 700', 'treweler' ),
+            'selected' => in_array( '700',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [ ] ),
+            'value'    => '700'
+          ],
+          [
+            'label'    => esc_html__( 'Extra Bold 800', 'treweler' ),
+            'selected' => in_array( '800',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [] ),
+            'value'    => '800'
+          ],
+          [
+            'label'    => esc_html__( 'Black 900', 'treweler' ),
+            'selected' => in_array( '900',
+              isset( $meta_data->tour_numbered_markers_style['font_weight'] ) ? (array) $meta_data->tour_numbered_markers_style['font_weight'] : [] ),
+            'value'    => '900'
+          ],
+        ]
+      ],
+    ]
+  ],
+  [
+    'type'  => 'text-v2',
+    'name'  => $prefix . 'tour_numbered_markers_start_from',
+    'label' => esc_html__( 'Start Number', 'treweler' ),
+    'width' => '109px',
+    'value' => [
+      'placeholder' => '1',
+      'current'     => isset( $meta_data->tour_numbered_markers_start_from ) ? $meta_data->tour_numbered_markers_start_from : '',
+      'min'         => '0',
+      'step'        => '1'
+    ],
+  ],
+  [
+    'type'  => 'group',
+    'name'  => $prefix . 'tour_numbered_markers_offset',
+    'label' => esc_html__( 'Numbers Offset', 'treweler' ),
+    'value' => [
+      [
+        'type'        => 'number',
+        'name'        => 'top',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'min' => 0,
+        'step' => 1,
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Top', 'treweler' ),
+        'value'       => isset( $meta_data->tour_numbered_markers_offset['top'] ) ? $meta_data->tour_numbered_markers_offset['top'] : ''
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'bottom',
+        'postfix'     => 'px',
+        'min' => 0,
+        'step' => 1,
+        'size'        => 'small',
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Bottom', 'treweler' ),
+        'value'       => isset( $meta_data->tour_numbered_markers_offset['bottom'] ) ? $meta_data->tour_numbered_markers_offset['bottom'] : ''
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'left',
+        'postfix'     => 'px',
+        'min' => 0,
+        'step' => 1,
+        'size'        => 'small',
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Left', 'treweler' ),
+        'value'       => isset( $meta_data->tour_numbered_markers_offset['left'] ) ? $meta_data->tour_numbered_markers_offset['left'] : ''
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'right',
+        'postfix'     => 'px',
+        'min' => 0,
+        'step' => 1,
+        'size'        => 'small',
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Right', 'treweler' ),
+        'value'       => isset( $meta_data->tour_numbered_markers_offset['right'] ) ? $meta_data->tour_numbered_markers_offset['right'] : ''
+      ],
+    ]
+  ],
+
+
+
+  [
+    'type'  => 'group',
+    'name'  => $prefix . 'tour_offset',
+    'label' => esc_html__( 'Marker Offset', 'treweler' ),
+    'value' => [
+      [
+        'type'        => 'text',
+        'name'        => 'top',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Top', 'treweler' ),
+        'value'       => isset( $meta_data->tour_offset['top'] ) ? $meta_data->tour_offset['top'] : ''
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'bottom',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Bottom', 'treweler' ),
+        'value'       => isset( $meta_data->tour_offset['bottom'] ) ? $meta_data->tour_offset['bottom'] : ''
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'left',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Left', 'treweler' ),
+        'value'       => isset( $meta_data->tour_offset['left'] ) ? $meta_data->tour_offset['left'] : ''
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'right',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'placeholder' => '0',
+        'label'       => esc_html__( 'Right', 'treweler' ),
+        'value'       => isset( $meta_data->tour_offset['right'] ) ? $meta_data->tour_offset['right'] : ''
+      ],
+    ]
+  ],
+  [
+    'type'  => 'tour_markers',
+    'name'  => $prefix . 'tour_marker_repeater',
+    'label' => esc_html__( 'Tour Markers', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'text',
+        'name'  => 'tour_marker_picker',
+        'label' => esc_html__( 'Marker', 'treweler' ),
+        'value' => ''
+      ],
+      [
+        'type'  => 'checkbox',
+        'name'  => 'tour_advanced_settings',
+        'label' => esc_html__( 'Advanced Settings', 'treweler' ),
+        'value' => [
+          [
+            'label'   => '',
+            'checked' => in_array( 'tour_advanced_settings',
+              isset( $meta_data->tour_advanced_settings ) ? (array) $meta_data->tour_advanced_settings : [] ),
+            'value'   => 'tour_advanced_settings'
+          ]
+        ]
+      ],
+      [
+        'type'  => 'text',
+        'name'  => 'tour_marker_zoom',
+        'label' => esc_html__( 'Markers zoom level', 'treweler' ),
+        'value' => ''
+      ],
+      [
+        'type'  => 'text',
+        'name'  => 'tour_marker_popup',
+        'label' => esc_html__( 'Show markers popup', 'treweler' ),
+        'value' => [
+          [
+            'label'   => '',
+            'checked' => in_array( 'tour_marker_popup',
+              isset( $meta_data->tour_marker_popup ) ? (array) $meta_data->tour_marker_popup : [] ),
+            'value'   => 'tour_marker_popup'
+          ]
+        ]
+      ],
+      [
+        'type'  => 'text',
+        'name'  => 'tour_bearing',
+        'label' => esc_html__( 'Bearing', 'treweler' ),
+        'value' => ''
+      ],
+      [
+        'type'  => 'text',
+        'name'  => 'tour_pitch',
+        'label' => esc_html__( 'Pitch', 'treweler' ),
+        'value' => ''
+      ],
+      [
+        'type'  => 'group',
+        'name'  => 'tour_offset',
+        'label' => esc_html__( 'Marker Offset', 'treweler' ),
+        'value' => [
+          [
+            'type'        => 'text',
+            'name'        => 'top',
+            'postfix'     => 'px',
+            'size'        => 'small',
+            'placeholder' => '0',
+            'label'       => esc_html__( 'Top', 'treweler' ),
+            'value'       => isset( $meta_data->tour_offset['top'] ) ? $meta_data->tour_offset['top'] : ''
+          ],
+          [
+            'type'        => 'text',
+            'name'        => 'bottom',
+            'postfix'     => 'px',
+            'size'        => 'small',
+            'placeholder' => '0',
+            'label'       => esc_html__( 'Bottom', 'treweler' ),
+            'value'       => isset( $meta_data->tour_offset['bottom'] ) ? $meta_data->tour_offset['bottom'] : ''
+          ],
+          [
+            'type'        => 'text',
+            'name'        => 'left',
+            'postfix'     => 'px',
+            'size'        => 'small',
+            'placeholder' => '0',
+            'label'       => esc_html__( 'Left', 'treweler' ),
+            'value'       => isset( $meta_data->tour_offset['left'] ) ? $meta_data->tour_offset['left'] : ''
+          ],
+          [
+            'type'        => 'text',
+            'name'        => 'right',
+            'postfix'     => 'px',
+            'size'        => 'small',
+            'placeholder' => '0',
+            'label'       => esc_html__( 'Right', 'treweler' ),
+            'value'       => isset( $meta_data->tour_offset['right'] ) ? $meta_data->tour_offset['right'] : ''
+          ],
+        ]
+      ],
+    ]
+  ],
+
 ];
 
-ob_start();
-$icon = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzEiIHZpZXdCb3g9IjAgMCA3MiA3MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00My43MzM0IDcuOTkzN0M0MC4yMzI2IDYuNzA0MTQgMzYuNDQ4NSA2IDMyLjUgNkMxNC41NTA4IDYgMCAyMC41NTA4IDAgMzguNUMwIDU2LjQ0OTIgMTQuNTUwOCA3MSAzMi41IDcxQzUwLjQ0OTIgNzEgNjUgNTYuNDQ5MiA2NSAzOC41QzY1IDM1LjAyODQgNjQuNDU1NyAzMS42ODQgNjMuNDQ3OCAyOC41NDc0QzYzLjE0NiAyOC42OTEzIDYyLjgzODYgMjguODI1NCA2Mi41MjYxIDI4Ljk0OTNDNjMuNDgzNCAzMS45NjE3IDY0IDM1LjE3MDUgNjQgMzguNUM2NCA1NS44OTcgNDkuODk3IDcwIDMyLjUgNzBDMTUuMTAzIDcwIDEgNTUuODk3IDEgMzguNUMxIDIxLjEwMyAxNS4xMDMgNyAzMi41IDdDMzYuMjkxNSA3IDM5LjkyNjYgNy42Njk4NyA0My4yOTMzIDguODk3NzJDNDMuNDMwMSA4LjU5MDggNDMuNTc3IDguMjg5MzIgNDMuNzMzNCA3Ljk5MzdaTTQ1LjY2ODUgNTEuODM0TDQ1LjY2ODUgNTEuODMzOUwzNS4zMzI1IDIwLjkzNjdMMzUuMzMyNCAyMC45MzY1QzM0Ljk0NDggMTkuNzc4NCAzMy42ODY2IDE5LjIwMDkgMzIuNTYxMiAxOS41NDI4TDMyLjU2MSAxOS41NDI5QzMxLjg4OTggMTkuNzQ2OSAzMS4zMzk4IDIwLjI1NjQgMzEuMTEyNCAyMC45MzY3TDMxLjExMjMgMjAuOTM3TDI3LjczOTcgMzEuMDE5MkgxNy4wODc5QzE1LjkwMyAzMS4wMTkyIDE0Ljg4ODkgMzEuOTU4IDE0Ljg4ODkgMzMuMTgxNEMxNC44ODg5IDMzLjg4MjYgMTUuMjMzNCAzNC41MzA2IDE1Ljc5NzkgMzQuOTMyNkwyNC4zODQ4IDQxLjA0ODhMMjAuNzc2MyA1MS44MzM5TDIwLjc3NjIgNTEuODM0QzIwLjM4MTEgNTMuMDE1NCAyMS4wODE1IDU0LjIyMDcgMjIuMjI0OCA1NC41Njg0QzIyLjkwOTIgNTQuNzc2NSAyMy42NjA3IDU0LjY1MDkgMjQuMjM3MiA1NC4yMjAyTDI0LjIzNzIgNTQuMjIwMUwzMy4wNjg3IDQ3LjYyMDNMMzMuMDY4OCA0Ny42MjAyQzMzLjE1NTUgNDcuNTU1NCAzMy4yODkyIDQ3LjU1NTQgMzMuMzc1OSA0Ny42MjAyTDMzLjM3NiA0Ny42MjAzTDQyLjIwNzUgNTQuMjIwMUw0Mi4yMDc2IDU0LjIyMDJDNDMuMTU3MyA1NC45Mjk3IDQ0LjUyOSA1NC43ODIyIDQ1LjI5MDMgNTMuODU2OEw0NS4yOTA1IDUzLjg1NjVDNDUuNzU0NCA1My4yOTIzIDQ1LjkwMjIgNTIuNTMzIDQ1LjY2ODUgNTEuODM0Wk0yOC41MjYzIDMxLjgxOTlMMzIuMDYwNyAyMS4yNTM5QzMyLjE4MDYgMjAuODk1MSAzMi40NzU2IDIwLjYxNCAzMi44NTE5IDIwLjQ5OTZDMzMuNDkzNSAyMC4zMDQ3IDM0LjE3OTUgMjAuNjQyMyAzNC4zODQxIDIxLjI1MzlMNDQuNzIwMSA1Mi4xNTEyQzQ0Ljg0MjggNTIuNTE3OSA0NC43NjcxIDUyLjkxODYgNDQuNTE4MSA1My4yMjE1QzQ0LjEwMjUgNTMuNzI2NiA0My4zMzYxIDUzLjgxNSA0Mi44MDYxIDUzLjQxOTFMMzMuOTc0NiA0Ni44MTkzQzMzLjUzMjkgNDYuNDg5MSAzMi45MTE4IDQ2LjQ4OTEgMzIuNDcwMSA0Ni44MTkzTDIzLjYzODYgNTMuNDE5MUMyMy4zMjEgNTMuNjU2NCAyMi45MDA1IDUzLjcyODYgMjIuNTE1OSA1My42MTE2QzIxLjg3NDIgNTMuNDE2NiAyMS41MjAxIDUyLjc2MjcgMjEuNzI0NiA1Mi4xNTEyTDI1LjUwNjMgNDAuODQ4N0wyNS41MTc0IDQwLjgxNTNDMjUuNDM0NSA0MC42MzYgMjUuMzA0NCA0MC40NzYxIDI1LjEzMzMgNDAuMzU0MkwxNi4zNzggMzQuMTE4QzE2LjA3MDUgMzMuODk5IDE1Ljg4ODkgMzMuNTUxMyAxNS44ODg5IDMzLjE4MTRDMTUuODg4OSAzMi41Mzk1IDE2LjQyNTYgMzIuMDE5MiAxNy4wODc5IDMyLjAxOTJIMjcuODU1MUMyOC4xMDA1IDMyLjAxOTIgMjguMzMyOCAzMS45NDY3IDI4LjUyNjMgMzEuODE5OVoiIGZpbGw9IiM1NjlEMUEiLz4KPGNpcmNsZSBjeD0iNTciIGN5PSIxNSIgcj0iMTQuNSIgc3Ryb2tlPSIjNTY5RDFBIi8+CjxwYXRoIGQ9Ik00OS43MTkyIDE4VjEyLjU2SDUwLjYxNTJWMThINDkuNzE5MlpNNTEuNjcxMiAxNi4wNzJINTAuMzY3MlYxNS4zNTJINTEuNjIzMkM1MS45OTY1IDE1LjM1MiA1Mi4yODQ1IDE1LjI1ODcgNTIuNDg3MiAxNS4wNzJDNTIuNjg5OCAxNC44ODUzIDUyLjc5MTIgMTQuNjM0NyA1Mi43OTEyIDE0LjMyQzUyLjc5MTIgMTQgNTIuNjg5OCAxMy43NDY3IDUyLjQ4NzIgMTMuNTZDNTIuMjg0NSAxMy4zNzMzIDUyLjAwNDUgMTMuMjggNTEuNjQ3MiAxMy4yOEg1MC4zNjcyVjEyLjU2SDUxLjY1NTJDNTIuMDgxOCAxMi41NiA1Mi40NDcyIDEyLjYzMiA1Mi43NTEyIDEyLjc3NkM1My4wNjA1IDEyLjkxNDcgNTMuMjk3OCAxMy4xMTQ3IDUzLjQ2MzIgMTMuMzc2QzUzLjYyODUgMTMuNjMyIDUzLjcxMTIgMTMuOTQ0IDUzLjcxMTIgMTQuMzEyQzUzLjcxMTIgMTQuODcyIDUzLjUyNDUgMTUuMzA2NyA1My4xNTEyIDE1LjYxNkM1Mi43ODMyIDE1LjkyIDUyLjI4OTggMTYuMDcyIDUxLjY3MTIgMTYuMDcyWk01NS4wMDIgMThWMTIuNTZINTUuODk4VjE4SDU1LjAwMlpNNTcuMTIyIDE1LjYzMkg1NS42NVYxNS4wOEg1Ny4wMDJDNTcuMzM4IDE1LjA4IDU3LjU5NCAxNSA1Ny43NyAxNC44NEM1Ny45NTEzIDE0LjY3NDcgNTguMDQyIDE0LjQ1MzMgNTguMDQyIDE0LjE3NkM1OC4wNDIgMTMuOTA0IDU3Ljk1MTMgMTMuNjg4IDU3Ljc3IDEzLjUyOEM1Ny41OTQgMTMuMzYyNyA1Ny4zNDMzIDEzLjI4IDU3LjAxOCAxMy4yOEg1NS42NVYxMi41Nkg1Ny4wNDJDNTcuNjI4NiAxMi41NiA1OC4wOTUzIDEyLjcwMTMgNTguNDQyIDEyLjk4NEM1OC43ODg2IDEzLjI2MTMgNTguOTYyIDEzLjY0MjcgNTguOTYyIDE0LjEyOEM1OC45NjIgMTQuNjE4NyA1OC43OTQgMTQuOTkyIDU4LjQ1OCAxNS4yNDhDNTguMTI3MyAxNS41MDQgNTcuNjgyIDE1LjYzMiA1Ny4xMjIgMTUuNjMyWk01OC4yNzQgMThMNTcuOTQ2IDE2LjU0NEM1Ny44OTggMTYuMzM2IDU3LjgzNCAxNi4xNzg3IDU3Ljc1NCAxNi4wNzJDNTcuNjc5MyAxNS45NjUzIDU3LjU3OCAxNS44OTMzIDU3LjQ1IDE1Ljg1NkM1Ny4zMjIgMTUuODE4NyA1Ny4xNTkzIDE1LjggNTYuOTYyIDE1LjhINTUuODAyVjE1LjIyNEg1Ny4wOUM1Ny40NTI2IDE1LjIyNCA1Ny43NDYgMTUuMjU4NyA1Ny45NyAxNS4zMjhDNTguMTk5MyAxNS4zOTIgNTguMzc4IDE1LjUwNjcgNTguNTA2IDE1LjY3MkM1OC42MzQgMTUuODM3MyA1OC43MzUzIDE2LjA2OTMgNTguODEgMTYuMzY4TDU5LjIxOCAxOEg1OC4yNzRaTTYyLjg2NSAxOC4xMDRDNjIuMzI2NCAxOC4xMDQgNjEuODU5NyAxNy45OTIgNjEuNDY1IDE3Ljc2OEM2MS4wNzU3IDE3LjUzODcgNjAuNzc0NCAxNy4yMTMzIDYwLjU2MSAxNi43OTJDNjAuMzUzIDE2LjM3MDcgNjAuMjQ5IDE1Ljg2OTMgNjAuMjQ5IDE1LjI4OEM2MC4yNDkgMTQuNzA2NyA2MC4zNTMgMTQuMjA1MyA2MC41NjEgMTMuNzg0QzYwLjc3NDQgMTMuMzU3MyA2MS4wNzU3IDEzLjAyOTMgNjEuNDY1IDEyLjhDNjEuODU5NyAxMi41NzA3IDYyLjMyNjQgMTIuNDU2IDYyLjg2NSAxMi40NTZDNjMuMzk4NCAxMi40NTYgNjMuODU5NyAxMi41NzA3IDY0LjI0OSAxMi44QzY0LjY0MzcgMTMuMDI5MyA2NC45NDUgMTMuMzU3MyA2NS4xNTMgMTMuNzg0QzY1LjM2NjQgMTQuMjA1MyA2NS40NzMgMTQuNzA2NyA2NS40NzMgMTUuMjg4QzY1LjQ3MyAxNS44NjkzIDY1LjM2NjQgMTYuMzcwNyA2NS4xNTMgMTYuNzkyQzY0Ljk0NSAxNy4yMTMzIDY0LjY0MzcgMTcuNTM4NyA2NC4yNDkgMTcuNzY4QzYzLjg1OTcgMTcuOTkyIDYzLjM5ODQgMTguMTA0IDYyLjg2NSAxOC4xMDRaTTYyLjg2NSAxNy4zNTJDNjMuMjE3IDE3LjM1MiA2My41MTg0IDE3LjI2OTMgNjMuNzY5IDE3LjEwNEM2NC4wMjUgMTYuOTMzMyA2NC4yMTk3IDE2LjY5NiA2NC4zNTMgMTYuMzkyQzY0LjQ5MTcgMTYuMDgyNyA2NC41NjEgMTUuNzE0NyA2NC41NjEgMTUuMjg4QzY0LjU2MSAxNC44NTYgNjQuNDkxNyAxNC40ODUzIDY0LjM1MyAxNC4xNzZDNjQuMjE5NyAxMy44NjY3IDY0LjAyNSAxMy42MjkzIDYzLjc2OSAxMy40NjRDNjMuNTE4NCAxMy4yOTMzIDYzLjIxNyAxMy4yMDggNjIuODY1IDEzLjIwOEM2Mi41MDc3IDEzLjIwOCA2Mi4yMDEgMTMuMjkzMyA2MS45NDUgMTMuNDY0QzYxLjY5NDQgMTMuNjI5MyA2MS40OTk3IDEzLjg2NjcgNjEuMzYxIDE0LjE3NkM2MS4yMjc3IDE0LjQ4NTMgNjEuMTYxIDE0Ljg1NiA2MS4xNjEgMTUuMjg4QzYxLjE2MSAxNS43MTQ3IDYxLjIyNzcgMTYuMDgyNyA2MS4zNjEgMTYuMzkyQzYxLjQ5OTcgMTYuNjk2IDYxLjY5NDQgMTYuOTMzMyA2MS45NDUgMTcuMTA0QzYyLjIwMSAxNy4yNjkzIDYyLjUwNzcgMTcuMzUyIDYyLjg2NSAxNy4zNTJaIiBmaWxsPSIjNTY5RDFBIi8+Cjwvc3ZnPgo=';
-$title = esc_html__( 'Treweler Pro', 'treweler' );
-$description = twerGetGoToProMessage();
-$link = [
-  'title' => esc_html__( 'Upgrade Now', 'treweler' ),
-  'url'   => esc_url( 'https://treweler.com/' )
+
+
+
+
+$regions_cap = isset( $meta_data->boundaries_regions ) ? $meta_data->boundaries_regions : 'world';
+
+
+if ( is_array( $regions_cap ) ) {
+  $current_region = isset( $meta_data->boundaries_regions['region'] ) ? $meta_data->boundaries_regions['region'] : 'world';
+} else {
+  $current_region = $regions_cap;
+}
+
+
+$fields_boundaries = [
+  [
+    'type'  => 'checkbox',
+    'name'  => $prefix . 'boundaries',
+    'label' => esc_html__( 'Enable Boundaries', 'treweler' ),
+    'value' => [
+      [
+        'label'   => '',
+        'checked' => in_array( 'boundaries',
+          isset( $meta_data->boundaries ) ? (array) $meta_data->boundaries : [] ),
+        'value'   => 'boundaries'
+      ]
+    ]
+  ],
+  [
+    'type'  => 'group',
+    'name'  => $prefix . 'boundaries_regions',
+    'label' => esc_html__( 'Boundaries', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'select',
+        'name'  => 'accuracy',
+        'id'    => 'treweler-boundaries-regions-accuracy',
+        'label' => esc_html__( 'Accuracy', 'treweler' ),
+        'value' => [
+          [
+            'value'    => 'very_high',
+            'label'    => esc_html__( 'Very High', 'treweler' ),
+            'selected' => in_array( 'very_high', isset( $meta_data->boundaries_regions['accuracy'] ) ? (array) $meta_data->boundaries_regions['accuracy'] : [] )
+          ],
+          [
+            'value'    => 'high',
+            'label'    => esc_html__( 'High', 'treweler' ),
+            'selected' => in_array( 'high', isset( $meta_data->boundaries_regions['accuracy'] ) ? (array) $meta_data->boundaries_regions['accuracy'] : [] )
+          ],
+          [
+            'value'    => 'medium',
+            'label'    => esc_html__( 'Medium', 'treweler' ),
+            'selected' => in_array( 'medium', isset( $meta_data->boundaries_regions['accuracy'] ) ? (array) $meta_data->boundaries_regions['accuracy'] : [ 'medium' ] )
+          ],
+          [
+            'value'    => 'low',
+            'label'    => esc_html__( 'Low', 'treweler' ),
+            'selected' => in_array( 'low', isset( $meta_data->boundaries_regions['accuracy'] ) ? (array) $meta_data->boundaries_regions['accuracy'] : [] )
+          ],
+          [
+            'value'    => 'very_low',
+            'label'    => esc_html__( 'Very Low', 'treweler' ),
+            'selected' => in_array( 'very_low', isset( $meta_data->boundaries_regions['accuracy'] ) ? (array) $meta_data->boundaries_regions['accuracy'] : [] )
+          ]
+        ]
+      ],
+      [
+        'type'  => 'select',
+        'name'  => 'region',
+        'id'    => 'treweler-boundaries-regions',
+        'label' => esc_html__( 'Region', 'treweler' ),
+        'atts' => 'data-value="'.esc_attr($current_region).'"',
+        'value' => []
+      ],
+    ]
+  ],
+  [
+    'type'  => 'text',
+    'name'  => $prefix . 'boundaries_regions_selected',
+    'size'  => 'small',
+    'label' => esc_html__( 'Region Selected', 'treweler' ),
+    'value' => isset( $meta_data->boundaries_regions_selected ) ? $meta_data->boundaries_regions_selected : '[]',
+  ],
+  [
+    'type'  => 'text',
+    'name'  => $prefix . 'boundaries_regions_properties',
+    'size'  => 'small',
+    'label' => esc_html__( 'Regions Properties', 'treweler' ),
+    'value' => isset( $meta_data->boundaries_regions_properties ) ? $meta_data->boundaries_regions_properties : '',
+  ],
+  [
+    'type'  => 'text',
+    'name'  => $prefix . 'boundaries_regions_custom_colors',
+    'label' => esc_html__( 'Regions Custom Colors', 'treweler' ),
+    'value' => isset( $meta_data->boundaries_regions_custom_colors ) ? $meta_data->boundaries_regions_custom_colors : '[]',
+  ],
+  [
+    'type'  => 'text',
+    'name'  => $prefix . 'boundaries_regions_hide',
+    'label' => esc_html__( 'Regions Hide', 'treweler' ),
+    'value' => isset( $meta_data->boundaries_regions_hide ) ? $meta_data->boundaries_regions_hide : '[]',
+  ],
+  [
+    'type'  => 'text',
+    'name'  => $prefix . 'boundaries_all_checkboxes',
+    'label' => esc_html__( 'All Check Checkboxes States', 'treweler' ),
+    'value' => isset( $meta_data->boundaries_all_checkboxes ) ? $meta_data->boundaries_all_checkboxes : '',
+  ],
+  [
+    'type'  => 'text',
+    'name'  => $prefix . 'boundaries_links',
+    'label' => esc_html__( 'All links for regions', 'treweler' ),
+    'value' => isset( $meta_data->boundaries_links ) ? $meta_data->boundaries_links : '',
+  ],
+  [
+    'type'  => 'text',
+    'name'  => $prefix . 'boundaries_values_regions',
+    'label' => esc_html__( 'All values for regions', 'treweler' ),
+    'value' => isset( $meta_data->boundaries_values_regions ) ? $meta_data->boundaries_values_regions : '',
+  ],
+  [
+    'type'  => 'group',
+    'name'  => $prefix . 'boundaries_fill',
+    'label' => esc_html__( 'Fill Color', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'colorpicker',
+        'name'  => 'main',
+        'label' => esc_html__( 'Main', 'treweler' ),
+        'value' => isset( $meta_data->boundaries_fill['main'] ) ? $meta_data->boundaries_fill['main'] : '#5cc3ff'
+      ],
+      [
+        'type'  => 'colorpicker',
+        'name'  => 'hover',
+        'label' => esc_html__( 'Hover', 'treweler' ),
+        'value' => isset( $meta_data->boundaries_fill['hover'] ) ? $meta_data->boundaries_fill['hover'] : '#32b2fc'
+      ],
+      [
+        'type'  => 'colorpicker',
+        'name'  => 'selected',
+        'label' => esc_html__( 'Selected', 'treweler' ),
+        'value' => isset( $meta_data->boundaries_fill['selected'] ) ? $meta_data->boundaries_fill['selected'] : '#0a88d1'
+      ],
+    ]
+  ],
+  [
+    'type'  => 'group',
+    'name'  => $prefix . 'boundaries_stroke',
+    'label' => esc_html__( 'Stroke Style', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'colorpicker',
+        'name'  => 'color',
+        'label' => '',
+        'value' => isset( $meta_data->boundaries_stroke['color'] ) ? $meta_data->boundaries_stroke['color'] : '#004e7b'
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'width',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'placeholder' => '1',
+        'label'       => '',
+        'value'       => isset( $meta_data->boundaries_stroke['width'] ) ? $meta_data->boundaries_stroke['width'] : ''
+      ],
+    ]
+  ],
+  [
+    'type'  => 'select',
+    'name'  => $prefix . 'boundaries_onclick',
+    'label' => esc_html__( 'Action On Click', 'treweler' ),
+    'value' => [
+      [
+        'value'    => 'none',
+        'label'    => esc_html__( 'None', 'treweler' ),
+        'selected' => in_array( 'none',
+          isset( $meta_data->boundaries_onclick ) ? (array) $meta_data->boundaries_onclick : [ 'none' ] )
+      ],
+      [
+        'value'    => 'open_link',
+        'label'    => esc_html__( 'Open Link', 'treweler' ),
+        'selected' => in_array( 'open_link',
+          isset( $meta_data->boundaries_onclick ) ? (array) $meta_data->boundaries_onclick : [] )
+      ]
+    ]
+  ],
+  [
+    'type'  => 'group',
+    'name'  => $prefix . 'boundaries_onhover',
+    'label' => esc_html__( 'Action On Hover', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'select',
+        'name'  => 'type',
+        'label' => '',
+        'value' => [
+          [
+            'value'    => 'none',
+            'label'    => esc_html__( 'None', 'treweler' ),
+            'selected' => in_array( 'none',
+              isset( $meta_data->boundaries_onhover['type'] ) ? (array) $meta_data->boundaries_onhover['type'] : [ 'none' ] )
+          ],
+          [
+            'value'    => 'popup',
+            'label'    => esc_html__( 'Popup', 'treweler' ),
+            'selected' => in_array( 'popup',
+              isset( $meta_data->boundaries_onhover['type'] ) ? (array) $meta_data->boundaries_onhover['type'] : [] )
+          ],
+          [
+            'value'    => 'popup_value',
+            'label'    => esc_html__( 'Popup with value', 'treweler' ),
+            'selected' => in_array( 'popup_value',
+              isset( $meta_data->boundaries_onhover['type'] ) ? (array) $meta_data->boundaries_onhover['type'] : [] )
+          ]
+        ]
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'prefix',
+        'placeholder' => esc_html__( 'Prefix', 'treweler' ),
+        'label'       => '',
+        'value'       => isset( $meta_data->boundaries_onhover['prefix'] ) ? $meta_data->boundaries_onhover['prefix'] : ''
+      ],
+    ]
+  ],
+  [
+    'type'  => 'table',
+    'name'  => $prefix . 'boundaries_polygons',
+    'label' => esc_html__( 'Polygon settings', 'treweler' ),
+    'value' => [
+      [
+        'type'  => 'checkbox',
+        'name'  => 'active',
+        'label' => '',
+        'value' => [
+          [
+            'label'   => '',
+            'checked' => in_array( 'active',
+              isset( $meta_data->boundaries_polygons['active'] ) ? (array) $meta_data->boundaries_polygons['active'] : [] ),
+            'value'   => 'active'
+          ]
+        ]
+      ],
+      [
+        'type'        => 'text',
+        'name'        => 'name',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'placeholder' => '',
+        'label'       => esc_html__( 'Name', 'treweler' ),
+        'value'       => isset( $meta_data->boundaries_polygons['name'] ) ? $meta_data->boundaries_polygons['name'] : ''
+      ],
+      [
+        'type'  => 'colorpicker',
+        'name'  => 'color',
+        'label' => esc_html__( 'Custom Color', 'treweler' ),
+        'value' => isset( $meta_data->boundaries_polygons['color'] ) ? $meta_data->boundaries_polygons['color'] : 'rgba(255, 255, 255, 0)'
+      ],
+      [
+        'type'  => 'checkbox',
+        'name'  => 'hide',
+        'label' => esc_html__( 'Hide Region', 'treweler' ),
+        'value' => [
+          [
+            'label'   => '',
+            'checked' => in_array( 'hide',
+              isset( $meta_data->boundaries_polygons['hide'] ) ? (array) $meta_data->boundaries_polygons['hide'] : [] ),
+            'value'   => 'hide'
+          ]
+        ]
+      ],
+    ]
+  ],
+
 ];
 ?>
-<div class="twer-gotopro twer-gotopro--for-tab">
-    <div class="twer-gotopro__message">
-        <div class="twer-gotopro__message__icon"><img src="<?php printf('%s',  $icon); ?>" alt=""></div>
-        <div class="twer-gotopro__message__title"><?php printf('%s',  $title); ?></div>
-        <div class="twer-gotopro__message__description"><p><?php printf('%s',  $description); ?></p></div>
-        <a href="<?php printf('%s',  $link['url']); ?>" class="twer-gotopro__message__link" title="<?php printf('%s',  $link['title']); ?>"><?php printf('%s',  $link['title']); ?></a>
-    </div>
-</div>
-<?php
-$goToProMessage = ob_get_clean();
-?>
+
 <div class="twer-root">
     <div class="twer-settings">
         <div class="twer-settings__body">
@@ -621,6 +1204,9 @@ $goToProMessage = ob_get_clean();
                                 <a class="nav-item nav-link" id="twer-nav-controls-tab" data-toggle="tab"
                                    href="#twer-nav-controls" role="tab" aria-controls="twer-nav-controls"
                                    aria-selected="true"><?php echo esc_html__( 'Controls', 'treweler' ); ?></a>
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-geolocation-tab" data-toggle="tab"
+                                   href="#twer-nav-geolocation" role="tab" aria-controls="twer-nav-geolocation"
+                                   aria-selected="true"><?php echo esc_html__( 'Geolocation', 'treweler' ); ?></a>
                                 <a class="nav-item nav-link" id="twer-nav-attribution-tab" data-toggle="tab"
                                    href="#twer-nav-attribution" role="tab" aria-controls="twer-nav-attribution"
                                    aria-selected="false"><?php echo esc_html__( 'Attribution', 'treweler' ); ?></a>
@@ -655,6 +1241,11 @@ $goToProMessage = ob_get_clean();
                                 <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-boundaries-tab" data-toggle="tab"
                                    href="#twer-nav-boundaries" role="tab" aria-controls="twer-nav-boundaries"
                                    aria-selected="false"><?php echo esc_html__( 'Boundaries', 'treweler' ); ?></a>
+                                <?php if(TWER_HAS_DIRECTIONS_FEATURE) { ?>
+                                <a class="nav-item nav-link" id="twer-nav-directions-tab" data-toggle="tab"
+                                   href="#twer-nav-directions" role="tab" aria-controls="twer-nav-directions"
+                                   aria-selected="false"><?php echo esc_html__( 'Directions', 'treweler' ); ?></a>
+                                <?php } ?>
                             </div>
                         </nav>
                     </div>
@@ -692,6 +1283,123 @@ $goToProMessage = ob_get_clean();
                                             </td>
                                         </tr>
 
+
+
+
+
+
+                                        <tr>
+                                            <th>
+                                                <label for="center-on-click">
+                                                  <?php echo esc_html__( 'Center Map On Click', 'treweler' ); ?>
+                                                </label>
+                                            </th>
+                                            <td>
+                                              <?php
+
+
+
+                                              $click_checked = in_array( 'map_center_on_click',
+                                                isset( $meta_data->map_center_on_click ) ? (array) $meta_data->map_center_on_click : ['map_center_on_click'] );
+                                              ?>
+                                                <div class="twer-form-group twer-form-group--checkbox">
+                                                    <input type="hidden" name="<?php echo $prefix . 'map_center_on_click'; ?>"
+                                                           value="">
+                                                    <label for="center-on-click" class="twer-switcher">
+                                                        <input id="center-on-click" type="checkbox"
+                                                               name="<?php echo $prefix . 'map_center_on_click'; ?>[]"
+                                                               value="map_center_on_click" <?php checked( $click_checked ); ?>>
+                                                        <div class="twer-switcher__slider"></div>
+                                                    </label>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <?php
+                                        $map_location_marker_templates = [
+                                          [
+                                            'label'    => esc_html__( 'Select a Template', 'treweler' ),
+                                            'selected' => in_array( 'none',
+                                              isset( $meta_data->map_location_marker['template'] ) ? (array) $meta_data->map_location_marker['template'] : [ 'none' ] ),
+                                            'value'    => 'none'
+                                          ],
+                                        ];
+
+                                        $cpt_templates = get_posts( [
+                                          'post_status'    => 'publish',
+                                          'post_type'      => 'twer-templates',
+                                          'numberposts'    => - 1,
+                                          'posts_per_page' => - 1,
+                                          'order'          => 'ASC',
+                                        ] );
+
+                                        if ( ! empty( $cpt_templates ) ) {
+                                          foreach ( $cpt_templates as $template ) {
+                                            $template_id = isset( $template->ID ) ? $template->ID : 0;
+                                            $template_label = isset( $template->post_title ) ? $template->post_title : esc_html__( 'Template', 'treweler' );
+                                            $template_selected = in_array( $template_id, isset( $meta_data->map_location_marker['template'] ) ? (array) $meta_data->map_location_marker['template'] : [] );
+
+                                            $map_location_marker_templates[] = [
+                                              'label'    => $template_label,
+                                              'selected' => $template_selected,
+                                              'value'    => $template_id
+                                            ];
+                                          }
+                                        }
+
+
+
+
+                                        ?>
+
+                                        <tr class="section-treweler-store-locator-marker ">
+                                            <th class="th-treweler-store-locator-marker">
+                                                <label for="treweler-store-locator-marker"><?php echo esc_html__( 'Show Location Marker', 'treweler' ); ?></label>
+                                            </th>
+                                            <td>
+                                                <div class="twer-group-elements">
+                                                    <div class="row">
+                                                        <div class="col-fixed col-fixed--70 d-flex align-items-center">
+
+
+                                                          <?php
+
+
+
+                                                          $show_marker_checked = in_array( 'show',
+                                                            isset( $meta_data->map_location_marker['show'] ) ? (array) $meta_data->map_location_marker['show'] : [] );
+                                                          ?>
+                                                            <div class="twer-form-group twer-form-group--checkbox">
+                                                                <input type="hidden" name="<?php echo $prefix . 'map_location_marker[show]'; ?>"
+                                                                       value="">
+                                                                <label for="location-marker" class="twer-switcher">
+                                                                    <input id="location-marker" type="checkbox"
+                                                                           name="<?php echo $prefix . 'map_location_marker'; ?>[show][]"
+                                                                           value="show" <?php checked( $show_marker_checked ); ?>>
+                                                                    <div class="twer-switcher__slider"></div>
+                                                                </label>
+                                                            </div>
+
+
+                                                        </div>
+                                                        <div class="col-fixed">
+                                                            <div class="twer-form-group twer-form-group--select">
+                                                                <select name="_treweler_map_location_marker[template]" class="large-select" id="treweler-store-locator-marker-template">
+                                                                    <?php
+                                                                    foreach ($map_location_marker_templates as $localTemplate) { ?>
+                                                                        <option <?php echo $localTemplate['selected'] ? 'selected="selected"' : '';  ?> value="<?php echo $localTemplate['value']; ?>"><?php echo $localTemplate['label']; ?></option>
+                                                                    <?php } ?>
+                                                                </select>
+                                                            </div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+
                                         <tr>
                                             <th>
                                                 <label for="show-map-desc">
@@ -704,11 +1412,11 @@ $goToProMessage = ob_get_clean();
                                                 isset( $meta_data->show_map_desc ) ? (array) $meta_data->show_map_desc : [] );
                                               ?>
                                                 <div class="twer-form-group twer-form-group--checkbox">
-                                                    <input type="hidden" name="<?php printf('%s',  $prefix . 'show_map_desc'); ?>"
+                                                    <input type="hidden" name="<?php echo $prefix . 'show_map_desc'; ?>"
                                                            value="">
                                                     <label for="show-map-desc" class="twer-switcher">
                                                         <input id="show-map-desc" type="checkbox"
-                                                               name="<?php printf('%s',  $prefix . 'show_map_desc'); ?>[]"
+                                                               name="<?php echo $prefix . 'show_map_desc'; ?>[]"
                                                                value="show_map_desc" <?php checked( $desc_checked ); ?>>
                                                         <div class="twer-switcher__slider"></div>
                                                     </label>
@@ -1082,313 +1790,63 @@ $goToProMessage = ob_get_clean();
                                             </td>
                                         </tr>
 
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <div class="tab-pane fade" id="twer-nav-categories" role="tabpanel" aria-labelledby="twer-nav-categories-tab"><?php printf('%s',  $goToProMessage); ?></div>
 
 
-                            <div class="tab-pane fade" id="twer-nav-controls" role="tabpanel"
-                                 aria-labelledby="twer-nav-controls-tab">
-                                <div class="table-responsive">
-                                    <table class="table twer-table twer-table--cells-2">
-
-                                        <tbody>
-                                        <?php foreach ( $fields_controls as $field ) {
-                                          $element_id = trim( str_replace( '_', '-', $field['name'] ), '-' );
-                                          ?>
-                                            <tr class="section-<?php echo esc_attr( $element_id ); ?>">
-                                                <th class="th-<?php echo esc_attr( $element_id ); ?>">
-                                                    <label for="<?php echo esc_attr( $element_id ) ?>"><?php echo esc_html( $field['label'] ); ?></label>
-                                                </th>
-                                                <td>
-                                                  <?php if ( 'select' === $field['type'] ) { ?>
-                                                      <div class="twer-form-group twer-form-group--select">
-                                                          <select name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                                  class="large-select"
-                                                                  id="<?php echo esc_attr( $element_id ); ?>">
-                                                            <?php foreach ( $field['value'] as $data ) { ?>
-                                                                <option value="<?php echo esc_attr( $data['value'] ) ?>" <?php selected( $data['selected'] ); ?>><?php echo esc_html( $data['label'] ); ?></option>
-                                                            <?php } ?>
-                                                          </select>
-                                                      </div>
-                                                  <?php } elseif ( 'number-v2' === $field['type'] ) {
-                                                    $num_value = $field['value']['current'] ?? '';
-                                                    $num_min = $field['value']['min'] ?? '';
-                                                    $num_max = $field['value']['max'] ?? '';
-                                                    $num_step = $field['value']['step'] ?? '';
-                                                    ?>
-                                                      <div class="twer-form-group twer-form-group--text">
-                                                          <input type="number"
-                                                                 name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                                 id="<?php echo esc_attr( $element_id ); ?>"
-                                                                 value="<?php echo esc_attr( $num_value ) ?>"
-                                                                 step="<?php echo esc_attr( $num_step ); ?>"
-                                                                 min="<?php echo esc_attr( $num_min ); ?>"
-                                                                 max="<?php echo esc_attr( $num_max ); ?>"
-                                                                 class="large-text" style="width: 90px">
-                                                      </div>
-
-                                                  <?php } elseif ( 'range' === $field['type'] ) {
-
-                                                    $range_value = isset( $field['value']['current'] ) ? $field['value']['current'] : '';
-                                                    $range_min = isset( $field['value']['min'] ) ? $field['value']['min'] : '';
-                                                    $range_max = isset( $field['value']['max'] ) ? $field['value']['max'] : '';
-                                                    $range_step = isset( $field['value']['step'] ) ? $field['value']['step'] : '';
-                                                    ?>
-                                                      <div class="twer-range js-twer-range">
-                                                          <input type="range"
-                                                                 step="<?php echo esc_attr( $range_step ); ?>"
-                                                                 min="<?php echo esc_attr( $range_min ); ?>"
-                                                                 max="<?php echo esc_attr( $range_max ); ?>"
-                                                                 id="<?php echo esc_attr( $element_id ); ?>-range"
-                                                                 class="large-text js-zoom-range" data-id="range"
-                                                                 value="<?php echo esc_attr( $range_value ); ?>"/>
-                                                          <input type="number"
-                                                                 step="<?php echo esc_attr( $range_step ); ?>"
-                                                                 min="<?php echo esc_attr( $range_min ); ?>"
-                                                                 max="<?php echo esc_attr( $range_max ); ?>"
-                                                                 name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                                 id="<?php echo esc_attr( $element_id ); ?>"
-                                                                 data-id="range-input"
-                                                                 class="large-text js-zoom-range-input"
-                                                                 value="<?php echo esc_attr( $range_value ); ?>"/>
-                                                        <?php if ( ! empty( $field['help'] ) ) { ?>
-                                                            <a href="#" class="twer-help-tooltip"
-                                                               data-toggle="tooltip"
-                                                               title="<?php echo esc_attr( $field['help'] ); ?>"><span
-                                                                        class="dashicons dashicons-editor-help"></span></a>
-                                                        <?php } ?>
-                                                      </div>
-                                                  <?php } elseif ( 'checkbox' === $field['type'] ) { ?>
-                                                      <input type="hidden"
-                                                             name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                             value="">
-                                                    <?php foreach ( $field['value'] as $data ) { ?>
-                                                          <label for="<?php echo esc_attr( $element_id ) ?>"
-                                                                 class="twer-switcher">
-                                                              <input type="checkbox"
-                                                                     name="<?php echo esc_attr( $field['name'] ); ?>[]"
-                                                                     id="<?php echo esc_attr( $element_id ); ?>"
-                                                                     value="<?php echo esc_attr( $data['value'] ) ?>" <?php checked( $data['checked'] ); ?>><?php echo esc_html( $data['label'] ); ?>
-                                                              <div class="twer-switcher__slider"></div>
-                                                          </label>
-                                                    <?php } ?>
-                                                  <?php } elseif ( 'colorpicker' === $field['type'] ) { ?>
-                                                      <div class="js-twer-color-picker-wrap twer-color-picker-wrap">
-                                                          <div class="map-text-color js-twer-color-picker">
-                        <span class="color-holder"
-                              style="background-color:<?php echo esc_attr( $field['value'] ) ?>;"></span>
-                                                              <input type="button" class="text-color-picker-btn"
-                                                                     value="<?php echo esc_attr__( 'Select Color',
-                                                                       'treweler' ); ?>">
-                                                          </div>
-                                                          <!-- .color-picker-text-descr -->
-                                                          <div class="js-twer-color-picker-palette twer-color-picker-palette"
-                                                               acp-color="<?php echo esc_attr( $field['value'] ) ?>"
-                                                               acp-palette="<?php echo esc_attr( $defaultColors . $custom_color ); ?>"
-                                                               default-palette="<?php echo esc_attr( $defaultColors ); ?>"
-                                                               acp-show-rgb="no"
-                                                               acp-show-hsl="no"
-                                                               acp-palette-editable>
-                                                          </div>
-                                                          <input type="hidden"
-                                                                 name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                                 class="input-color"
-                                                                 value="<?php echo esc_attr( $field['value'] ) ?>">
-                                                      </div>
-
-
-                                                  <?php } elseif ( 'group' === $field['type'] ) { ?>
-                                                      <div class="twer-group-elements">
-                                                          <div class="row">
-                                                            <?php foreach ( $field['value'] as $field_group ) {
-
-                                                              $element_id_group = trim( str_replace( '_', '-',
-                                                                $field['name'] . '_' . $field_group['name'] ),
-                                                                '-' );
-                                                              $field_group['name'] = $field['name'] . '[' . $field_group['name'] . ']';
-
-                                                              $field_class = [];
-                                                              if ( isset( $field_group['postfix'] ) ) {
-                                                                $field_class[] = 'twer-form-group--append';
-                                                              }
-
-                                                              $group_class = isset( $field_group['class'] ) ? $field_group['class'] : 'col-fixed';
-
-                                                              ?>
-                                                                <div class="<?php printf('%s', 'colorpicker' === $field_group['type'] ? 'col-simple' : $group_class); ?>">
-                                                                  <?php if ( ! empty( $field_group['label'] ) ) { ?>
-                                                                      <label for="<?php echo esc_attr( $element_id_group ); ?>"><?php echo esc_attr( $field_group['label'] ); ?></label>
-                                                                  <?php } ?>
-                                                                  <?php if ( 'text' === $field_group['type'] || 'url' === $field_group['type'] ) { ?>
-                                                                      <div class="twer-form-group twer-form-group--text <?php echo esc_attr( implode( ' ', $field_class ) ); ?>">
-                                                                          <input type="<?php echo esc_attr( $field_group['type'] ); ?>"
-                                                                                 id="<?php echo esc_attr( $element_id_group ); ?>"
-                                                                                 name="<?php echo esc_attr( $field_group['name'] ); ?>"
-                                                                                 class="large-text"
-                                                                                 value="<?php echo esc_attr( $field_group['value'] ) ?>">
-                                                                        <?php if ( isset( $field_group['postfix'] ) ) { ?>
-                                                                            <div class="twer-form-group-append">
-                                                                                <span class="twer-form-group-append__text"><?php echo esc_html( $field_group['postfix'] ); ?></span>
-                                                                            </div>
-                                                                        <?php } ?>
-                                                                      </div>
-
-
-                                                                  <?php } elseif ( 'select' === $field_group['type'] ) { ?>
-                                                                      <div class="twer-form-group twer-form-group--select">
-                                                                          <select name="<?php echo esc_attr( $field_group['name'] ); ?>"
-                                                                                  class="large-select"
-                                                                                  id="<?php echo esc_attr( $element_id_group ); ?>">
-                                                                            <?php foreach ( $field_group['value'] as $data ) { ?>
-                                                                                <option value="<?php echo esc_attr( $data['value'] ) ?>" <?php selected( $data['selected'] ); ?>><?php echo esc_html( $data['label'] ); ?></option>
-                                                                            <?php } ?>
-                                                                          </select>
-                                                                      </div>
-
-
-                                                                  <?php } elseif ( 'colorpicker' === $field_group['type'] ) { ?>
-                                                                      <div class="js-twer-color-picker-wrap twer-color-picker-wrap">
-                                                                          <div class="map-text-color js-twer-color-picker">
-                                                                                    <span class="color-holder"
-                                                                                          style="background-color:<?php echo esc_attr( $field_group['value'] ) ?>;"></span>
-                                                                              <input type="button"
-                                                                                     class="text-color-picker-btn"
-                                                                                     value="<?php echo esc_attr__( 'Select Color',
-                                                                                       'treweler' ); ?>">
-                                                                          </div>
-                                                                          <!-- .color-picker-text-descr -->
-                                                                          <div class="js-twer-color-picker-palette twer-color-picker-palette"
-                                                                               acp-color="<?php echo esc_attr( $field_group['value'] ) ?>"
-                                                                               acp-palette="<?php echo esc_attr( $defaultColors . $custom_color ); ?>"
-                                                                               default-palette="<?php echo esc_attr( $defaultColors ); ?>"
-                                                                               acp-show-rgb="no"
-                                                                               acp-show-hsl="no"
-                                                                               acp-palette-editable>
-                                                                          </div>
-                                                                          <input type="hidden"
-                                                                                 name="<?php echo esc_attr( $field_group['name'] ); ?>"
-                                                                                 class="input-color"
-                                                                                 value="<?php echo esc_attr( $field_group['value'] ) ?>">
-                                                                      </div>
-                                                                  <?php } elseif ( 'checkbox' === $field_group['type'] ) { ?>
-                                                                      <input type="hidden"
-                                                                             name="<?php echo esc_attr( $field_group['name'] ); ?>"
-                                                                             value="">
-                                                                    <?php foreach ( $field_group['value'] as $data ) { ?>
-                                                                          <label for="<?php echo esc_attr( $element_id_group ) ?>"
-                                                                                 class="twer-switcher">
-                                                                              <input type="checkbox"
-                                                                                     name="<?php echo esc_attr( $field_group['name'] ); ?>[]"
-                                                                                     id="<?php echo esc_attr( $element_id_group ); ?>"
-                                                                                     value="<?php echo esc_attr( $data['value'] ) ?>" <?php checked( $data['checked'] ); ?>><?php echo esc_html( $data['label'] ); ?>
-                                                                              <div class="twer-switcher__slider"></div>
-                                                                          </label>
-                                                                    <?php } ?>
-                                                                  <?php } ?>
-                                                                </div>
-                                                            <?php } ?>
-                                                          </div>
-                                                      </div>
-                                                  <?php } ?>
-                                                </td>
-                                            </tr>
-                                        <?php } ?>
-                                        </tbody>
-
-
-                                    </table>
-                                </div>
-                            </div>
-
-
-                            <div class="tab-pane fade" id="twer-nav-attribution" role="tabpanel"
-                                 aria-labelledby="twer-nav-attribution-tab">
-                                <div class="table-responsive">
-                                    <table class="table twer-table twer-table--cells-2">
-                                        <tbody>
-                                        <?php foreach ( $fields_attribution as $field ) {
-                                          $element_id = trim( str_replace( '_', '-', $field['name'] ), '-' );
-                                          ?>
-                                            <tr>
-                                                <th>
-                                                    <label for="<?php echo esc_attr( $field['id'] ); ?>">
-                                                      <?php echo esc_html( $field['label'] ); ?>
-                                                    </label>
-                                                </th>
-                                                <td>
-                                                  <?php if ( 'select' === $field['type'] ) { ?>
-                                                      <div class="twer-form-group twer-form-group--select">
-                                                          <select name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                                  id="<?php echo esc_attr( $field['id'] ); ?>"
-                                                                  class="large-select">
-                                                            <?php foreach ( $field['value'] as $value => $data ) { ?>
-                                                                <option value="<?php echo esc_attr( $value ) ?>" <?php selected( $data['selected'] ); ?>><?php echo esc_html( $data['title'] ); ?></option>
-                                                            <?php } ?>
-                                                          </select>
-                                                      </div>
-                                                  <?php } elseif ( 'checkbox' === $field['type'] ) { ?>
-                                                      <input type="hidden"
-                                                             name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                             value="">
-                                                    <?php foreach ( $field['value'] as $value => $data ) { ?>
-                                                          <label class="twer-switcher">
-                                                              <input type="checkbox"
-                                                                     name="<?php echo esc_attr( $field['name'] ); ?>[]"
-                                                                     id="<?php echo esc_attr( $field['id'] ); ?>"
-                                                                     value="<?php echo esc_attr( $value ) ?>" <?php checked( $data['checked'] ); ?>><?php echo esc_html( $data['title'] ); ?>
-                                                              <div class="twer-switcher__slider"></div>
-                                                          </label>
-                                                    <?php } ?>
-                                                  <?php } ?>
-                                                </td>
-                                            </tr>
-                                        <?php } ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <div class="tab-pane fade" id="twer-nav-clusters" role="tabpanel" aria-labelledby="twer-nav-clusters-tab"><?php printf('%s',  $goToProMessage); ?></div>
-                            <div class="tab-pane fade" id="twer-nav-lang" role="tabpanel"
-                                 aria-labelledby="twer-nav-lang-tab">
-                                <div class="table-responsive">
-                                    <table class="table twer-table twer-table--cells-2">
-                                        <tbody>
-                                        <?php foreach ( $fields_languanges as $field ) {
-                                          $element_id = trim( str_replace( '_', '-', $field['name'] ), '-' );
-                                          ?>
-                                            <tr class="section-<?php echo esc_attr( $element_id ); ?>">
-                                                <th class="th-<?php echo esc_attr( $element_id ); ?>">
-                                                    <label for="<?php echo esc_attr( $element_id ) ?>"><?php echo esc_html( $field['label'] ); ?></label>
-                                                </th>
-                                                <td>
-                                                    <div class="twer-form-group twer-form-group--select twer-form-group--select-group">
-                                                        <select name="<?php echo esc_attr( $field['name'] ); ?>"
-                                                                class="large-select"
-                                                                id="<?php echo esc_attr( $element_id ); ?>">
-                                                          <?php foreach ( $field['value'] as $data ) { ?>
-                                                              <option value="<?php echo esc_attr( $data['value'] ) ?>" <?php selected( $data['selected'] ); ?>><?php echo esc_html( $data['label'] ); ?></option>
-                                                          <?php } ?>
-                                                        </select>
-                                                      <?php if ( ! empty( $field['help'] ) ) { ?>
-                                                          <a href="#" class="twer-help-tooltip"
-                                                             data-toggle="tooltip"
-                                                             title="<?php echo esc_attr( $field['help'] ); ?>"><span
-                                                                      class="dashicons dashicons-editor-help"></span></a>
-                                                      <?php } ?>
+                                        <tr class="twer-tr-toggle">
+                                            <th class="th-treweler-popup-button">
+                                                <label for="treweler-popup-button"><?php echo esc_html__( 'CSS Classes', 'treweler' ); ?></label>
+                                            </th>
+                                            <td>
+                                                <div class="twer-group-elements">
+                                                    <div class="row">
+                                                        <div class="col-fixed col-fixed--260">
+                                                            <div class="twer-form-group twer-form-group--text ">
+                                                                <input type="text" id="treweler-map-logo-url" name="_treweler_map_css_class" class="large-text" value="<?php echo esc_attr( $map_css_class ); ?>">
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                </td>
-                                            </tr>
-                                        <?php } ?>
+                                                </div>
+                                            </td>
+                                        </tr>
+
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="twer-nav-widgets" role="tabpanel" aria-labelledby="twer-nav-widgets-tab"><?php printf('%s',  $goToProMessage); ?></div>
+
+                            <div class="tab-pane fade" id="twer-nav-categories" role="tabpanel" aria-labelledby="twer-nav-categories-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <div class="tab-pane fade" id="twer-nav-controls" role="tabpanel" aria-labelledby="twer-nav-controls-tab">
+                                <?php
+
+                                $fields_controls = getControlsSettings();
+                                theStoreLocatorFields($fields_controls);
+                                ?>
+                            </div>
+                            <div class="tab-pane fade" id="twer-nav-geolocation" role="tabpanel" aria-labelledby="twer-nav-geolocation-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <div class="tab-pane fade" id="twer-nav-attribution" role="tabpanel" aria-labelledby="twer-nav-attribution-tab">
+                                <?php $fields_attribution = getAttributionSettings();
+                                theStoreLocatorFields($fields_attribution);
+                                ?>
+                            </div>
+                            <div class="tab-pane fade" id="twer-nav-clusters" role="tabpanel" aria-labelledby="twer-nav-clusters-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <div class="tab-pane fade" id="twer-nav-lang" role="tabpanel" aria-labelledby="twer-nav-lang-tab">
+                              <?php
+                              $fields_languanges = getLanguageSettings();
+                              theStoreLocatorFields($fields_languanges);
+                              ?>
+                            </div>
+
+                            <div class="tab-pane fade" id="twer-nav-widgets" role="tabpanel" aria-labelledby="twer-nav-widgets-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+
+                            <!-- Pitch & Bearing Widget -->
                             <div class="tab-pane fade" id="twer-nav-camera" role="tabpanel"
                                  aria-labelledby="twer-nav-camera-tab">
                                 <div class="table-responsive">
@@ -1557,7 +2015,14 @@ $goToProMessage = ob_get_clean();
                                     </table>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="twer-nav-restrict-panning" role="tabpanel" aria-labelledby="twer-nav-restrict-panning-tab"><?php printf('%s',  $goToProMessage); ?></div>
+                            <!-- End twer-nav-camera -->
+
+                            <div class="tab-pane fade" id="twer-nav-restrict-panning" role="tabpanel" aria-labelledby="twer-nav-restrict-panning-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+
+
+                            <!-- Preloader -->
                             <div class="tab-pane fade" id="twer-nav-preloader" role="tabpanel"
                                  aria-labelledby="twer-nav-preloader-tab">
                                 <div class="table-responsive">
@@ -1802,9 +2267,37 @@ $goToProMessage = ob_get_clean();
                                     </table>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="twer-nav-tour" role="tabpanel" aria-labelledby="twer-nav-tour-tab"><?php printf('%s',  $goToProMessage); ?></div>
-                            <div class="tab-pane fade" id="twer-nav-store-locator" role="tabpanel" aria-labelledby="twer-nav-store-locator-tab"><?php printf('%s',  $goToProMessage); ?></div>
-                            <div class="tab-pane fade" id="twer-nav-boundaries" role="tabpanel" aria-labelledby="twer-nav-boundaries-tab"><?php printf('%s',  $goToProMessage); ?></div>
+                            <!-- End of Preloader -->
+
+
+                            <!-- Tour -->
+                            <div class="tab-pane fade" id="twer-nav-tour" role="tabpanel" aria-labelledby="twer-nav-tour-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <!-- End of Tour -->
+
+
+                            <!-- Store-locator -->
+                            <div class="tab-pane fade" id="twer-nav-store-locator" role="tabpanel" aria-labelledby="twer-nav-store-locator-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <!-- End of Store-locator -->
+
+
+                            <!-- Boundaries -->
+                            <div class="tab-pane fade" id="twer-nav-boundaries" role="tabpanel" aria-labelledby="twer-nav-boundaries-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <!-- End of Boundaries -->
+
+                            <?php if(TWER_HAS_DIRECTIONS_FEATURE) {  ?>
+                            <div class="tab-pane fade" id="twer-nav-directions" role="tabpanel" aria-labelledby="twer-nav-directions-tab">
+                              <?php
+                              $fieldsDirections = getDirectionsSettings();
+                              theStoreLocatorFields($fieldsDirections);
+                              ?>
+                            </div>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>

@@ -26,12 +26,15 @@ if ( ! class_exists( 'TWER_Meta_Boxes', false ) ) {
  */
 class TWER_Meta_Box_Shape_Settings extends TWER_Meta_Boxes {
 
+  protected function setNestedFields() {
+  }
+  protected function setNestedTabs() {
+  }
   protected function set_tabs() {
   }
 
   protected function get_maps() {
     global $post;
-    $tmp_post = $post;
     $post_id = isset( $post->ID ) ? $post->ID : '';
 
     $setMap = get_post_meta( $post_id, '_treweler_map_id', true );
@@ -45,21 +48,18 @@ class TWER_Meta_Box_Shape_Settings extends TWER_Meta_Boxes {
     ] );
     $maps = [];
     if ( ! empty( $maps_posts ) ) {
-      foreach ( $maps_posts as $post ) {
-        setup_postdata( $post );
-        $postId = get_the_ID();
-        $post_title = get_the_title();
+      foreach ( $maps_posts as $mapEntry ) {
+
+        $postId = $mapEntry->ID;
+        $post_title = $mapEntry->post_title;
         $map_style = trim( get_post_meta( $postId, '_treweler_map_custom_style',
           true ) ) != "" ? get_post_meta( $postId, '_treweler_map_custom_style',
           true ) : get_post_meta( $postId, '_treweler_map_styles', true );
 
         $maps[ $postId ] = $post_title;
       }
-      wp_reset_postdata();
     }
 
-
-    $post = $tmp_post;
 
     if ( is_array( $setMap ) && ! empty( $setMap ) ) {
       $maps_sorted = [];

@@ -31,22 +31,29 @@ class TWER_ROUTES {
         await this.loadGpxRoutes();
       }
 
-      TWER.map.addLayer({
-        'id': 'route-static',
-        'type': 'line',
-        'source': 'locations-route',
-        'layout': {
-          'line-join': 'round',
-          'line-cap': 'round'
-        },
-        'paint': {
-          'line-color': ['get', 'line-color'],
-          'line-width': ['get', 'line-width'],
-          'line-opacity': ['get', 'line-opacity'],
-          'line-dasharray': ['get', 'line-dasharray']
-        },
-        'filter': ['==', 'static', ['get', 'route_load']]
-      });
+      if (TWER.routeData.features.length > 0) {
+        for (let i = 0; i < TWER.routeData.features.length; i++) {
+          if (TWER.routeData.features[i].properties.route_load === 'static') {
+            const routeId = TWER.routeData.features[i].properties.route_id;
+            TWER.map.addLayer({
+              'id': `route-${routeId}`,
+              'type': 'line',
+              'source': 'locations-route',
+              'layout': {
+                'line-join': 'round',
+                'line-cap': 'round'
+              },
+              'paint': {
+                'line-color': ['get', 'line-color'],
+                'line-width': ['get', 'line-width'],
+                'line-opacity': ['get', 'line-opacity'],
+                'line-dasharray': ['get', 'line-dasharray']
+              },
+              'filter': ['==', routeId, ['get', 'route_id']]
+            });
+          }
+        }
+      }
     } catch (err) {
       console.log(err);
     }

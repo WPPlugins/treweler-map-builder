@@ -26,6 +26,27 @@ class TWER_Admin_Meta_Boxes {
    * Constructor.
    */
   public function __construct() {
+
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/categories.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/controls.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/geolocation.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/attribution.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/clustering.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/language.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/restrict-panning.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/store-locator.php';
+    if(TWER_HAS_DIRECTIONS_FEATURE) {
+      include_once dirname( __FILE__ ) . '/meta-boxes/map/details/directions.php';
+    }
+
+    include_once dirname( __FILE__ ) . '/meta-boxes/marker/details/popup-styles.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/marker/details/general.php';
+
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/fields.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/marker/fields.php';
+
+
+
     add_action( 'add_meta_boxes', [ $this, 'remove_meta_boxes' ], 10 );
     add_action( 'add_meta_boxes', [ $this, 'add_meta_boxes' ], 30 );
     add_action( 'save_post', [ $this, 'save_meta_boxes' ], 1, 2 );

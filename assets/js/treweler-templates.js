@@ -441,8 +441,9 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
       if (tp.length !== 0) {
         let lat = $('#latitude').val().trim() !== '' && $('#latitude').val() !== 0 ? $('#latitude').val().trim() : 0.1,
             lng = $('#longitude').val().trim() !== '' && $('#longitude').val() !== 0 ? $('#longitude').val().trim() : 0.1,
-            zoom = $('#setZoom').val().trim() !== '' ? $('#setZoom').val() : 0,
-            map_style = $('#map_id').val().trim() !== '' ? $('#map_id option:selected').attr('data-map_style') : 'mapbox://styles/mapbox/streets-v11',
+            zoom = $('#setZoom').val().trim() !== '' ? $('#setZoom').val() : 0.00,
+            map_style = $('#map_id').val().trim() !== '' ? $('#map_id option:selected').attr('data-map_style') : 'mapbox://styles/mapbox/streets-v12',
+            mapProjection = $('#map_id').val().trim() !== '' ? $('#map_id option:selected').attr('data-map-projection') : 'mercator',
             color = $('#markerColor').val(),
             halo_opacity = Number.isNaN(parseFloat($('#treweler-marker-halo-opacity').val())) ? 0.5 : parseFloat($('#treweler-marker-halo-opacity').val()),
             halo_color = hex2rgba($('#marker_halo_color').val(), halo_opacity),
@@ -463,13 +464,25 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
             markerWidthTriangle = Number.isNaN(parseFloat($('#treweler-marker-width-triangle').val())) ? 12 : parseFloat($('#treweler-marker-width-triangle').val()),
             markerHeightTriangle = Number.isNaN(parseFloat($('#treweler-marker-height-triangle').val())) ? 10 : parseFloat($('#treweler-marker-height-triangle').val());
         TWER_MAPBOX.mapboxgl.accessToken = tp;
+
+        if (lng === '0') {
+          lng = 0.1;
+        }
+
+        if (lat === '0') {
+          lat = 0.1;
+        }
+
         map = new TWER_MAPBOX.mapboxgl.Map({
           container: 'marker_map',
           style: map_style,
           center: [lng, lat],
           zoom: zoom,
           minZoom: 0,
-          maxZoom: 24
+          maxZoom: 24,
+          projection: {
+            name: mapProjection
+          }
         });
         /**
          * Mapbox Geocoder
@@ -711,8 +724,10 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
        */
 
       $('#map_id').on('input', function () {
-        let styleV = $('#map_id').val().trim() != '' ? $('#map_id option:selected').attr('data-map_style') : 'mapbox://styles/mapbox/streets-v11';
+        let styleV = $('#map_id').val().trim() != '' ? $('#map_id option:selected').attr('data-map_style') : 'mapbox://styles/mapbox/streets-v12';
+        const mapProjection = $('#map_id').val().trim() !== '' ? $('#map_id option:selected').attr('data-map-projection') : 'mercator';
         map.setStyle(styleV);
+        map.setProjection(mapProjection);
       });
       /**
        * Change marker on change of style
@@ -1272,10 +1287,10 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
       e.preventDefault();
       const $sortableList = $(this).closest('tbody');
       const $input = $sortableList.find('input.js-twer-custom-fields-list');
-      const $select = $sortableList.find('#treweler-custom-field-add');
+      const $select = $sortableList.find('select.js-custom-fields-list');
       const ids = [];
       const id = $(this).closest('.js-ui-slider-item').data('id');
-      const label = $(this).closest('.js-ui-slider-item').find('th label').text();
+      const label = $(this).closest('.js-ui-slider-item').find('.twer-cell--th').text();
       $select.append('<option value="' + id + '">' + label + '</option>');
       $(this).closest('.js-ui-slider-item').remove();
       $sortableList.children('.js-ui-slider-item').each(function (divIndex, div) {
@@ -1285,17 +1300,25 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
     });
     $(document).on('click', '.js-add-custom-field', function (e) {
       e.preventDefault();
-      const $select = $('#treweler-custom-field-add');
+      const $thisBtn = $(this);
+      const $thisRow = $thisBtn.closest('.js-twer-row');
+      const $sortableList = $thisBtn.closest('tbody');
+      const $select = $thisRow.find('select.js-custom-fields-list');
       const selectedId = $select.val();
 
       if ('none' !== selectedId) {
-        const $row = $('.js-hidden-item[data-id="' + selectedId + '"]').clone();
+        const $row = $sortableList.find('.js-hidden-item[data-id="' + selectedId + '"]').clone();
         const ids = [];
         $row.toggleClass('d-none js-ui-slider-item');
         $row.removeClass('js-hidden-item');
-        $row.insertBefore('.js-hidden-item:first');
+        $row.find('select.js-field-multiselect').select2({
+          placeholder: 'No values selected',
+          width: '100%',
+          minimumResultsForSearch: -1
+        });
+        $row.find('.js-twer-ui-disable-tr').remove('class', 'twer-ui-disable-tr--active');
+        $row.insertBefore($sortableList.find('.js-hidden-item:first'));
         $select.find('option:selected').remove();
-        const $sortableList = $(this).closest('tbody');
         const $input = $sortableList.find('input.js-twer-custom-fields-list');
         $sortableList.sortable('refresh');
         $sortableList.sortable('refreshPositions');
@@ -1353,6 +1376,10 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
     };
 
     toggleElements();
+
+    document.getElementById('marker_open_link_by_click').onchange = function () {
+      toggleElements();
+    };
 
     document.getElementById('marker_style').onchange = function () {
       toggleElements();

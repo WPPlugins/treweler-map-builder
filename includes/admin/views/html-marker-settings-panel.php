@@ -31,10 +31,13 @@ if ( ! empty( $maps_posts ) ) {
     $map_style = trim( get_post_meta( $postId, '_treweler_map_custom_style',
       true ) ) != "" ? get_post_meta( $postId, '_treweler_map_custom_style',
       true ) : get_post_meta( $postId, '_treweler_map_styles', true );
+    $mapProjection = get_post_meta($postId, '_treweler_map_projection', true);
+    $mapProjection = !empty($mapProjection) ? $mapProjection : 'mercator';
 
     $maps[ $postId ] = [
       'title' => $post_title,
-      'style' => $map_style
+      'style' => $map_style,
+      'projection' => $mapProjection
     ];
   }
   wp_reset_postdata();
@@ -98,7 +101,7 @@ $markerIconSize = isset( $cust["_treweler_marker_icon_size"] ) ? $cust["_trewele
               } else {
                 $selected = $setMap == $map_id ? 'selected' : '';
               }
-              echo '<option value="' . esc_attr( $map_id ) . '" data-map_style="' . esc_attr( $map_data['style'] ) . '" ' . $selected . '>' . esc_html( $map_data['title'] ) . '</option>';
+              echo '<option value="' . esc_attr( $map_id ) . '" data-map-projection="' . esc_attr( $map_data['projection'] ) . '" data-map_style="' . esc_attr( $map_data['style'] ) . '" ' . $selected . '>' . esc_html( $map_data['title'] ) . '</option>';
             }
           }
 

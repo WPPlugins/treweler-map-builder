@@ -240,7 +240,7 @@ if ( ! class_exists( 'Twer_Custom_Taxonomy_Order' ) ) {
   }
 }
 
-$twer_custom_taxonomy_order = Twer_Custom_Taxonomy_Order::get_instance();
+//$twer_custom_taxonomy_order = Twer_Custom_Taxonomy_Order::get_instance();
 
 /**
  * Return .min if SCRIPT_DEBUG is not defined.

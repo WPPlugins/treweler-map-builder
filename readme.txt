@@ -3,9 +3,9 @@ Contributors: aisconverse
 Donate link: https://treweler.com/
 Tags: map, mapbox, interactive map, map markers, travel map, map embed, store locator, world map, gpx, routes, boundaries, interactive tour
 Requires at least: 5.7
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 7.2
-Stable tag: 1.0
+Stable tag: 1.01
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -14,11 +14,11 @@ The Treweler plugin is a multifunction map builder. Its purpose is to help you c
 == Description ==
 The [Treweler](https://treweler.com/)  plugin is a flexible and multifunction WordPress map builder based on the Mapbox web mapping platform. Its purpose is to help you create a custom map for your personal or business project. This combination of plugin functionality and Mapbox map customization provides limitless possibilities when creating a way to describe the world around us.
 
-== Treweler Free Features ==
+== ⭐ Treweler Free Features ==
 
 These features are available in the free version of the plugin, which can be downloaded from this page. Upgrade to [Treweler Pro](https://treweler.com/) to get access to all plugin features and premium support.
 
-= Map Features =
+= 🌎 Map Features =
 
 * Fully integrated and compatible with WordPress and Mapbox platforms.
 * Create and manage any number of maps in a few clicks.
@@ -36,8 +36,11 @@ These features are available in the free version of the plugin, which can be dow
 * Add title, description and logo to make your maps unique.
 * Enable 3D terrain and 3D buildings for your Mapbox Studio style.
 * 3D projection of the globe and 7 additional map rpojections.
+* Custom CSS classes.
+* Center map on click.
+* Display marker at the click point on the map.
 
-= Markers & Popups =
+= 📍 Markers & Popups =
 
 * Add any number of markers to your maps.
 * Ability to add a marker to multiple maps.
@@ -46,19 +49,22 @@ These features are available in the free version of the plugin, which can be dow
 * Customize the opening and visibility of marker popups.
 * Google Material icons support.
 * Center marker on a click.
+* Marker offset on click.
+* Popup close icon.
+* Opening custom link when clicking on a marker.
 
-= Routes =
+= ↩️ Routes =
 
 * The ability to manage any number of routes and their styles.
 * Draw a route using the draw tools and route match modes (driving, walking, cycling).
 * Customize the following route line styles: color, width, opacity, dash and gap.
 * Ability to add a route to multiple maps.
 
-== Treweler PRO ==
+== 🚀 Treweler PRO ==
 
 These features are only available with a [Treweler Pro](https://treweler.com/) license. Upgrade to Pro version to get access to all plugin features and premium support.
 
-= Map Features =
+= 🌎 Map Features =
 
 * Restrict the zoom range of the map.
 * The initial pitch and bearing.
@@ -67,18 +73,20 @@ These features are only available with a [Treweler Pro](https://treweler.com/) l
 * Add a custom overlay color on the main map.
 * The ability automatically display the user’s current location at the initial map loading.
 * Place additional information or interesting facts on the map, using information widgets.
+* Determination of the user’s geolocation.
+* Display user’s geolocation marker.
 
-= Markers & Popups =
+= 📍 Markers & Popups =
 
 * Enable marker clusters to display a large number of markers on your map.
 * Activate the lightbox photo galleries to describe marked places in more detail.
 * Upload your own images in any graphic format as custom markers.
 * Marker templates builder.
-* Custom fields builder.
+* Custom fields builder for pupups and marker locators.
 * Customize marker text labels for clearer navigation.
 * Group markers together using categories and related functionality.
 
-= Interactive Tours =
+= 🚩 Interactive Tours =
 
 * Ability to switch between markers and areas.
 * Two animation options: Jump or Fly.
@@ -87,12 +95,12 @@ These features are only available with a [Treweler Pro](https://treweler.com/) l
 * Four possible tour controls positions.
 * Control markers offset by choosing any of the four possible directions.
 
-= Routes =
+= 🧭 Routes =
 
 * Import a route in GPX file format.
 * Group routes together using categories and related functionality.
 
-= Countries & Regions Boundaries =
+= ⛳ Countries & Regions Boundaries =
 
 * Build and customize any combination of countries or regions.
 * Countries boundaries presets (Entire World, by Continents, by United Nations regions, by World Bank Regions, by Subregions, and any custom combination).
@@ -102,8 +110,13 @@ These features are only available with a [Treweler Pro](https://treweler.com/) l
 * Action on click settings (none, open link).
 * Hover settings (none, popup with region name, popup with region name and custom value).
 
-= Store Locator =
+= 📡 Marker Locator =
 
+* Sidebar with a list of markers.
+* Detailed description of the marker in the sidebar.
+* Сustom fields for the list of markers and for a detailed description of the marker in the sidebar.
+* Events on click for markers and sidebar cards.
+* Custom filters and filtering.
 * Display map markers within the user’s vicinity.
 * Display map markers in the vicinity of the area on the map that the user chooses.
 * Determined user’s position automatically, set manually by clicking on the map, or by using an intuitive address search with auto-completion.
@@ -116,7 +129,17 @@ These features are only available with a [Treweler Pro](https://treweler.com/) l
 * Setting distance sorting in either kilometers or miles.
 * Intuitive address search with auto-completion.
 
-= Shapes & Drawing Tools =
+= 🔖 Filters & Filtering =
+
+* Adding any number of custom filters to the map sidebar.
+* Filtering based on custom field values.
+* Filtering by marker category.
+* Filtering by distance (kilometers or miles).
+* Adjusting the order of filters in the sidebar.
+* Displaying the filter panel when clicking on the button or immediately when loading the map.
+* Button to reset all filters.
+
+= ✏️ Shapes & Drawing Tools =
 
 * Add any number of shapes to your maps.
 * Add a shape to multiple maps.
@@ -126,20 +149,21 @@ These features are only available with a [Treweler Pro](https://treweler.com/) l
 * Use the Bezier tool to draw and edit bezier curves.
 * Customize shapes by the following list of style settings: fill color and opacity, stroke color and opacity, stroke width, dash and gap.
 
-= Marker Templates Builder =
+= 📌 Marker Templates Builder =
 
 * Making a large number of markers in the same style by creating a marker template.
 * Marker style templates.
 * Marker popup and image gallery templates.
 * Marker text label templates.
-* Marker custom fields templates.
+* Marker custom fields templates for popups and marker locators.
 * Change any marker setting while keeping the rest of the template settings.
 
-= Custom Fields Builder =
+= 🏗️ Custom Fields Builder =
 
 * Expand your marker popup information with custom fields builder.
 * Create any number of custom fields.
-* Use the following types of custom fields: text, link, email, phone, and separator.
+* Adding custom fields to marker templates.
+* Use the following types of custom fields: text & title, link, email, phone, separator, button, line, number, true/false, multiselect, custom HTML, categories.
 * Edit custom fields text information, and change their style and order.
 * Default and custom values.
 
@@ -205,9 +229,19 @@ After you have downloaded the plugin zip file, you can upload and install it thr
 15. Treweler Pro. USA States Population Interactive Boundaries.
 
 == Changelog ==
+= 1.1 - 2023-08-04 =
+* Added - Marker offset on click
+* Added - Custom CSS classes for maps
+* Added - Popup close icon
+* Added - Center map on click
+* Added - Marker at the click point on the map
+* Added - Opening a link when clicking on a marker
+* Fixed - Opening links in the same window for maps inserted with a shortcode
+* Changed - Standard Mapbox map styles
+
 = 1.0 - 2022-10-28 =
 * Initial release
 
 == Upgrade Notice ==
-= 1.0 =
-Please update to 1.0 or above for the latest stability improvements.
+= 1.1 =
+Please update to 1.1 or above for the latest stability improvements.

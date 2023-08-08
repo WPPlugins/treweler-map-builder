@@ -137,8 +137,8 @@ class TWER_CATEGORY_SWITCHER {
      * Map Category Filter
      */
 
-    $selectMapCat.on('select2:unselecting', event => {
-      let categoryId = parseInt(event.params.args.data.id) || 0;
+    $selectMapCat.on('select2:unselect', event => {
+      let categoryId = parseInt(event.params.data.id) || 0;
       const options = document.getElementById('mapCatField').options;
       const optionsData = {};
 
@@ -154,117 +154,119 @@ class TWER_CATEGORY_SWITCHER {
         TWER.map.fitBounds(TWER.boundsData, {
           linear: true
         });
-      } // Run code if clusters disabled
+      }
 
+      if (!window.TWER.data.allowStoreLocator) {
+        // Run code if clusters disabled
+        if (!TWER.allowCluster) {
+          for (let i = 0; i < TWER.markers.length; i++) {
+            const $markerElement = TWER.markers[i].element._element;
 
-      if (!TWER.allowCluster) {
-        for (let i = 0; i < TWER.markers.length; i++) {
-          const $markerElement = TWER.markers[i].element._element;
-
-          if ($markerElement.classList.contains(`category-${categoryId}`)) {
-            TWER.markers[i].show = false;
-            TWER.markers[i].element._element.style.display = 'none';
+            if ($markerElement.classList.contains(`category-${categoryId}`)) {
+              TWER.markers[i].show = false;
+              TWER.markers[i].element._element.style.display = 'none';
+            }
           }
-        }
-      } else {
-        TWER.globalClusterStatus = false;
-        const removedIndexesFeatures = [];
-        const removedIndexesMarkers = [];
-        const removedCats = [];
+        } else {
+          TWER.globalClusterStatus = false;
+          const removedIndexesFeatures = [];
+          const removedIndexesMarkers = [];
+          const removedCats = [];
 
-        if (!TWER.isEmpty(TWER.clusterData)) {
-          if (TWER.clusterData.features.length > 0) {
-            for (let i = 0; i < TWER.clusterData.features.length; i++) {
-              const props = TWER.clusterData.features[i].properties;
-              const categories = JSON.parse(props.cat_ids);
+          if (!TWER.isEmpty(TWER.clusterData)) {
+            if (TWER.clusterData.features.length > 0) {
+              for (let i = 0; i < TWER.clusterData.features.length; i++) {
+                const props = TWER.clusterData.features[i].properties;
+                const categories = JSON.parse(props.cat_ids);
 
-              if (categories.length <= 1) {
-                if (categories.includes(categoryId)) {
-                  removedCats.push(categoryId);
-                  removedIndexesFeatures.push(i);
-                  TWER.clusterDataDump.push(TWER.clusterData.features[i]);
-                }
-              } else {
-                let globalApprove = 0;
-
-                for (let j = 0; j < categories.length; j++) {
-                  if (!optionsData[categories[j]]) {
-                    globalApprove++;
-                  }
-                }
-
-                if (globalApprove === categories.length) {
+                if (categories.length <= 1) {
                   if (categories.includes(categoryId)) {
                     removedCats.push(categoryId);
                     removedIndexesFeatures.push(i);
                     TWER.clusterDataDump.push(TWER.clusterData.features[i]);
                   }
-                }
-              }
-            }
+                } else {
+                  let globalApprove = 0;
 
-            if (removedIndexesFeatures.length > 0) {
-              const indexSet = new Set(removedIndexesFeatures);
-              TWER.clusterData.features = TWER.clusterData.features.filter((value, i) => !indexSet.has(i));
-            }
+                  for (let j = 0; j < categories.length; j++) {
+                    if (!optionsData[categories[j]]) {
+                      globalApprove++;
+                    }
+                  }
 
-            for (let i = 0; i < TWER.markers.length; i++) {
-              const props = TWER.markers[i].feature.properties;
-              const markerCategories = JSON.parse(props.cat_ids);
-
-              if (markerCategories.length <= 1) {
-                if (markerCategories.some(item => removedCats.includes(item))) {
-                  removedIndexesMarkers.push(i);
-                  TWER.markersDataDump.push(TWER.markers[i]);
-                }
-              } else {
-                let globalApprove1 = 0;
-
-                for (let j = 0; j < markerCategories.length; j++) {
-                  if (!optionsData[markerCategories[j]]) {
-                    globalApprove1++;
+                  if (globalApprove === categories.length) {
+                    if (categories.includes(categoryId)) {
+                      removedCats.push(categoryId);
+                      removedIndexesFeatures.push(i);
+                      TWER.clusterDataDump.push(TWER.clusterData.features[i]);
+                    }
                   }
                 }
+              }
 
-                if (globalApprove1 === markerCategories.length) {
+              if (removedIndexesFeatures.length > 0) {
+                const indexSet = new Set(removedIndexesFeatures);
+                TWER.clusterData.features = TWER.clusterData.features.filter((value, i) => !indexSet.has(i));
+              }
+
+              for (let i = 0; i < TWER.markers.length; i++) {
+                const props = TWER.markers[i].feature.properties;
+                const markerCategories = JSON.parse(props.cat_ids);
+
+                if (markerCategories.length <= 1) {
                   if (markerCategories.some(item => removedCats.includes(item))) {
                     removedIndexesMarkers.push(i);
                     TWER.markersDataDump.push(TWER.markers[i]);
                   }
+                } else {
+                  let globalApprove1 = 0;
+
+                  for (let j = 0; j < markerCategories.length; j++) {
+                    if (!optionsData[markerCategories[j]]) {
+                      globalApprove1++;
+                    }
+                  }
+
+                  if (globalApprove1 === markerCategories.length) {
+                    if (markerCategories.some(item => removedCats.includes(item))) {
+                      removedIndexesMarkers.push(i);
+                      TWER.markersDataDump.push(TWER.markers[i]);
+                    }
+                  }
                 }
               }
-            }
 
-            if (removedIndexesMarkers.length > 0) {
-              for (let i = 0; i < removedIndexesMarkers.length; i++) {
-                TWER.markers[removedIndexesMarkers[i]].element.remove();
+              if (removedIndexesMarkers.length > 0) {
+                for (let i = 0; i < removedIndexesMarkers.length; i++) {
+                  TWER.markers[removedIndexesMarkers[i]].element.remove();
+                }
+
+                const indexSet1 = new Set(removedIndexesMarkers);
+                TWER.markers = TWER.markers.filter((value, i) => !indexSet1.has(i));
+                TWER.map.getSource('locations').setData(TWER.clusterData);
               }
-
-              const indexSet1 = new Set(removedIndexesMarkers);
-              TWER.markers = TWER.markers.filter((value, i) => !indexSet1.has(i));
-              TWER.map.getSource('locations').setData(TWER.clusterData);
             }
           }
-        }
 
-        if (TWER.markersIgnoredClusters.length > 0) {
-          for (let i = 0; i < TWER.markersIgnoredClusters.length; i++) {
-            const $markerElement = TWER.markersIgnoredClusters[i].element._element;
+          if (TWER.markersIgnoredClusters.length > 0) {
+            for (let i = 0; i < TWER.markersIgnoredClusters.length; i++) {
+              const $markerElement = TWER.markersIgnoredClusters[i].element._element;
 
-            if ($markerElement.classList.contains(`category-${categoryId}`)) {
-              TWER.markersIgnoredClusters[i].show = false;
-              TWER.markersIgnoredClusters[i].element._element.style.display = 'none';
+              if ($markerElement.classList.contains(`category-${categoryId}`)) {
+                TWER.markersIgnoredClusters[i].show = false;
+                TWER.markersIgnoredClusters[i].element._element.style.display = 'none';
+              }
             }
           }
         }
       }
 
-      let lRoutesRaw = event.params.args.data.element.attributes.routes.textContent.split(' ');
+      let lRoutesRaw = event.params.data.element.dataset.routes.split(' ');
       let routeAnyChecked = false;
       let ids = [];
 
       for (let i = 0; i < lRoutesRaw.length; i++) {
-        if (jQuery("#mapCatField option[value!='" + categoryId + "'][routes*='" + lRoutesRaw[i] + "']").is(':checked')) {
+        if (jQuery("#mapCatField option[value!='" + categoryId + "'][data-routes*='" + lRoutesRaw[i] + "']").is(':checked')) {
           routeAnyChecked = true;
           continue;
         }
@@ -277,159 +279,102 @@ class TWER_CATEGORY_SWITCHER {
           TWER.map.setLayoutProperty(ids[iw], 'visibility', 'none');
         }
       }
-
-      jQuery('#js-store-locator-radius').trigger('select2:select');
     });
     $selectMapCat.on('select2:select', event => {
-      let categoryId = parseInt(event.params.data.id) || 0;
+      if (!window.TWER.data.allowStoreLocator) {
+        let categoryId = parseInt(event.params.data.id) || 0;
 
-      if (TWER.fitBounds) {
-        TWER.map.fitBounds(TWER.boundsData, {
-          linear: true
-        });
-      } // Run code if clusters disabled
+        if (TWER.fitBounds) {
+          TWER.map.fitBounds(TWER.boundsData, {
+            linear: true
+          });
+        } // Run code if clusters disabled
 
 
-      if (!TWER.allowCluster) {
-        for (let i = 0; i < TWER.markers.length; i++) {
-          const $markerElement = TWER.markers[i].element._element;
-
-          if ($markerElement.classList.contains(`category-${categoryId}`)) {
-            TWER.markers[i].show = true;
-            TWER.markers[i].element._element.style.display = 'block';
-          }
-        }
-      } else {
-        TWER.globalClusterStatus = false;
-        const removedIndexesFeatures = [];
-        const removedIndexesMarkers = [];
-        const removedCats = [];
-
-        if (!TWER.isEmpty(TWER.clusterDataDump)) {
-          if (TWER.clusterDataDump.length > 0) {
-            for (let i = 0; i < TWER.clusterDataDump.length; i++) {
-              const props = TWER.clusterDataDump[i].properties;
-              const categories = JSON.parse(props.cat_ids);
-
-              if (categories.includes(categoryId)) {
-                removedCats.push(categoryId);
-                removedIndexesFeatures.push(i);
-                TWER.clusterData.features.push(TWER.clusterDataDump[i]);
-              }
-            }
-
-            const indexSet = new Set(removedIndexesFeatures);
-            TWER.clusterDataDump = TWER.clusterDataDump.filter((value, i) => !indexSet.has(i));
-
-            for (let i = 0; i < TWER.markersDataDump.length; i++) {
-              const props = TWER.markersDataDump[i].feature.properties;
-              const markerCategories = JSON.parse(props.cat_ids);
-
-              if (markerCategories.some(item => removedCats.includes(item))) {
-                removedIndexesMarkers.push(i);
-                TWER.markers.push(TWER.markersDataDump[i]);
-              }
-            }
-
-            for (let i = 0; i < removedIndexesMarkers.length; i++) {
-              const coords = TWER.markersDataDump[removedIndexesMarkers[i]].feature.geometry.coordinates;
-              const props = TWER.markersDataDump[removedIndexesMarkers[i]].feature.properties;
-              const desc = props === null || props === void 0 ? void 0 : props.description;
-              props.showPopup = false;
-              const markerElement = TWER.createNewMarker(props, coords, desc);
-              TWER.markersDataDump[removedIndexesMarkers[i]].element = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
-
-              TWER.__afterCreateNewMarker(markerElement, props);
-            }
-
-            const indexSet1 = new Set(removedIndexesMarkers);
-            TWER.markersDataDump = TWER.markersDataDump.filter((value, i) => !indexSet1.has(i));
-            TWER.map.getSource('locations').setData(TWER.clusterData);
-          }
-        }
-
-        if (TWER.markersIgnoredClusters.length > 0) {
-          for (let i = 0; i < TWER.markersIgnoredClusters.length; i++) {
-            const $markerElement = TWER.markersIgnoredClusters[i].element._element;
+        if (!TWER.allowCluster) {
+          for (let i = 0; i < TWER.markers.length; i++) {
+            const $markerElement = TWER.markers[i].element._element;
 
             if ($markerElement.classList.contains(`category-${categoryId}`)) {
-              TWER.markersIgnoredClusters[i].show = true;
-              TWER.markersIgnoredClusters[i].element._element.style.display = 'block';
+              TWER.markers[i].show = true;
+              TWER.markers[i].element._element.style.display = 'block';
+            }
+          }
+        } else {
+          TWER.globalClusterStatus = false;
+          const removedIndexesFeatures = [];
+          const removedIndexesMarkers = [];
+          const removedCats = [];
+
+          if (!TWER.isEmpty(TWER.clusterDataDump)) {
+            if (TWER.clusterDataDump.length > 0) {
+              for (let i = 0; i < TWER.clusterDataDump.length; i++) {
+                const props = TWER.clusterDataDump[i].properties;
+                const categories = JSON.parse(props.cat_ids);
+
+                if (categories.includes(categoryId)) {
+                  removedCats.push(categoryId);
+                  removedIndexesFeatures.push(i);
+                  TWER.clusterData.features.push(TWER.clusterDataDump[i]);
+                }
+              }
+
+              const indexSet = new Set(removedIndexesFeatures);
+              TWER.clusterDataDump = TWER.clusterDataDump.filter((value, i) => !indexSet.has(i));
+
+              for (let i = 0; i < TWER.markersDataDump.length; i++) {
+                const props = TWER.markersDataDump[i].feature.properties;
+                const markerCategories = JSON.parse(props.cat_ids);
+
+                if (markerCategories.some(item => removedCats.includes(item))) {
+                  removedIndexesMarkers.push(i);
+                  TWER.markers.push(TWER.markersDataDump[i]);
+                }
+              }
+
+              for (let i = 0; i < removedIndexesMarkers.length; i++) {
+                const coords = TWER.markersDataDump[removedIndexesMarkers[i]].feature.geometry.coordinates;
+                const props = TWER.markersDataDump[removedIndexesMarkers[i]].feature.properties;
+                const desc = props === null || props === void 0 ? void 0 : props.description;
+                props.showPopup = false;
+                const markerElement = TWER.createNewMarker(props, coords, desc);
+                TWER.markersDataDump[removedIndexesMarkers[i]].element = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
+
+                TWER.__afterCreateNewMarker(markerElement, props);
+              }
+
+              const indexSet1 = new Set(removedIndexesMarkers);
+              TWER.markersDataDump = TWER.markersDataDump.filter((value, i) => !indexSet1.has(i));
+              TWER.map.getSource('locations').setData(TWER.clusterData);
+            }
+          }
+
+          if (TWER.markersIgnoredClusters.length > 0) {
+            for (let i = 0; i < TWER.markersIgnoredClusters.length; i++) {
+              const $markerElement = TWER.markersIgnoredClusters[i].element._element;
+
+              if ($markerElement.classList.contains(`category-${categoryId}`)) {
+                TWER.markersIgnoredClusters[i].show = true;
+                TWER.markersIgnoredClusters[i].element._element.style.display = 'block';
+              }
             }
           }
         }
       }
 
-      let lRoutesRaw = event.params.data.element.attributes.routes.textContent.split(' ');
+      let lRoutesRaw = event.params.data.element.dataset.routes.split(' ');
 
       for (let i = 0; i < lRoutesRaw.length; i++) {
         if (lRoutesRaw[i] && lRoutesRaw[i] !== 'route-0') {
           TWER.map.setLayoutProperty(lRoutesRaw[i], 'visibility', 'visible');
         }
       }
-
-      jQuery('#js-store-locator-radius').trigger('select2:select');
     });
   }
 
 }
 
 /* harmony default export */ __webpack_exports__["default"] = (TWER_CATEGORY_SWITCHER);
-
-/***/ }),
-
-/***/ "./src/js/front/modules/current-location.js":
-/*!**************************************************!*\
-  !*** ./src/js/front/modules/current-location.js ***!
-  \**************************************************/
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-
-/**
- * Init Current location Logic
- */
-
-class TWER_CURRENT_LOCATION {
-  /**
-   * Сonstructor
-   *
-   * @param props
-   */
-  constructor(props) {
-    TWER.map.once('idle', () => {
-      if (props.userGeolocation) {
-        const is_chrome = /chrom(e|ium)/.test(navigator.userAgent.toLowerCase());
-        const is_ssl = 'https:' == document.location.protocol;
-
-        if (is_chrome && !is_ssl) {
-          return false;
-        }
-
-        navigator.geolocation.getCurrentPosition(position => {
-          TWER.map.flyTo({
-            center: [position.coords.longitude, position.coords.latitude],
-            zoom: 15,
-            essential: true
-          }, {
-            userLocation: [position.coords.longitude, position.coords.latitude]
-          });
-        }, () => {
-          const lnglat = TWER.map.getCenter();
-          TWER.map.flyTo({
-            center: lnglat,
-            essential: true
-          }, {
-            userLocation: lnglat
-          });
-        });
-      }
-    });
-  }
-
-}
-
-/* harmony default export */ __webpack_exports__["default"] = (TWER_CURRENT_LOCATION);
 
 /***/ }),
 
@@ -721,8 +666,9 @@ class TWER_TOUR {
     }
 
     document.getElementById('btn-tour-left').addEventListener('click', e => {
-      TWER.tourInProgress = true;
       let prev = prevItem();
+      if (typeof prev.data === 'undefined') return;
+      TWER.tourInProgress = true;
       let prevData = prev.data;
       let idx = prev.ix + 1;
       let tourPopUpMarker = prevData.showPopUp;
@@ -813,14 +759,14 @@ class TWER_TOUR {
       }
     });
     document.getElementById('btn-tour-right').addEventListener('click', e => {
+      let next = nextItem();
+      if (typeof next.data === 'undefined') return;
       TWER.tourInProgress = true; // the e here is the event itself
 
-      let next = nextItem();
       let nextData = next.data;
       let idx = next.ix + 1;
       let tourPopUpMarker = nextData.showPopUp;
       let advancedSettingsMarker = nextData.advanced_settings;
-      console.log(tourTextLabel.length);
 
       if (!mainTourData.tourLabelMarker && tourTextLabel.length > 0) {
         tourTextLabel[0].style.display = 'none';
@@ -1008,8 +954,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_category_switcher__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/category-switcher */ "./src/js/front/modules/category-switcher.js");
 /* harmony import */ var _modules_addons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/addons */ "./src/js/front/modules/addons.js");
 /* harmony import */ var _modules_tour__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/tour */ "./src/js/front/modules/tour.js");
-/* harmony import */ var _modules_current_location__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/current-location */ "./src/js/front/modules/current-location.js");
-
 
 
 
@@ -1019,7 +963,9 @@ __webpack_require__.r(__webpack_exports__);
 
 window.TWER = {
   clusterDataDump: [],
+  storeLocatorDataDump: [],
   clusterData: {},
+  clusterDataSources: {},
   routeData: {},
   map: {},
   popups: [],
@@ -1038,9 +984,41 @@ window.TWER = {
   tourInProgress: false,
   geolocateControl: false,
   ajaxLoading: false,
+  currentMapPageId: 0,
+  allMapMarkers: [],
+  markerLocation: false,
+  markerLocationProps: {
+    id: 0,
+    marker_style: 'default',
+    point_halo_color: '#fff',
+    point_halo_opacity: 0.5,
+    point_color: '#4b7715',
+    custom_marker_img: '',
+    cursor: 'pointer',
+    anchor: 'center'
+  },
+  initAllMapMarkers: function () {
+    const data = new FormData();
+    data.append('action', 'twer_loadMapMarkers');
+    data.append('mapId', this.currentMapPageId);
+    fetch(treweler_params.ajax_url, {
+      method: "POST",
+      credentials: 'same-origin',
+      body: data
+    }).then(response => response.json()).then(data => {
+      if (data) {
+        this.allMapMarkers = data;
+      }
+    }).catch(error => {
+      console.error(error);
+    });
+  },
   initMap: function (data) {
     // Set data global
-    TWER.data = data; // Parse access token from php
+    TWER.data = data;
+    TWER.clusterDataSources = TWER.clusterData.features;
+    this.currentMapPageId = data.mapPageId; //this.initAllMapMarkers();
+    // Parse access token from php
 
     TWER_MAPBOX.mapboxgl.accessToken = data.accessToken; // Set global cluster variable
 
@@ -1128,19 +1106,6 @@ window.TWER = {
 
     if (data.zoomControl) {
       TWER.map.addControl(new TWER_MAPBOX.mapboxgl.NavigationControl(), data.zoomControlPosition);
-    } // Geolocation control
-
-
-    if (data.geolocateControl) {
-      TWER.geolocateControl = new TWER_MAPBOX.mapboxgl.GeolocateControl({
-        positionOptions: {
-          enableHighAccuracy: true
-        },
-        showAccuracyCircle: false,
-        trackUserLocation: true,
-        showUserHeading: true
-      });
-      TWER.map.addControl(TWER.geolocateControl, data.geolocateControlPosition);
     } // Enable/disable shortcode scrollzoom
 
 
@@ -1171,9 +1136,16 @@ window.TWER = {
 
     new _modules_gallery__WEBPACK_IMPORTED_MODULE_1__["default"](); // Call preloader handlers
 
-    new _modules_preloader__WEBPACK_IMPORTED_MODULE_0__["default"](); // Detect current location user
+    new _modules_preloader__WEBPACK_IMPORTED_MODULE_0__["default"]();
+    jQuery(document).on('click', '.js-twer-close-popup-btn', e => {
+      e.preventDefault();
+      const match = e.target.closest('.js-twer-popup').classList.value.match(/twer-popup-id-\d+/gm);
+      const matchedId = match[0] !== undefined ? parseInt(match[0].replace(/^\D+/g, '')) : '';
 
-    new _modules_current_location__WEBPACK_IMPORTED_MODULE_5__["default"](data);
+      if (matchedId !== '') {
+        TWER.closePopups([matchedId]);
+      }
+    });
   },
   onLoadMap: function () {
     TWER.map.on('load', async () => {
@@ -1274,11 +1246,20 @@ window.TWER = {
 
           if (markersIdsRemoved.length > 0) {
             const indexSet = new Set(markersIdsRemoved);
+            let inClusterFeatures = [];
+            let outClusterFeatures = [];
+            TWER.clusterData.features.filter((value, i) => {
+              if (!indexSet.has(i)) {
+                inClusterFeatures.push(value);
+              } else {
+                outClusterFeatures.push(value);
+              }
+            });
             TWER.clusterData.features = TWER.clusterData.features.filter((value, i) => !indexSet.has(i));
+            TWER.outClusterFeatures = outClusterFeatures;
             TWER.map.getSource('locations').setData(TWER.clusterData);
           }
-        } //console.log(TWER.markers);
-
+        }
 
         let notClustersData = [];
         let clustersData = [];
@@ -1337,6 +1318,7 @@ window.TWER = {
 
 
           if (clustersData.length !== 0 && TWER.markers.length > 0) {
+            //console.log('TW 1');
             // Get only show in viewport static markers
             for (let i = 0; i < TWER.markers.length; i++) {
               if (TWER.map.getBounds().contains(TWER.markers[i].element.getLngLat())) {
@@ -1388,7 +1370,13 @@ window.TWER = {
                     clusters[i].show = false;
                     clustersIdsRemoved.push(i);
                   }
-                }
+                } //for (let i = 0; i < clustersData.length; i++) {
+                //    for (let j = 0; j < clusters.length; j++) {
+                //      const counterCluster = parseInt(clusters[i].element.getElement().getElementsByClassName('marker__center')[0].textContent);
+                //      clustersData[i].properties.point_count
+                //    }
+                //}
+
 
                 const indexSet = new Set(clustersIdsRemoved);
                 clusters = clusters.filter((value, i) => !indexSet.has(i));
@@ -1400,8 +1388,15 @@ window.TWER = {
 
                 if (clusters.length !== 0) {
                   for (let j = 0; j < clusters.length; j++) {
+                    const counterCluster = parseInt(clusters[j].element.getElement().getElementsByClassName('marker__center')[0].textContent); //  &&
+
                     if (clusters[j].feature.id === clustersData[i].id) {
                       skipCluster = true;
+
+                      if (counterCluster !== clustersData[i].properties.point_count) {
+                        clusters[j].element.getElement().getElementsByClassName('marker__center')[0].textContent = clustersData[i].properties.point_count;
+                      } // console.log(clusters[j], clustersData[i])
+
                     }
                   }
                 }
@@ -1411,7 +1406,8 @@ window.TWER = {
                 const coords = clustersData[i].geometry.coordinates;
                 let clusterElement = TWER.createNewCluster(props);
                 let cluster = {};
-                cluster.element = new TWER_MAPBOX.mapboxgl.Marker(clusterElement).setLngLat(coords).addTo(TWER.map);
+                cluster.element = new TWER_MAPBOX.mapboxgl.Marker(clusterElement).setLngLat(coords).addTo(TWER.map); //console.log(clusterElement, cluster);
+
                 cluster.feature = clustersData[i];
                 cluster.show = true;
                 clusters.push(cluster);
@@ -1421,9 +1417,22 @@ window.TWER = {
             TWER.globalClusterStatus = true;
           } else {
             for (let i = 0; i < TWER.markers.length; i++) {
-              if (TWER.markers[i].show === false) {
-                TWER.markers[i].show = true;
-                TWER.markers[i].element._element.style.display = 'block';
+              if (lodash.has(TWER.markers[i], 'insideStoreLocator')) {
+                if (TWER.markers[i].insideStoreLocator) {
+                  if (TWER.markers[i].show === false) {
+                    TWER.markers[i].show = true;
+                    TWER.markers[i].element._element.style.display = 'block';
+                  }
+
+                  if (TWER.markers[i].mustShowInCluster) {
+                    TWER.markers[i].element._element.style.display = 'block';
+                  }
+                }
+              } else {
+                if (TWER.markers[i].show === false) {
+                  TWER.markers[i].show = true;
+                  TWER.markers[i].element._element.style.display = 'block';
+                }
               }
             }
 
@@ -1464,17 +1473,74 @@ window.TWER = {
             });
           }
         });
+      } // Set start template for Store Locator Marker
+
+
+      if (TWER.data.storeLocatorMarkerTemplate) {
+        this.setMarkerStyle(TWER.data.storeLocatorMarkerTemplate);
+      } // Add Store Locator Marker after map load
+
+
+      if (TWER.data.storeLocatorMarker) {
+        let coords = TWER.data.center;
+        this.addMarker(this.markerLocationProps, coords);
       }
     });
+  },
+  addMarker: function (props, coords) {
+    const markerElement = this.createNewMarker1(props, coords, '');
+    this.markerLocation = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
+  },
+  setMarkerStyle: function (props) {
+    this.markerLocationProps = { ...this.markerLocationProps,
+      ...JSON.parse(props)
+    };
+  },
+  removeMarker: function () {
+    this.markerLocation.remove();
+  },
+  isMarker: function (target) {
+    var _target$closest;
+
+    let isMarker = false;
+
+    if (target.classList.contains('js-twer-marker') || target.classList.contains('treweler-marker') || (_target$closest = target.closest('.js-twer-marker')) !== null && _target$closest !== void 0 && _target$closest.classList.contains('js-twer-marker')) {
+      isMarker = true;
+    }
+
+    return isMarker;
+  },
+  isCluster: function (target) {
+    var _target$closest2;
+
+    let isCluster = false;
+
+    if (target.classList.contains('marker__center') || target.classList.contains('marker__border') || (_target$closest2 = target.closest('.mapboxgl-marker')) !== null && _target$closest2 !== void 0 && _target$closest2.classList.contains('treweler-cluster')) {
+      isCluster = true;
+    }
+
+    return isCluster;
   },
   onClickMap: function () {
     TWER.map.on('click', event => {
       if (event.originalEvent.target.classList.contains('mapboxgl-canvas')) {
         TWER.closePopups();
+      }
+
+      if (TWER.data.storeLocatorMarker && !this.isMarker(event.originalEvent.target) && !this.isCluster(event.originalEvent.target)) {
+        this.removeMarker();
+        this.addMarker(this.markerLocationProps, event.lngLat.wrap());
       } // Exist from tour if click on map
 
 
       TWER.tourInProgress = false;
+
+      if (TWER.data.mapCenterOnClick && !this.isMarker(event.originalEvent.target) && !this.isCluster(event.originalEvent.target)) {
+        TWER.map.flyTo({
+          center: event.lngLat.wrap(),
+          essential: true
+        });
+      }
     });
   },
   onClickMapTour: function () {
@@ -1571,8 +1637,7 @@ window.TWER = {
   },
   openPopup: function (event, coords) {
     let params = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-    const $element = event.target; //console.log($element);
-
+    const $element = event.target;
     const $popup = document.getElementsByClassName($element.getAttribute('id'))[0];
     if ($popup !== undefined) return false;
     let togglePopups = true;
@@ -1654,6 +1719,7 @@ window.TWER = {
     }
 
     document.activeElement.blur();
+    jQuery(window.wp.mediaelement.initialize);
   },
   clustersHandlers: function () {
     TWER.map.on('click', 'clusters', event => {
@@ -1708,6 +1774,97 @@ window.TWER = {
     clusterElement.classList.add('trew-cluster-id-' + props.cluster_id);
     return clusterElement;
   },
+  createNewMarker1: function (props, coords, desc) {
+    const markerElement = document.createElement('div');
+
+    if (props.marker_style === 'default') {
+      markerElement.innerHTML = `<div class="treweler-marker"><div class="marker">
+                 <div class="marker-wrap">
+                 <div class="marker__shadow" style="background-color:${TWER.hex2rgba(props.point_halo_color, props.point_halo_opacity)}">
+                 <div class="marker__border" style="border-color:${props.point_color};">
+                 <div class="marker__center"></div>
+                 </div>
+                 </div>
+                 </div>
+                 </div></div>`;
+    } else if ('dot-default' === props.marker_style) {
+      let iconHtml = '';
+
+      if (props.dot_icon_picker.length > 0 && props.dot_icon_show > 0) {
+        iconHtml = `<span class="marker-dot__icon material-icons material-icons--reset" style="color:${props.dot_icon.color};font-size:${props.dot_icon.size}px;">${props.dot_icon_picker}</span>`;
+      }
+
+      markerElement.innerHTML = `<div class="treweler-marker" style="width:${props.dot.size}px;height:${props.dot.size}px;border-radius:${props.dot_corner_radius.size}${props.dot_corner_radius.units};border:${props.dot_border.size}px solid ${props.dot_border.color};background-color:${props.dot.color};">${iconHtml}</div>`;
+    } else if ('triangle-default' === props.marker_style) {
+      const styleTriangle = `
+                        border-right-width:${props.triangle_width / 2}px;
+                        border-left-width:${props.triangle_width / 2}px;
+                        border-bottom-width: ${props.triangle_height}px;
+                        border-bottom-color: ${props.triangle_color};
+                        `;
+      markerElement.innerHTML = `<div data-height="${props.triangle_height}" class="treweler-marker marker-triangle" style="${styleTriangle}"></div>`;
+    } else if ('balloon-default' === props.marker_style) {
+      const realMarkerSizeBalloon = props.balloon.size + (props.balloon_border.size + props.balloon_border.size);
+      const x = (realMarkerSizeBalloon + realMarkerSizeBalloon - Math.sqrt(Math.pow(realMarkerSizeBalloon, 2) + Math.pow(realMarkerSizeBalloon, 2))) * (Math.sqrt(2) - 1) / 2;
+      let styleBalloon = `
+                        background-color: ${props.balloon.color};    
+                        border: ${props.balloon_border.size}px solid ${props.balloon_border.color};
+                        bottom:${x + x}px;                        
+                        width: ${props.balloon.size}px;
+                        height: ${props.balloon.size}px;`;
+      let styleBalloonDot = `
+                        width:${props.balloon_dot.size}px;
+                        height:${props.balloon_dot.size}px;
+                        margin-left:${props.balloon_dot.size / 2 * -1}px;
+                        margin-top:${props.balloon_dot.size / 2 * -1}px;
+                        background-color:${props.balloon_dot.color};
+                        `;
+      let iconHtml = '';
+
+      if (props.balloon_icon_picker.length > 0 && props.balloon_icon_show > 0) {
+        iconHtml = `<span class="marker-balloon__icon material-icons material-icons--reset" style="color:${props.balloon_icon.color};font-size:${props.balloon_icon.size}px;">${props.balloon_icon_picker}</span>`;
+      }
+
+      markerElement.innerHTML = `<div data-width="${props.balloon.size}" data-height="${realMarkerSizeBalloon + x + x}" class="treweler-marker marker-svg"><div class="marker-balloon" style="${styleBalloon}"><div class="marker-balloon__dot" style="${styleBalloonDot}">${iconHtml}</div></div></div>`;
+      props.anchor = 'bottom';
+    } else if ('custom' === props.marker_style) {
+      const size = props.custom_marker_size_default !== '' ? props.custom_marker_size_default.split(';') : '42;42'.split(';');
+      markerElement.className = 'treweler-marker icon';
+      markerElement.style.backgroundImage = `url('${props.custom_marker_img}')`;
+      markerElement.style.backgroundSize = 'contain';
+      markerElement.style.backgroundRepeat = 'no-repeat';
+      markerElement.style.backgroundPosition = 'center center';
+      const width = parseInt(size[1]) <= 42 ? parseInt(size[1]) % 2 === 0 ? parseInt(size[1]) : parseInt(size[1]) + 1 : 42;
+      const height = parseInt(size[0]) <= 42 ? parseInt(size[0]) % 2 === 0 ? parseInt(size[0]) : parseInt(size[0]) + 1 : 42;
+      const finalWidth = parseInt(props.custom_marker_size) > 1 ? parseInt(props.custom_marker_size) : width;
+      const finalHeight = parseInt(props.custom_marker_size) > 1 ? parseInt(props.custom_marker_size) : height;
+      markerElement.style.width = `${finalWidth}px`;
+      markerElement.style.height = `${finalHeight}px`;
+      props.anchor = props.custom_marker_position;
+    } else {
+      markerElement.innerHTML = `<div class="treweler-marker"><div class="marker">
+                 <div class="marker-wrap">
+                 <div class="marker__shadow" style="background-color:${TWER.hex2rgba(props.point_halo_color, props.point_halo_opacity)}">
+                 <div class="marker__border" style="border-color:${props.point_color};">
+                 <div class="marker__center"></div>
+                 </div>
+                 </div>
+                 </div>
+                 </div></div>`;
+      props.anchor = 'center';
+    }
+
+    markerElement.classList.add(`js-twer-marker`);
+    markerElement.setAttribute('id', `twer-popup-id-${props.id}`); // Add marker style class
+
+    markerElement.classList.add(`twer-cursor-${props.cursor}`); // Add type of marker
+
+    markerElement.classList.add(`twer-marker-type--${props.marker_style}`);
+    return {
+      element: markerElement,
+      anchor: props.anchor
+    };
+  },
   createNewMarker: function (props, coords, desc) {
     let showPopup = true;
 
@@ -1716,10 +1873,30 @@ window.TWER = {
     }
 
     const markerElement = document.createElement('div');
+    let tourIndexNumberHTML = ``;
+
+    if (props.tourIndexNumber !== '') {
+      const styles = [];
+      const tourNumberFontColor = TWER.data.tourNumberSettings.fontColor;
+      const tourNumberFontSize = TWER.data.tourNumberSettings.fontSize;
+      const tourNumberFontWeight = TWER.data.tourNumberSettings.fontWeight;
+      const tourNumberOffsetTop = TWER.data.tourNumberSettings.offset.top;
+      const tourNumberOffsetBottom = TWER.data.tourNumberSettings.offset.bottom;
+      const tourNumberOffsetLeft = TWER.data.tourNumberSettings.offset.left;
+      const tourNumberOffsetRight = TWER.data.tourNumberSettings.offset.right;
+      styles.push(`color:${tourNumberFontColor};`);
+      styles.push(`font-size:${tourNumberFontSize}px;`);
+      styles.push(`font-weight:${tourNumberFontWeight};`);
+      styles.push(`padding-top:${tourNumberOffsetTop}px;`);
+      styles.push(`padding-bottom:${tourNumberOffsetBottom}px;`);
+      styles.push(`padding-left:${tourNumberOffsetLeft}px;`);
+      styles.push(`padding-right:${tourNumberOffsetRight}px;`);
+      tourIndexNumberHTML = `<div class="twer-tour-index-number" style="${styles.join('')}">${props.tourIndexNumber}</div>`;
+    }
 
     if (props.icon === '' || props.icon === undefined) {
       if (props.type === 'default') {
-        markerElement.innerHTML = `<div class="treweler-marker"><div class="marker">
+        markerElement.innerHTML = `${tourIndexNumberHTML}<div class="treweler-marker"><div class="marker">
                  <div class="marker-wrap">
                  <div class="marker__shadow" style="background-color:${TWER.hex2rgba(props.halo_color, props.halo_opacity)}">
                  <div class="marker__border" style="border-color:${props.color};">
@@ -1732,10 +1909,10 @@ window.TWER = {
         let iconHtml = '';
 
         if (props.dot_icon.length > 0 && props.dot_icon_show > 0) {
-          iconHtml = `<span class="marker-dot__icon material-icons" style="color:${props.dot_icon_color};font-size:${props.dot_icon_size}px;">${props.dot_icon}</span>`;
+          iconHtml = `<span class="marker-dot__icon material-icons material-icons--reset" style="color:${props.dot_icon_color};font-size:${props.dot_icon_size}px;">${props.dot_icon}</span>`;
         }
 
-        markerElement.innerHTML = `<div class="treweler-marker" style="width:${props.inner_size}px;height:${props.inner_size}px;border-radius:${props.corner_radius}${props.corner_radius_units};border:${props.border_width}px solid ${props.border_color};background-color:${props.dotcenter_color};">${iconHtml}</div>`;
+        markerElement.innerHTML = `${tourIndexNumberHTML}<div class="treweler-marker" style="width:${props.inner_size}px;height:${props.inner_size}px;border-radius:${props.corner_radius}${props.corner_radius_units};border:${props.border_width}px solid ${props.border_color};background-color:${props.dotcenter_color};">${iconHtml}</div>`;
       } else if ('triangle-default' === props.type) {
         const styleTriangle = `
                         border-right-width:${props.width_triangle / 2}px;
@@ -1743,7 +1920,7 @@ window.TWER = {
                         border-bottom-width: ${props.height_triangle}px;
                         border-bottom-color: ${props.color_triangle};
                         `;
-        markerElement.innerHTML = `<div data-height="${props.height_triangle}" class="treweler-marker marker-triangle" style="${styleTriangle}"></div>`;
+        markerElement.innerHTML = `${tourIndexNumberHTML}<div data-height="${props.height_triangle}" class="treweler-marker marker-triangle" style="${styleTriangle}"></div>`;
       } else if ('balloon-default' === props.type) {
         const realMarkerSizeBalloon = props.size_balloon + (props.border_width_balloon + props.border_width_balloon);
         const x = (realMarkerSizeBalloon + realMarkerSizeBalloon - Math.sqrt(Math.pow(realMarkerSizeBalloon, 2) + Math.pow(realMarkerSizeBalloon, 2))) * (Math.sqrt(2) - 1) / 2;
@@ -1763,17 +1940,17 @@ window.TWER = {
         let iconHtml = '';
 
         if (props.balloon_icon.length > 0 && props.balloon_icon_show > 0) {
-          iconHtml = `<span class="marker-balloon__icon material-icons" style="color:${props.balloon_icon_color};font-size:${props.balloon_icon_size}px;">${props.balloon_icon}</span>`;
+          iconHtml = `<span class="marker-balloon__icon material-icons material-icons--reset" style="color:${props.balloon_icon_color};font-size:${props.balloon_icon_size}px;">${props.balloon_icon}</span>`;
         }
 
-        markerElement.innerHTML = `<div data-width="${props.size_balloon}" data-height="${realMarkerSizeBalloon + x + x}" class="treweler-marker marker-svg"><div class="marker-balloon" style="${styleBalloon}"><div class="marker-balloon__dot" style="${styleBalloonDot}">${iconHtml}</div></div></div>`;
+        markerElement.innerHTML = `${tourIndexNumberHTML}<div data-width="${props.size_balloon}" data-height="${realMarkerSizeBalloon + x + x}" class="treweler-marker marker-svg"><div class="marker-balloon" style="${styleBalloon}"><div class="marker-balloon__dot" style="${styleBalloonDot}">${iconHtml}</div></div></div>`;
         props.anchor = 'bottom';
       } else {
         if (props.type !== 'custom') {
           const haloColor = props.halo_color;
           const haloOpacity = props.halo_opacity;
           const borderColor = props.color;
-          markerElement.innerHTML = `<div class="treweler-marker"><div class="marker">
+          markerElement.innerHTML = `${tourIndexNumberHTML}<div class="treweler-marker"><div class="marker">
                  <div class="marker-wrap">
                  <div class="marker__shadow" ${haloColor && haloOpacity ? 'style="background-color:' + TWER.hex2rgba(haloColor, haloOpacity) + '"' : ''}>
                  <div class="marker__border" ${borderColor ? 'style="border-color:' + borderColor + '"' : ''}>
@@ -1798,6 +1975,7 @@ window.TWER = {
       const finalHeight = parseInt(props.markerSize) > 1 ? parseInt(props.markerSize) : height;
       markerElement.style.width = `${finalWidth}px`;
       markerElement.style.height = `${finalHeight}px`;
+      markerElement.innerHTML = `${tourIndexNumberHTML}`;
     }
 
     markerElement.classList.add(`js-twer-marker`);
@@ -1870,13 +2048,14 @@ window.TWER = {
 
     if (props.markerLabelEnable) {
       const labelParams = props.label;
+      const desc = labelParams.description.toString();
 
-      if (labelParams.description.length > 0) {
+      if (!lodash.isEmpty(desc)) {
         const $templateLabel = document.getElementById('js-twer-marker-label');
         markerElement.appendChild(document.importNode($templateLabel.content, true));
         const $label = markerElement.getElementsByClassName('twer-marker-label')[0];
         $label.classList.add(`twer-marker-label--${labelParams.position}`);
-        $label.innerHTML = labelParams.description.trim();
+        $label.innerHTML = desc.trim();
         $label.style.color = labelParams.font_color;
         $label.style.fontSize = `${labelParams.font_size}px`;
         $label.style.fontWeight = labelParams.font_weight;
@@ -2015,10 +2194,32 @@ window.TWER = {
       marker.element.addEventListener('click', event => {
         event.preventDefault();
         TWER.map.flyTo({
-          center: coords
+          center: coords,
+          padding: {
+            top: props.markerClickOffset.top,
+            bottom: props.markerClickOffset.bottom,
+            left: props.markerClickOffset.left,
+            right: props.markerClickOffset.right
+          }
         });
       });
     }
+
+    if (props.markerLink.enable) {
+      marker.element.addEventListener('click', event => {
+        event.preventDefault();
+        let target = props.markerLink.openInNewWindow ? '_blank' : '_self';
+
+        if (TWER.isIframeMap() && !props.markerLink.openInNewWindow) {
+          target = '_parent';
+        }
+
+        window.open(props.markerLink.url, target);
+      });
+    }
+  },
+  isIframeMap: function () {
+    return document.body.classList.contains('twer-page-iframe-map');
   },
   staticPopUp: function (element, coords, showForever, idPop) {
     const $element = element;

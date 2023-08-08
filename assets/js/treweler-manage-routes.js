@@ -89,10 +89,15 @@ const nextSiblings = elem => {
         let lat = latlng[1],
             lng = latlng[0],
             zoom = jQuery("#setZoom").val().trim() != "" ? parseFloat(jQuery("#setZoom").val()).toFixed(2) : 0,
-            map_style = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
+            map_style = $('#map_id option:selected').toArray().map(item => item.dataset.map_style),
+            mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
 
         if (map_style.length <= 0) {
-          map_style = ['mapbox://styles/mapbox/streets-v11'];
+          map_style = ['mapbox://styles/mapbox/streets-v12'];
+        }
+
+        if (mapProjection.length <= 0) {
+          mapProjection = ['mercator'];
         }
 
         TWER_MAPBOX.mapboxgl.accessToken = tp;
@@ -108,11 +113,15 @@ const nextSiblings = elem => {
           lineDrawnMidPointStyle, // Mid point active
           lineDrawnVertaxPointActiveStyle]
         });
+        console.log([lng, lat], zoom);
         map = new TWER_MAPBOX.mapboxgl.Map({
           container: 'js-twer-route-map',
           style: map_style[0],
           center: [lng, lat],
-          zoom: zoom
+          zoom: zoom,
+          projection: {
+            name: mapProjection[0]
+          }
         });
         map.on("zoom", function () {
           jQuery("#setZoom").val(parseFloat(map.getZoom()).toFixed(2));
@@ -749,6 +758,7 @@ const nextSiblings = elem => {
      */
 
     let defaultMapStyle = '';
+    let defaultMapProjection = '';
     $(".js-twer-select-2").on("select2:select.bsnselect", function (evt) {
       var element = evt.params.data.element;
       var $element = $(element);
@@ -756,14 +766,21 @@ const nextSiblings = elem => {
       $(this).append($element);
       $(this).trigger("change");
       let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
+      let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
 
       if (styleV.length <= 0) {
-        styleV = ['mapbox://styles/mapbox/streets-v11'];
+        styleV = ['mapbox://styles/mapbox/streets-v12'];
+      }
+
+      if (mapProjection.length <= 0) {
+        mapProjection = ['mercator'];
       } //console.log(styleV[0], styleV);
 
 
       defaultMapStyle = styleV[0];
       map.setStyle(styleV[0]);
+      defaultMapProjection = mapProjection[0];
+      map.setProjection(mapProjection[0]);
       /* Place a route on change of map style */
 
       addRouteOnChange();
@@ -771,17 +788,27 @@ const nextSiblings = elem => {
     });
     $(".js-twer-select-2").on('change', function () {
       let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
+      let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
 
       if (styleV.length <= 0) {
-        styleV = ['mapbox://styles/mapbox/streets-v11'];
+        styleV = ['mapbox://styles/mapbox/streets-v12'];
         map.setStyle(styleV[0]);
       }
 
       if (styleV.length > 0 && !styleV.includes(defaultMapStyle)) {
         defaultMapStyle = styleV[0];
         map.setStyle(defaultMapStyle);
-      } //console.log('change', styleV);
+      }
 
+      if (mapProjection.length <= 0) {
+        mapProjection = ['mercator'];
+        map.setProjection(mapProjection[0]);
+      }
+
+      if (mapProjection.length > 0 && !mapProjection.includes(defaultMapProjection)) {
+        defaultMapProjection = mapProjection[0];
+        map.setProjection(defaultMapProjection);
+      }
       /* Place a route on change of map style */
 
 

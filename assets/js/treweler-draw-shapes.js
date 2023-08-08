@@ -2146,6 +2146,19 @@ var Coord = function (lon, lat) {
   this.y = D2R * lat;
 };
 
+var roundCoords = function (coords) {
+  // round coordinate decimal values to 6 places
+  var PRECISION = 6;
+  var MULTIPLIER = Math.pow(10, PRECISION);
+
+  for (var i = 0; i < coords.length; i++) {
+    // https://stackoverflow.com/questions/11832914/how-to-round-to-at-most-2-decimal-places-if-necessary
+    coords[i] = Math.round((coords[i] + Number.EPSILON) * MULTIPLIER) / MULTIPLIER;
+  }
+
+  return coords;
+};
+
 Coord.prototype.view = function () {
   return String(this.lon).slice(0, 4) + ',' + String(this.lat).slice(0, 4);
 };
@@ -2398,7 +2411,7 @@ GreatCircle.prototype.Arc = function (npoints, options) {
     var points = poMulti[m];
 
     for (var j0 = 0; j0 < points.length; ++j0) {
-      line.move_to(points[j0]);
+      line.move_to(roundCoords(points[j0]));
     }
   }
 
@@ -5786,6 +5799,8 @@ function e(t) {
       return [t];
   }
 }
+
+
 
 /***/ }),
 
@@ -15063,9 +15078,257 @@ var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_
   \****************************************/
 /***/ (function(module) {
 
-var traverse = module.exports = function (obj) {
-  return new Traverse(obj);
+"use strict";
+ // TODO: use call-bind, is-date, is-regex, is-string, is-boolean-object, is-number-object
+
+function toS(obj) {
+  return Object.prototype.toString.call(obj);
+}
+
+function isDate(obj) {
+  return toS(obj) === '[object Date]';
+}
+
+function isRegExp(obj) {
+  return toS(obj) === '[object RegExp]';
+}
+
+function isError(obj) {
+  return toS(obj) === '[object Error]';
+}
+
+function isBoolean(obj) {
+  return toS(obj) === '[object Boolean]';
+}
+
+function isNumber(obj) {
+  return toS(obj) === '[object Number]';
+}
+
+function isString(obj) {
+  return toS(obj) === '[object String]';
+} // TODO: use isarray
+
+
+var isArray = Array.isArray || function isArray(xs) {
+  return Object.prototype.toString.call(xs) === '[object Array]';
+}; // TODO: use for-each?
+
+
+function forEach(xs, fn) {
+  if (xs.forEach) {
+    return xs.forEach(fn);
+  }
+
+  for (var i = 0; i < xs.length; i++) {
+    fn(xs[i], i, xs);
+  }
+
+  return void undefined;
+} // TODO: use object-keys
+
+
+var objectKeys = Object.keys || function keys(obj) {
+  var res = [];
+
+  for (var key in obj) {
+    res.push(key);
+  } // eslint-disable-line no-restricted-syntax
+
+
+  return res;
+}; // TODO: use object.hasown
+
+
+var hasOwnProperty = Object.prototype.hasOwnProperty || function (obj, key) {
+  return key in obj;
 };
+
+function copy(src) {
+  if (typeof src === 'object' && src !== null) {
+    var dst;
+
+    if (isArray(src)) {
+      dst = [];
+    } else if (isDate(src)) {
+      dst = new Date(src.getTime ? src.getTime() : src);
+    } else if (isRegExp(src)) {
+      dst = new RegExp(src);
+    } else if (isError(src)) {
+      dst = {
+        message: src.message
+      };
+    } else if (isBoolean(src) || isNumber(src) || isString(src)) {
+      dst = Object(src);
+    } else if (Object.create && Object.getPrototypeOf) {
+      dst = Object.create(Object.getPrototypeOf(src));
+    } else if (src.constructor === Object) {
+      dst = {};
+    } else {
+      var proto = src.constructor && src.constructor.prototype || src.__proto__ || {};
+
+      var T = function T() {}; // eslint-disable-line func-style, func-name-matching
+
+
+      T.prototype = proto;
+      dst = new T();
+    }
+
+    forEach(objectKeys(src), function (key) {
+      dst[key] = src[key];
+    });
+    return dst;
+  }
+
+  return src;
+}
+
+function walk(root, cb, immutable) {
+  var path = [];
+  var parents = [];
+  var alive = true;
+  return function walker(node_) {
+    var node = immutable ? copy(node_) : node_;
+    var modifiers = {};
+    var keepGoing = true;
+    var state = {
+      node: node,
+      node_: node_,
+      path: [].concat(path),
+      parent: parents[parents.length - 1],
+      parents: parents,
+      key: path[path.length - 1],
+      isRoot: path.length === 0,
+      level: path.length,
+      circular: null,
+      update: function (x, stopHere) {
+        if (!state.isRoot) {
+          state.parent.node[state.key] = x;
+        }
+
+        state.node = x;
+
+        if (stopHere) {
+          keepGoing = false;
+        }
+      },
+      delete: function (stopHere) {
+        delete state.parent.node[state.key];
+
+        if (stopHere) {
+          keepGoing = false;
+        }
+      },
+      remove: function (stopHere) {
+        if (isArray(state.parent.node)) {
+          state.parent.node.splice(state.key, 1);
+        } else {
+          delete state.parent.node[state.key];
+        }
+
+        if (stopHere) {
+          keepGoing = false;
+        }
+      },
+      keys: null,
+      before: function (f) {
+        modifiers.before = f;
+      },
+      after: function (f) {
+        modifiers.after = f;
+      },
+      pre: function (f) {
+        modifiers.pre = f;
+      },
+      post: function (f) {
+        modifiers.post = f;
+      },
+      stop: function () {
+        alive = false;
+      },
+      block: function () {
+        keepGoing = false;
+      }
+    };
+
+    if (!alive) {
+      return state;
+    }
+
+    function updateState() {
+      if (typeof state.node === 'object' && state.node !== null) {
+        if (!state.keys || state.node_ !== state.node) {
+          state.keys = objectKeys(state.node);
+        }
+
+        state.isLeaf = state.keys.length === 0;
+
+        for (var i = 0; i < parents.length; i++) {
+          if (parents[i].node_ === node_) {
+            state.circular = parents[i];
+            break; // eslint-disable-line no-restricted-syntax
+          }
+        }
+      } else {
+        state.isLeaf = true;
+        state.keys = null;
+      }
+
+      state.notLeaf = !state.isLeaf;
+      state.notRoot = !state.isRoot;
+    }
+
+    updateState(); // use return values to update if defined
+
+    var ret = cb.call(state, state.node);
+
+    if (ret !== undefined && state.update) {
+      state.update(ret);
+    }
+
+    if (modifiers.before) {
+      modifiers.before.call(state, state.node);
+    }
+
+    if (!keepGoing) {
+      return state;
+    }
+
+    if (typeof state.node === 'object' && state.node !== null && !state.circular) {
+      parents.push(state);
+      updateState();
+      forEach(state.keys, function (key, i) {
+        path.push(key);
+
+        if (modifiers.pre) {
+          modifiers.pre.call(state, state.node[key], key);
+        }
+
+        var child = walker(state.node[key]);
+
+        if (immutable && hasOwnProperty.call(state.node, key)) {
+          state.node[key] = child.node;
+        }
+
+        child.isLast = i === state.keys.length - 1;
+        child.isFirst = i === 0;
+
+        if (modifiers.post) {
+          modifiers.post.call(state, child);
+        }
+
+        path.pop();
+      });
+      parents.pop();
+    }
+
+    if (modifiers.after) {
+      modifiers.after.call(state, state.node);
+    }
+
+    return state;
+  }(root).node;
+}
 
 function Traverse(obj) {
   this.value = obj;
@@ -15078,8 +15341,7 @@ Traverse.prototype.get = function (ps) {
     var key = ps[i];
 
     if (!node || !hasOwnProperty.call(node, key)) {
-      node = undefined;
-      break;
+      return void undefined;
     }
 
     node = node[key];
@@ -15109,7 +15371,11 @@ Traverse.prototype.set = function (ps, value) {
 
   for (var i = 0; i < ps.length - 1; i++) {
     var key = ps[i];
-    if (!hasOwnProperty.call(node, key)) node[key] = {};
+
+    if (!hasOwnProperty.call(node, key)) {
+      node[key] = {};
+    }
+
     node = node[key];
   }
 
@@ -15139,7 +15405,7 @@ Traverse.prototype.reduce = function (cb, init) {
 
 Traverse.prototype.paths = function () {
   var acc = [];
-  this.forEach(function (x) {
+  this.forEach(function () {
     acc.push(this.path);
   });
   return acc;
@@ -15147,15 +15413,15 @@ Traverse.prototype.paths = function () {
 
 Traverse.prototype.nodes = function () {
   var acc = [];
-  this.forEach(function (x) {
+  this.forEach(function () {
     acc.push(this.node);
   });
   return acc;
 };
 
 Traverse.prototype.clone = function () {
-  var parents = [],
-      nodes = [];
+  var parents = [];
+  var nodes = [];
   return function clone(src) {
     for (var i = 0; i < parents.length; i++) {
       if (parents[i] === src) {
@@ -15173,213 +15439,16 @@ Traverse.prototype.clone = function () {
       parents.pop();
       nodes.pop();
       return dst;
-    } else {
-      return src;
     }
+
+    return src;
   }(this.value);
 };
 
-function walk(root, cb, immutable) {
-  var path = [];
-  var parents = [];
-  var alive = true;
-  return function walker(node_) {
-    var node = immutable ? copy(node_) : node_;
-    var modifiers = {};
-    var keepGoing = true;
-    var state = {
-      node: node,
-      node_: node_,
-      path: [].concat(path),
-      parent: parents[parents.length - 1],
-      parents: parents,
-      key: path.slice(-1)[0],
-      isRoot: path.length === 0,
-      level: path.length,
-      circular: null,
-      update: function (x, stopHere) {
-        if (!state.isRoot) {
-          state.parent.node[state.key] = x;
-        }
+function traverse(obj) {
+  return new Traverse(obj);
+} // TODO: replace with object.assign?
 
-        state.node = x;
-        if (stopHere) keepGoing = false;
-      },
-      'delete': function (stopHere) {
-        delete state.parent.node[state.key];
-        if (stopHere) keepGoing = false;
-      },
-      remove: function (stopHere) {
-        if (isArray(state.parent.node)) {
-          state.parent.node.splice(state.key, 1);
-        } else {
-          delete state.parent.node[state.key];
-        }
-
-        if (stopHere) keepGoing = false;
-      },
-      keys: null,
-      before: function (f) {
-        modifiers.before = f;
-      },
-      after: function (f) {
-        modifiers.after = f;
-      },
-      pre: function (f) {
-        modifiers.pre = f;
-      },
-      post: function (f) {
-        modifiers.post = f;
-      },
-      stop: function () {
-        alive = false;
-      },
-      block: function () {
-        keepGoing = false;
-      }
-    };
-    if (!alive) return state;
-
-    function updateState() {
-      if (typeof state.node === 'object' && state.node !== null) {
-        if (!state.keys || state.node_ !== state.node) {
-          state.keys = objectKeys(state.node);
-        }
-
-        state.isLeaf = state.keys.length == 0;
-
-        for (var i = 0; i < parents.length; i++) {
-          if (parents[i].node_ === node_) {
-            state.circular = parents[i];
-            break;
-          }
-        }
-      } else {
-        state.isLeaf = true;
-        state.keys = null;
-      }
-
-      state.notLeaf = !state.isLeaf;
-      state.notRoot = !state.isRoot;
-    }
-
-    updateState(); // use return values to update if defined
-
-    var ret = cb.call(state, state.node);
-    if (ret !== undefined && state.update) state.update(ret);
-    if (modifiers.before) modifiers.before.call(state, state.node);
-    if (!keepGoing) return state;
-
-    if (typeof state.node == 'object' && state.node !== null && !state.circular) {
-      parents.push(state);
-      updateState();
-      forEach(state.keys, function (key, i) {
-        path.push(key);
-        if (modifiers.pre) modifiers.pre.call(state, state.node[key], key);
-        var child = walker(state.node[key]);
-
-        if (immutable && hasOwnProperty.call(state.node, key)) {
-          state.node[key] = child.node;
-        }
-
-        child.isLast = i == state.keys.length - 1;
-        child.isFirst = i == 0;
-        if (modifiers.post) modifiers.post.call(state, child);
-        path.pop();
-      });
-      parents.pop();
-    }
-
-    if (modifiers.after) modifiers.after.call(state, state.node);
-    return state;
-  }(root).node;
-}
-
-function copy(src) {
-  if (typeof src === 'object' && src !== null) {
-    var dst;
-
-    if (isArray(src)) {
-      dst = [];
-    } else if (isDate(src)) {
-      dst = new Date(src.getTime ? src.getTime() : src);
-    } else if (isRegExp(src)) {
-      dst = new RegExp(src);
-    } else if (isError(src)) {
-      dst = {
-        message: src.message
-      };
-    } else if (isBoolean(src)) {
-      dst = new Boolean(src);
-    } else if (isNumber(src)) {
-      dst = new Number(src);
-    } else if (isString(src)) {
-      dst = new String(src);
-    } else if (Object.create && Object.getPrototypeOf) {
-      dst = Object.create(Object.getPrototypeOf(src));
-    } else if (src.constructor === Object) {
-      dst = {};
-    } else {
-      var proto = src.constructor && src.constructor.prototype || src.__proto__ || {};
-
-      var T = function () {};
-
-      T.prototype = proto;
-      dst = new T();
-    }
-
-    forEach(objectKeys(src), function (key) {
-      dst[key] = src[key];
-    });
-    return dst;
-  } else return src;
-}
-
-var objectKeys = Object.keys || function keys(obj) {
-  var res = [];
-
-  for (var key in obj) res.push(key);
-
-  return res;
-};
-
-function toS(obj) {
-  return Object.prototype.toString.call(obj);
-}
-
-function isDate(obj) {
-  return toS(obj) === '[object Date]';
-}
-
-function isRegExp(obj) {
-  return toS(obj) === '[object RegExp]';
-}
-
-function isError(obj) {
-  return toS(obj) === '[object Error]';
-}
-
-function isBoolean(obj) {
-  return toS(obj) === '[object Boolean]';
-}
-
-function isNumber(obj) {
-  return toS(obj) === '[object Number]';
-}
-
-function isString(obj) {
-  return toS(obj) === '[object String]';
-}
-
-var isArray = Array.isArray || function isArray(xs) {
-  return Object.prototype.toString.call(xs) === '[object Array]';
-};
-
-var forEach = function (xs, fn) {
-  if (xs.forEach) return xs.forEach(fn);else for (var i = 0; i < xs.length; i++) {
-    fn(xs[i], i, xs);
-  }
-};
 
 forEach(objectKeys(Traverse.prototype), function (key) {
   traverse[key] = function (obj) {
@@ -15388,10 +15457,7 @@ forEach(objectKeys(Traverse.prototype), function (key) {
     return t[key].apply(t, args);
   };
 });
-
-var hasOwnProperty = Object.hasOwnProperty || function (obj, key) {
-  return key in obj;
-};
+module.exports = traverse;
 
 /***/ }),
 
@@ -21178,36 +21244,6 @@ function _defineProperty(obj, key, value) {
 
 /***/ }),
 
-/***/ "./node_modules/@babel/runtime/helpers/esm/extends.js":
-/*!************************************************************!*\
-  !*** ./node_modules/@babel/runtime/helpers/esm/extends.js ***!
-  \************************************************************/
-/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": function() { return /* binding */ _extends; }
-/* harmony export */ });
-function _extends() {
-  _extends = Object.assign ? Object.assign.bind() : function (target) {
-    for (var i = 1; i < arguments.length; i++) {
-      var source = arguments[i];
-
-      for (var key in source) {
-        if (Object.prototype.hasOwnProperty.call(source, key)) {
-          target[key] = source[key];
-        }
-      }
-    }
-
-    return target;
-  };
-  return _extends.apply(this, arguments);
-}
-
-/***/ }),
-
 /***/ "./node_modules/@turf/circle/dist/es/index.js":
 /*!****************************************************!*\
   !*** ./node_modules/@turf/circle/dist/es/index.js ***!
@@ -23465,7 +23501,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "config": function() { return /* binding */ config; }
 /* harmony export */ });
-/* harmony import */ var _babel_runtime_helpers_extends__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/extends */ "./node_modules/@babel/runtime/helpers/esm/extends.js");
+/* harmony import */ var _babel_runtime_helpers_extends__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/extends */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/extends.js");
 /* harmony import */ var _core_config_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../core/config.js */ "./node_modules/mathjs/lib/esm/core/config.js");
 /* harmony import */ var _core_function_config_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../core/function/config.js */ "./node_modules/mathjs/lib/esm/core/function/config.js");
 
@@ -23662,6 +23698,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "lsolveAll": function() { return /* binding */ lsolveAll; },
 /* harmony export */   "lup": function() { return /* binding */ lup; },
 /* harmony export */   "lusolve": function() { return /* binding */ lusolve; },
+/* harmony export */   "lyap": function() { return /* binding */ lyap; },
 /* harmony export */   "mad": function() { return /* binding */ mad; },
 /* harmony export */   "magneticConstant": function() { return /* binding */ magneticConstant; },
 /* harmony export */   "magneticFluxQuantum": function() { return /* binding */ magneticFluxQuantum; },
@@ -23706,6 +23743,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "planckMass": function() { return /* binding */ planckMass; },
 /* harmony export */   "planckTemperature": function() { return /* binding */ planckTemperature; },
 /* harmony export */   "planckTime": function() { return /* binding */ planckTime; },
+/* harmony export */   "polynomialRoot": function() { return /* binding */ polynomialRoot; },
 /* harmony export */   "pow": function() { return /* binding */ pow; },
 /* harmony export */   "print": function() { return /* binding */ print; },
 /* harmony export */   "prod": function() { return /* binding */ prod; },
@@ -23729,6 +23767,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "row": function() { return /* binding */ row; },
 /* harmony export */   "rydberg": function() { return /* binding */ rydberg; },
 /* harmony export */   "sackurTetrode": function() { return /* binding */ sackurTetrode; },
+/* harmony export */   "schur": function() { return /* binding */ schur; },
 /* harmony export */   "sec": function() { return /* binding */ sec; },
 /* harmony export */   "sech": function() { return /* binding */ sech; },
 /* harmony export */   "secondRadiation": function() { return /* binding */ secondRadiation; },
@@ -23764,6 +23803,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "subset": function() { return /* binding */ subset; },
 /* harmony export */   "subtract": function() { return /* binding */ subtract; },
 /* harmony export */   "sum": function() { return /* binding */ sum; },
+/* harmony export */   "sylvester": function() { return /* binding */ sylvester; },
 /* harmony export */   "tan": function() { return /* binding */ tan; },
 /* harmony export */   "tanh": function() { return /* binding */ tanh; },
 /* harmony export */   "tau": function() { return /* binding */ tau; },
@@ -23993,28 +24033,32 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_202__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/arithmetic/dotPow.js");
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_203__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/matrix/expm.js");
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_204__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/probability/gamma.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_205__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/set/setIntersect.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_205__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/set/setSymDifference.js");
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_206__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/arithmetic/divide.js");
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_207__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/probability/factorial.js");
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_208__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/algebra/decomposition/lup.js");
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_209__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/probability/multinomial.js");
 /* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_210__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/probability/permutations.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_211__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/combinatorics/stirlingS2.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_212__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/type/unit/function/unit.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_213__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/combinatorics/bellNumbers.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_214__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/matrix/eigs.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_215__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/mean.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_216__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/set/setSymDifference.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_217__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/variance.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_218__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/algebra/solver/lusolve.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_219__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/median.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_220__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/set/setUnion.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_221__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/std.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_222__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/mad.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_223__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/arithmetic/norm.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_224__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/matrix/rotationMatrix.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_225__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/probability/kldivergence.js");
-/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_226__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/matrix/rotate.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_211__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/algebra/polynomialRoot.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_212__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/set/setIntersect.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_213__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/combinatorics/stirlingS2.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_214__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/type/unit/function/unit.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_215__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/combinatorics/bellNumbers.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_216__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/matrix/eigs.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_217__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/mean.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_218__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/set/setUnion.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_219__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/variance.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_220__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/algebra/solver/lusolve.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_221__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/median.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_222__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/probability/kldivergence.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_223__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/mad.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_224__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/statistics/std.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_225__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/arithmetic/norm.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_226__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/matrix/rotationMatrix.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_227__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/algebra/decomposition/schur.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_228__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/matrix/rotate.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_229__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/algebra/sylvester.js");
+/* harmony import */ var _factoriesAny_js__WEBPACK_IMPORTED_MODULE_230__ = __webpack_require__(/*! ../factoriesAny.js */ "./node_modules/mathjs/lib/esm/function/algebra/lyap.js");
 /**
  * THIS FILE IS AUTO-GENERATED
  * DON'T MAKE CHANGES HERE
@@ -25323,10 +25367,15 @@ var rydberg = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4__.cr
   Unit,
   config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
 });
-var setIntersect = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_205__.createSetIntersect)({
-  DenseMatrix,
+var secondRadiation = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4__.createSecondRadiation)({
+  BigNumber,
+  Unit,
+  config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
+});
+var setSymDifference = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_205__.createSetSymDifference)({
   Index,
-  compareNatural,
+  concat,
+  setDifference,
   size,
   subset,
   typed
@@ -25431,17 +25480,30 @@ var planckMass = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4__
   Unit,
   config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
 });
-var quantumOfCirculation = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4__.createQuantumOfCirculation)({
-  BigNumber,
-  Unit,
-  config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
+var polynomialRoot = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_211__.createPolynomialRoot)({
+  add,
+  cbrt,
+  divide,
+  equalScalar,
+  im,
+  isZero,
+  multiply,
+  re,
+  sqrt,
+  subtract,
+  typeOf,
+  typed,
+  unaryMinus
 });
-var secondRadiation = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4__.createSecondRadiation)({
-  BigNumber,
-  Unit,
-  config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
+var setIntersect = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_212__.createSetIntersect)({
+  DenseMatrix,
+  Index,
+  compareNatural,
+  size,
+  subset,
+  typed
 });
-var stirlingS2 = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_211__.createStirlingS2)({
+var stirlingS2 = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_213__.createStirlingS2)({
   bignumber,
   addScalar,
   combinations,
@@ -25456,18 +25518,18 @@ var stirlingS2 = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_211
   subtract,
   typed
 });
-var unit = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_212__.createUnitFunction)({
+var unit = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_214__.createUnitFunction)({
   Unit,
   typed
 });
-var bellNumbers = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_213__.createBellNumbers)({
+var bellNumbers = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_215__.createBellNumbers)({
   addScalar,
   isInteger,
   isNegative,
   stirlingS2,
   typed
 });
-var eigs = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_214__.createEigs)({
+var eigs = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_216__.createEigs)({
   abs,
   add,
   addScalar,
@@ -25505,7 +25567,7 @@ var fermiCoupling = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_
   Unit,
   config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
 });
-var mean = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_215__.createMean)({
+var mean = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_217__.createMean)({
   add,
   divide,
   typed
@@ -25520,15 +25582,21 @@ var planckConstant = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE
   Unit,
   config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
 });
-var setSymDifference = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_216__.createSetSymDifference)({
+var quantumOfCirculation = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4__.createQuantumOfCirculation)({
+  BigNumber,
+  Unit,
+  config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
+});
+var setUnion = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_218__.createSetUnion)({
   Index,
   concat,
-  setDifference,
+  setIntersect,
+  setSymDifference,
   size,
   subset,
   typed
 });
-var variance = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_217__.createVariance)({
+var variance = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_219__.createVariance)({
   add,
   apply,
   divide,
@@ -25542,7 +25610,7 @@ var classicalElectronRadius = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORT
   Unit,
   config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
 });
-var lusolve = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_218__.createLusolve)({
+var lusolve = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_220__.createLusolve)({
   DenseMatrix,
   lsolve,
   lup,
@@ -25551,23 +25619,32 @@ var lusolve = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_218__.
   typed,
   usolve
 });
-var median = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_219__.createMedian)({
+var median = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_221__.createMedian)({
   add,
   compare,
   divide,
   partitionSelect,
   typed
 });
-var setUnion = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_220__.createSetUnion)({
-  Index,
-  concat,
-  setIntersect,
-  setSymDifference,
-  size,
-  subset,
+var kldivergence = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_222__.createKldivergence)({
+  divide,
+  dotDivide,
+  isNumeric,
+  log,
+  map,
+  matrix,
+  multiply,
+  sum,
   typed
 });
-var std = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_221__.createStd)({
+var mad = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_223__.createMad)({
+  abs,
+  map,
+  median,
+  subtract,
+  typed
+});
+var std = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_224__.createStd)({
   map,
   sqrt,
   typed,
@@ -25578,14 +25655,7 @@ var gasConstant = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4_
   Unit,
   config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
 });
-var mad = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_222__.createMad)({
-  abs,
-  map,
-  median,
-  subtract,
-  typed
-});
-var norm = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_223__.createNorm)({
+var norm = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_225__.createNorm)({
   abs,
   add,
   conj,
@@ -25600,7 +25670,7 @@ var norm = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_223__.cre
   sqrt,
   typed
 });
-var rotationMatrix = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_224__.createRotationMatrix)({
+var rotationMatrix = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_226__.createRotationMatrix)({
   BigNumber,
   DenseMatrix,
   SparseMatrix,
@@ -25614,26 +25684,48 @@ var rotationMatrix = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE
   typed,
   unaryMinus
 });
-var kldivergence = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_225__.createKldivergence)({
-  divide,
-  dotDivide,
-  isNumeric,
-  log,
-  map,
-  matrix,
-  multiply,
-  sum,
-  typed
-});
-var rotate = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_226__.createRotate)({
-  multiply,
-  rotationMatrix,
-  typed
-});
 var planckTime = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_4__.createPlanckTime)({
   BigNumber,
   Unit,
   config: _configReadonly_js__WEBPACK_IMPORTED_MODULE_1__.config
+});
+var schur = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_227__.createSchur)({
+  identity,
+  matrix,
+  multiply,
+  norm,
+  qr,
+  subtract,
+  typed
+});
+var rotate = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_228__.createRotate)({
+  multiply,
+  rotationMatrix,
+  typed
+});
+var sylvester = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_229__.createSylvester)({
+  abs,
+  add,
+  concat,
+  identity,
+  index,
+  lusolve,
+  matrix,
+  matrixFromColumns,
+  multiply,
+  range,
+  schur,
+  subset,
+  subtract,
+  transpose,
+  typed
+});
+var lyap = /* #__PURE__ */(0,_factoriesAny_js__WEBPACK_IMPORTED_MODULE_230__.createLyap)({
+  matrix,
+  multiply,
+  sylvester,
+  transpose,
+  typed
 });
 
 /***/ }),
@@ -26208,7 +26300,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "createQr": function() { return /* binding */ createQr; }
 /* harmony export */ });
-/* harmony import */ var _babel_runtime_helpers_extends__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/extends */ "./node_modules/@babel/runtime/helpers/esm/extends.js");
+/* harmony import */ var _babel_runtime_helpers_extends__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/extends */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/extends.js");
 /* harmony import */ var _utils_factory_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/factory.js */ "./node_modules/mathjs/lib/esm/utils/factory.js");
 
 
@@ -26449,6 +26541,97 @@ var createQr = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_1__.
 
 /***/ }),
 
+/***/ "./node_modules/mathjs/lib/esm/function/algebra/decomposition/schur.js":
+/*!*****************************************************************************!*\
+  !*** ./node_modules/mathjs/lib/esm/function/algebra/decomposition/schur.js ***!
+  \*****************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "createSchur": function() { return /* binding */ createSchur; }
+/* harmony export */ });
+/* harmony import */ var _utils_factory_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../utils/factory.js */ "./node_modules/mathjs/lib/esm/utils/factory.js");
+
+var name = 'schur';
+var dependencies = ['typed', 'matrix', 'identity', 'multiply', 'qr', 'norm', 'subtract'];
+var createSchur = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__.factory)(name, dependencies, _ref => {
+  var {
+    typed,
+    matrix,
+    identity,
+    multiply,
+    qr,
+    norm,
+    subtract
+  } = _ref;
+  /**
+   *
+   * Performs a real Schur decomposition of the real matrix A = UTU' where U is orthogonal
+   * and T is upper quasi-triangular.
+   * https://en.wikipedia.org/wiki/Schur_decomposition
+   *
+   * Syntax:
+   *
+   *     math.schur(A)
+   *
+   * Examples:
+   *
+   *     const A = [[1, 0], [-4, 3]]
+   *     math.schur(A) // returns {T: [[3, 4], [0, 1]], R: [[0, 1], [-1, 0]]}
+   *
+   * See also:
+   *
+   *     sylvester, lyap, qr
+   *
+   * @param {Array | Matrix} A  Matrix A
+   * @return {{U: Array | Matrix, T: Array | Matrix}} Object containing both matrix U and T of the Schur Decomposition A=UTU'
+   */
+
+  return typed(name, {
+    Array: function Array(X) {
+      var r = _schur(matrix(X));
+
+      return {
+        U: r.U.valueOf(),
+        T: r.T.valueOf()
+      };
+    },
+    Matrix: function Matrix(X) {
+      return _schur(X);
+    }
+  });
+
+  function _schur(X) {
+    var n = X.size()[0];
+    var A = X;
+    var U = identity(n);
+    var k = 0;
+    var A0;
+
+    do {
+      A0 = A;
+      var QR = qr(A);
+      var Q = QR.Q;
+      var R = QR.R;
+      A = multiply(R, Q);
+      U = multiply(U, Q);
+
+      if (k++ > 100) {
+        break;
+      }
+    } while (norm(subtract(A, A0)) > 1e-4);
+
+    return {
+      U,
+      T: A
+    };
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/mathjs/lib/esm/function/algebra/decomposition/slu.js":
 /*!***************************************************************************!*\
   !*** ./node_modules/mathjs/lib/esm/function/algebra/decomposition/slu.js ***!
@@ -26561,6 +26744,225 @@ var createSlu = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__
           return 'L: ' + this.L.toString() + '\nU: ' + this.U.toString() + '\np: ' + this.p.toString() + (this.q ? '\nq: ' + this.q.toString() : '') + '\n';
         }
       };
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/lib/esm/function/algebra/lyap.js":
+/*!**************************************************************!*\
+  !*** ./node_modules/mathjs/lib/esm/function/algebra/lyap.js ***!
+  \**************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "createLyap": function() { return /* binding */ createLyap; }
+/* harmony export */ });
+/* harmony import */ var _utils_factory_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/factory.js */ "./node_modules/mathjs/lib/esm/utils/factory.js");
+
+var name = 'lyap';
+var dependencies = ['typed', 'matrix', 'sylvester', 'multiply', 'transpose'];
+var createLyap = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__.factory)(name, dependencies, _ref => {
+  var {
+    typed,
+    matrix,
+    sylvester,
+    multiply,
+    transpose
+  } = _ref;
+  /**
+   *
+   * Solves the Continuous-time Lyapunov equation AP+PA'+Q=0 for P, where
+   * Q is an input matrix. When Q is symmetric, P is also symmetric. Notice
+   * that different equivalent definitions exist for the Continuous-time
+   * Lyapunov equation.
+   * https://en.wikipedia.org/wiki/Lyapunov_equation
+   *
+   * Syntax:
+   *
+   *     math.lyap(A, Q)
+   *
+   * Examples:
+   *
+   *     const A = [[-2, 0], [1, -4]]
+   *     const Q = [[3, 1], [1, 3]]
+   *     const P = math.lyap(A, Q)
+   *
+   * See also:
+   *
+   *     sylvester, schur
+   *
+   * @param {Matrix | Array} A  Matrix A
+   * @param {Matrix | Array} Q  Matrix Q
+   * @return {Matrix | Array} Matrix P solution to the Continuous-time Lyapunov equation AP+PA'=Q
+   */
+
+  return typed(name, {
+    'Matrix, Matrix': function MatrixMatrix(A, Q) {
+      return sylvester(A, transpose(A), multiply(-1, Q));
+    },
+    'Array, Matrix': function ArrayMatrix(A, Q) {
+      return sylvester(matrix(A), transpose(matrix(A)), multiply(-1, Q));
+    },
+    'Matrix, Array': function MatrixArray(A, Q) {
+      return sylvester(A, transpose(matrix(A)), matrix(multiply(-1, Q)));
+    },
+    'Array, Array': function ArrayArray(A, Q) {
+      return sylvester(matrix(A), transpose(matrix(A)), matrix(multiply(-1, Q))).toArray();
+    }
+  });
+});
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/lib/esm/function/algebra/polynomialRoot.js":
+/*!************************************************************************!*\
+  !*** ./node_modules/mathjs/lib/esm/function/algebra/polynomialRoot.js ***!
+  \************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "createPolynomialRoot": function() { return /* binding */ createPolynomialRoot; }
+/* harmony export */ });
+/* harmony import */ var _utils_factory_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/factory.js */ "./node_modules/mathjs/lib/esm/utils/factory.js");
+
+var name = 'polynomialRoot';
+var dependencies = ['typed', 'isZero', 'equalScalar', 'add', 'subtract', 'multiply', 'divide', 'sqrt', 'unaryMinus', 'cbrt', 'typeOf', 'im', 're'];
+var createPolynomialRoot = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__.factory)(name, dependencies, _ref => {
+  var {
+    typed,
+    isZero,
+    equalScalar,
+    add,
+    subtract,
+    multiply,
+    divide,
+    sqrt,
+    unaryMinus,
+    cbrt,
+    typeOf,
+    im,
+    re
+  } = _ref;
+  /**
+   * Finds the numerical values of the distinct roots of a polynomial with real or complex coefficients.
+   * Currently operates only on linear, quadratic, and cubic polynomials using the standard
+   * formulas for the roots.
+   *
+   * Syntax:
+   *
+   *     polynomialRoot(constant, linearCoeff, quadraticCoeff, cubicCoeff)
+   *
+   * Examples:
+   *     // linear
+   *     math.polynomialRoot(6, 3)                                        // [-2]
+   *     math.polynomialRoot(math.complex(6,3), 3)                        // [-2 - i]
+   *     math.polynomialRoot(math.complex(6,3), math.complex(2,1))        // [-3 + 0i]
+   *     // quadratic
+   *     math.polynomialRoot(2, -3, 1)                                    // [2, 1]
+   *     math.polynomialRoot(8, 8, 2)                                     // [-2]
+   *     math.polynomialRoot(-2, 0, 1)                                    // [1.4142135623730951, -1.4142135623730951]
+   *     math.polynomialRoot(2, -2, 1)                                    // [1 + i, 1 - i]
+   *     math.polynomialRoot(math.complex(1,3), math.complex(-3, -2), 1)  // [2 + i, 1 + i]
+   *     // cubic
+   *     math.polynomialRoot(-6, 11, -6, 1)                               // [1, 3, 2]
+   *     math.polynomialRoot(-8, 0, 0, 1)                                 // [-1 - 1.7320508075688774i, 2, -1 + 1.7320508075688774i]
+   *     math.polynomialRoot(0, 8, 8, 2)                                  // [0, -2]
+   *     math.polynomialRoot(1, 1, 1, 1)                                  // [-1 + 0i, 0 - i, 0 + i]
+   *
+   * See also:
+   *     cbrt, sqrt
+   *
+   * @param {... number | Complex} coeffs
+   *     The coefficients of the polynomial, starting with with the constant coefficent, followed
+   *     by the linear coefficient and subsequent coefficients of increasing powers.
+   * @return {Array} The distinct roots of the polynomial
+   */
+
+  return typed(name, {
+    'number|Complex, ...number|Complex': (constant, restCoeffs) => {
+      var coeffs = [constant, ...restCoeffs];
+
+      while (coeffs.length > 0 && isZero(coeffs[coeffs.length - 1])) {
+        coeffs.pop();
+      }
+
+      if (coeffs.length < 2) {
+        throw new RangeError("Polynomial [".concat(constant, ", ").concat(restCoeffs, "] must have a non-zero non-constant coefficient"));
+      }
+
+      switch (coeffs.length) {
+        case 2:
+          // linear
+          return [unaryMinus(divide(coeffs[0], coeffs[1]))];
+
+        case 3:
+          {
+            // quadratic
+            var [c, b, a] = coeffs;
+            var denom = multiply(2, a);
+            var d1 = multiply(b, b);
+            var d2 = multiply(4, a, c);
+            if (equalScalar(d1, d2)) return [divide(unaryMinus(b), denom)];
+            var discriminant = sqrt(subtract(d1, d2));
+            return [divide(subtract(discriminant, b), denom), divide(subtract(unaryMinus(discriminant), b), denom)];
+          }
+
+        case 4:
+          {
+            // cubic, cf. https://en.wikipedia.org/wiki/Cubic_equation
+            var [d, _c, _b, _a] = coeffs;
+
+            var _denom = unaryMinus(multiply(3, _a));
+
+            var D0_1 = multiply(_b, _b);
+            var D0_2 = multiply(3, _a, _c);
+            var D1_1 = add(multiply(2, _b, _b, _b), multiply(27, _a, _a, d));
+            var D1_2 = multiply(9, _a, _b, _c);
+
+            if (equalScalar(D0_1, D0_2) && equalScalar(D1_1, D1_2)) {
+              return [divide(_b, _denom)];
+            }
+
+            var Delta0 = subtract(D0_1, D0_2);
+            var Delta1 = subtract(D1_1, D1_2);
+            var discriminant1 = add(multiply(18, _a, _b, _c, d), multiply(_b, _b, _c, _c));
+            var discriminant2 = add(multiply(4, _b, _b, _b, d), multiply(4, _a, _c, _c, _c), multiply(27, _a, _a, d, d));
+
+            if (equalScalar(discriminant1, discriminant2)) {
+              return [divide(subtract(multiply(4, _a, _b, _c), add(multiply(9, _a, _a, d), multiply(_b, _b, _b))), multiply(_a, Delta0)), // simple root
+              divide(subtract(multiply(9, _a, d), multiply(_b, _c)), multiply(2, Delta0)) // double root
+              ];
+            } // OK, we have three distinct roots
+
+
+            var Ccubed;
+
+            if (equalScalar(D0_1, D0_2)) {
+              Ccubed = Delta1;
+            } else {
+              Ccubed = divide(add(Delta1, sqrt(subtract(multiply(Delta1, Delta1), multiply(4, Delta0, Delta0, Delta0)))), 2);
+            }
+
+            var allRoots = true;
+            var rawRoots = cbrt(Ccubed, allRoots).toArray().map(C => divide(add(_b, C, divide(Delta0, C)), _denom));
+            return rawRoots.map(r => {
+              if (typeOf(r) === 'Complex' && equalScalar(re(r), re(r) + im(r))) {
+                return re(r);
+              }
+
+              return r;
+            });
+          }
+
+        default:
+          throw new RangeError("only implemented for cubic or lower-order polynomials, not ".concat(coeffs));
+      }
     }
   });
 });
@@ -29706,6 +30108,151 @@ function csUnflip(i) {
   // flip the value if it is negative
   return i < 0 ? (0,_csFlip_js__WEBPACK_IMPORTED_MODULE_0__.csFlip)(i) : i;
 }
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/lib/esm/function/algebra/sylvester.js":
+/*!*******************************************************************!*\
+  !*** ./node_modules/mathjs/lib/esm/function/algebra/sylvester.js ***!
+  \*******************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "createSylvester": function() { return /* binding */ createSylvester; }
+/* harmony export */ });
+/* harmony import */ var _utils_factory_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/factory.js */ "./node_modules/mathjs/lib/esm/utils/factory.js");
+
+var name = 'sylvester';
+var dependencies = ['typed', 'schur', 'matrixFromColumns', 'matrix', 'multiply', 'range', 'concat', 'transpose', 'index', 'subset', 'add', 'subtract', 'identity', 'lusolve', 'abs'];
+var createSylvester = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__.factory)(name, dependencies, _ref => {
+  var {
+    typed,
+    schur,
+    matrixFromColumns,
+    matrix,
+    multiply,
+    range,
+    concat,
+    transpose,
+    index,
+    subset,
+    add,
+    subtract,
+    identity,
+    lusolve,
+    abs
+  } = _ref;
+  /**
+   *
+   * Solves the real-valued Sylvester equation AX+XB=C for X, where A, B and C are
+   * matrices of appropriate dimensions, being A and B squared. Notice that other
+   * equivalent definitions for the Sylvester equation exist and this function
+   * assumes the one presented in the original publication of the the Bartels-
+   * Stewart algorithm, which is implemented by this function.
+   * https://en.wikipedia.org/wiki/Sylvester_equation
+   *
+   * Syntax:
+   *
+   *     math.sylvester(A, B, C)
+   *
+   * Examples:
+   *
+   *     const A = [[-1, -2], [1, 1]]
+   *     const B = [[2, -1], [1, -2]]
+   *     const C = [[-3, 2], [3, 0]]
+   *     math.sylvester(A, B, C)      // returns DenseMatrix [[-0.25, 0.25], [1.5, -1.25]]
+   *
+   * See also:
+   *
+   *     schur, lyap
+   *
+   * @param {Matrix | Array} A  Matrix A
+   * @param {Matrix | Array} B  Matrix B
+   * @param {Matrix | Array} C  Matrix C
+   * @return {Matrix | Array}   Matrix X, solving the Sylvester equation
+   */
+
+  return typed(name, {
+    'Matrix, Matrix, Matrix': _sylvester,
+    'Array, Matrix, Matrix': function ArrayMatrixMatrix(A, B, C) {
+      return _sylvester(matrix(A), B, C);
+    },
+    'Array, Array, Matrix': function ArrayArrayMatrix(A, B, C) {
+      return _sylvester(matrix(A), matrix(B), C);
+    },
+    'Array, Matrix, Array': function ArrayMatrixArray(A, B, C) {
+      return _sylvester(matrix(A), B, matrix(C));
+    },
+    'Matrix, Array, Matrix': function MatrixArrayMatrix(A, B, C) {
+      return _sylvester(A, matrix(B), C);
+    },
+    'Matrix, Array, Array': function MatrixArrayArray(A, B, C) {
+      return _sylvester(A, matrix(B), matrix(C));
+    },
+    'Matrix, Matrix, Array': function MatrixMatrixArray(A, B, C) {
+      return _sylvester(A, B, matrix(C));
+    },
+    'Array, Array, Array': function ArrayArrayArray(A, B, C) {
+      return _sylvester(matrix(A), matrix(B), matrix(C)).toArray();
+    }
+  });
+
+  function _sylvester(A, B, C) {
+    var n = B.size()[0];
+    var m = A.size()[0];
+    var sA = schur(A);
+    var F = sA.T;
+    var U = sA.U;
+    var sB = schur(multiply(-1, B));
+    var G = sB.T;
+    var V = sB.U;
+    var D = multiply(multiply(transpose(U), C), V);
+    var all = range(0, m);
+    var y = [];
+
+    var hc = (a, b) => concat(a, b, 1);
+
+    var vc = (a, b) => concat(a, b, 0);
+
+    for (var k = 0; k < n; k++) {
+      if (k < n - 1 && abs(subset(G, index(k + 1, k))) > 1e-5) {
+        var RHS = vc(subset(D, index(all, k)), subset(D, index(all, k + 1)));
+
+        for (var j = 0; j < k; j++) {
+          RHS = add(RHS, vc(multiply(y[j], subset(G, index(j, k))), multiply(y[j], subset(G, index(j, k + 1)))));
+        }
+
+        var gkk = multiply(identity(m), multiply(-1, subset(G, index(k, k))));
+        var gmk = multiply(identity(m), multiply(-1, subset(G, index(k + 1, k))));
+        var gkm = multiply(identity(m), multiply(-1, subset(G, index(k, k + 1))));
+        var gmm = multiply(identity(m), multiply(-1, subset(G, index(k + 1, k + 1))));
+        var LHS = vc(hc(add(F, gkk), gmk), hc(gkm, add(F, gmm)));
+        var yAux = lusolve(LHS, RHS);
+        y[k] = yAux.subset(index(range(0, m), 0));
+        y[k + 1] = yAux.subset(index(range(m, 2 * m), 0));
+        k++;
+      } else {
+        var _RHS = subset(D, index(all, k));
+
+        for (var _j = 0; _j < k; _j++) {
+          _RHS = add(_RHS, multiply(y[_j], subset(G, index(_j, k))));
+        }
+
+        var _gkk = subset(G, index(k, k));
+
+        var _LHS = subtract(F, multiply(_gkk, identity(m)));
+
+        y[k] = lusolve(_LHS, _RHS);
+      }
+    }
+
+    var Y = matrix(matrixFromColumns(...y));
+    var X = multiply(U, multiply(Y, transpose(V)));
+    return X;
+  }
+});
 
 /***/ }),
 
@@ -40207,10 +40754,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "createFlatten": function() { return /* binding */ createFlatten; }
 /* harmony export */ });
-/* harmony import */ var _utils_object_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/object.js */ "./node_modules/mathjs/lib/esm/utils/object.js");
 /* harmony import */ var _utils_array_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/array.js */ "./node_modules/mathjs/lib/esm/utils/array.js");
 /* harmony import */ var _utils_factory_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../utils/factory.js */ "./node_modules/mathjs/lib/esm/utils/factory.js");
-
 
 
 var name = 'flatten';
@@ -40221,8 +40766,8 @@ var createFlatten = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE
     matrix
   } = _ref;
   /**
-   * Flatten a multi dimensional matrix into a single dimensional matrix.
-   * It is guaranteed to always return a clone of the argument.
+   * Flatten a multidimensional matrix into a single dimensional matrix.
+   * A new matrix is returned, the original matrix is left untouched.
    *
    * Syntax:
    *
@@ -40242,10 +40787,10 @@ var createFlatten = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE
 
   return typed(name, {
     Array: function Array(x) {
-      return (0,_utils_array_js__WEBPACK_IMPORTED_MODULE_1__.flatten)((0,_utils_object_js__WEBPACK_IMPORTED_MODULE_2__.clone)(x));
+      return (0,_utils_array_js__WEBPACK_IMPORTED_MODULE_1__.flatten)(x);
     },
     Matrix: function Matrix(x) {
-      var flat = (0,_utils_array_js__WEBPACK_IMPORTED_MODULE_1__.flatten)((0,_utils_object_js__WEBPACK_IMPORTED_MODULE_2__.clone)(x.toArray())); // TODO: return the same matrix type as x
+      var flat = (0,_utils_array_js__WEBPACK_IMPORTED_MODULE_1__.flatten)(x.toArray()); // TODO: return the same matrix type as x (Dense or Sparse Matrix)
 
       return matrix(flat);
     }
@@ -40304,7 +40849,7 @@ var createForEach = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE
   return typed(name, {
     'Array, function': _forEach,
     'Matrix, function': function MatrixFunction(x, callback) {
-      return x.forEach(callback);
+      x.forEach(callback);
     }
   });
 });
@@ -42284,7 +42829,7 @@ var createReshape = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE
 
   return typed(name, {
     'Matrix, Array': function MatrixArray(x, sizes) {
-      return x.reshape(sizes);
+      return x.reshape(sizes, true);
     },
     'Array, Array': function ArrayArray(x, sizes) {
       sizes.forEach(function (size) {
@@ -43101,7 +43646,7 @@ var createSqrtm = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0
    *
    * Examples:
    *
-   *     math.sqrtm([[1, 2], [3, 4]]) // returns [[-2, 1], [1.5, -0.5]]
+   *     math.sqrtm([[33, 24], [48, 57]]) // returns [[5, 2], [4, 7]]
    *
    * See also:
    *
@@ -48013,7 +48558,7 @@ var createMax = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__
   } = _ref;
   /**
    * Compute the maximum value of a matrix or a  list with values.
-   * In case of a multi dimensional array, the maximum of the flattened array
+   * In case of a multidimensional array, the maximum of the flattened array
    * will be calculated. When `dim` is provided, the maximum over the selected
    * dimension will be calculated. Parameter `dim` is zero-based.
    *
@@ -48021,7 +48566,7 @@ var createMax = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__
    *
    *     math.max(a, b, c, ...)
    *     math.max(A)
-   *     math.max(A, dim)
+   *     math.max(A, dimension)
    *
    * Examples:
    *
@@ -48140,7 +48685,7 @@ var createMean = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0_
   } = _ref;
   /**
    * Compute the mean value of matrix or a list with values.
-   * In case of a multi dimensional array, the mean of the flattened array
+   * In case of a multidimensional array, the mean of the flattened array
    * will be calculated. When `dim` is provided, the maximum over the selected
    * dimension will be calculated. Parameter `dim` is zero-based.
    *
@@ -48148,7 +48693,7 @@ var createMean = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0_
    *
    *     math.mean(a, b, c, ...)
    *     math.mean(A)
-   *     math.mean(A, dim)
+   *     math.mean(A, dimension)
    *
    * Examples:
    *
@@ -48385,7 +48930,7 @@ var createMin = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__
   } = _ref;
   /**
    * Compute the minimum value of a matrix or a  list of values.
-   * In case of a multi dimensional array, the minimum of the flattened array
+   * In case of a multidimensional array, the minimum of the flattened array
    * will be calculated. When `dim` is provided, the minimum over the selected
    * dimension will be calculated. Parameter `dim` is zero-based.
    *
@@ -48393,7 +48938,7 @@ var createMin = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__
    *
    *     math.min(a, b, c, ...)
    *     math.min(A)
-   *     math.min(A, dim)
+   *     math.min(A, dimension)
    *
    * Examples:
    *
@@ -48508,7 +49053,7 @@ var createMode = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0_
   } = _ref;
   /**
   * Computes the mode of a set of numbers or a list with values(numbers or characters).
-  * If there are more than one modes, it returns a list of those values.
+  * If there are multiple modes, it returns a list of those values.
   *
   * Syntax:
   *
@@ -48612,7 +49157,7 @@ var createProd = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0_
   } = _ref;
   /**
    * Compute the product of a matrix or a list with values.
-   * In case of a (multi dimensional) array or matrix, the sum of all
+   * In case of a multidimensional array or matrix, the sum of all
    * elements will be calculated.
    *
    * Syntax:
@@ -48715,7 +49260,7 @@ var createQuantileSeq = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MO
    * Supported types of sequence values are: Number, BigNumber, Unit
    * Supported types of probability are: Number, BigNumber
    *
-   * In case of a (multi dimensional) array or matrix, the prob order quantile
+   * In case of a multidimensional array or matrix, the prob order quantile
    * of all elements will be calculated.
    *
    * Syntax:
@@ -49118,13 +49663,14 @@ var createSum = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__
   } = _ref;
   /**
    * Compute the sum of a matrix or a list with values.
-   * In case of a (multi dimensional) array or matrix, the sum of all
+   * In case of a multidimensional array or matrix, the sum of all
    * elements will be calculated.
    *
    * Syntax:
    *
    *     math.sum(a, b, c, ...)
    *     math.sum(A)
+   *     math.sum(A, dimension)
    *
    * Examples:
    *
@@ -49136,7 +49682,7 @@ var createSum = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_0__
    *
    *    mean, median, min, max, prod, std, variance, cumsum
    *
-   * @param {... *} args  A single matrix or or multiple scalar values
+   * @param {... *} args  A single matrix or multiple scalar values
    * @return {*} The sum of all values
    */
 
@@ -49271,7 +49817,7 @@ var createVariance = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODUL
   } = _ref;
   /**
    * Compute the variance of a matrix or a  list with values.
-   * In case of a (multi dimensional) array or matrix, the variance over all
+   * In case of a multidimensional array or matrix, the variance over all
    * elements will be calculated.
    *
    * Additionally, it is possible to compute the variance along the rows
@@ -49514,53 +50060,53 @@ var createFormat = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODULE_
    *    An object with formatting options. Available options:
    *    - `notation: string`
    *      Number notation. Choose from:
-   *      - 'fixed'
+   *      - `'fixed'`
    *        Always use regular number notation.
-   *        For example '123.40' and '14000000'
-   *      - 'exponential'
+   *        For example `'123.40'` and `'14000000'`
+   *      - `'exponential'`
    *        Always use exponential notation.
-   *        For example '1.234e+2' and '1.4e+7'
-   *      - 'engineering'
+   *        For example `'1.234e+2'` and `'1.4e+7'`
+   *      - `'engineering'`
    *        Always use engineering notation: always have exponential notation,
-   *        and select the exponent to be a multiple of 3.
-   *        For example '123.4e+0' and '14.0e+6'
-   *      - 'auto' (default)
+   *        and select the exponent to be a multiple of `3`.
+   *        For example `'123.4e+0'` and `'14.0e+6'`
+   *      - `'auto'` (default)
    *        Regular number notation for numbers having an absolute value between
    *        `lower` and `upper` bounds, and uses exponential notation elsewhere.
    *        Lower bound is included, upper bound is excluded.
-   *        For example '123.4' and '1.4e7'.
-   *      - 'bin', 'oct, or 'hex'
+   *        For example `'123.4'` and `'1.4e7'`.
+   *      - `'bin'`, `'oct'`, or `'hex'`
    *        Format the number using binary, octal, or hexadecimal notation.
-   *        For example '0b1101' and '0x10fe'.
+   *        For example `'0b1101'` and `'0x10fe'`.
    *    - `wordSize: number`
    *      The word size in bits to use for formatting in binary, octal, or
-   *      hexadecimal notation. To be used only with 'bin', 'oct', or 'hex'
-   *      values for 'notation' option. When this option is defined the value
+   *      hexadecimal notation. To be used only with `'bin'`, `'oct'`, or `'hex'`
+   *      values for `notation` option. When this option is defined the value
    *      is formatted as a signed twos complement integer of the given word
    *      size and the size suffix is appended to the output.
-   *      For example format(-1, {notation: 'hex', wordSize: 8}) === '0xffi8'.
+   *      For example `format(-1, {notation: 'hex', wordSize: 8}) === '0xffi8'`.
    *      Default value is undefined.
    *    - `precision: number`
    *      Limit the number of digits of the formatted value.
-   *      For regular numbers, must be a number between 0 and 16.
+   *      For regular numbers, must be a number between `0` and `16`.
    *      For bignumbers, the maximum depends on the configured precision,
    *      see function `config()`.
-   *      In case of notations 'exponential', 'engineering', and 'auto', `precision`
-   *      defines the total number of significant digits returned.
-   *      In case of notation 'fixed', `precision` defines the number of
+   *      In case of notations `'exponential'`, `'engineering'`, and `'auto'`,
+   *      `precision` defines the total number of significant digits returned.
+   *      In case of notation `'fixed'`, `precision` defines the number of
    *      significant digits after the decimal point.
    *      `precision` is undefined by default.
    *    - `lowerExp: number`
    *      Exponent determining the lower boundary for formatting a value with
-   *      an exponent when `notation='auto`. Default value is `-3`.
+   *      an exponent when `notation='auto'`. Default value is `-3`.
    *    - `upperExp: number`
    *      Exponent determining the upper boundary for formatting a value with
-   *      an exponent when `notation='auto`. Default value is `5`.
-   *    - `fraction: string`. Available values: 'ratio' (default) or 'decimal'.
-   *      For example `format(fraction(1, 3))` will output '1/3' when 'ratio' is
-   *      configured, and will output `0.(3)` when 'decimal' is configured.
+   *      an exponent when `notation='auto'`. Default value is `5`.
+   *    - `fraction: string`. Available values: `'ratio'` (default) or `'decimal'`.
+   *      For example `format(fraction(1, 3))` will output `'1/3'` when `'ratio'`
+   *      is configured, and will output `'0.(3)'` when `'decimal'` is configured.
    *    - `truncate: number`. Specifies the maximum allowed length of the
-   *      returned string. If it would have been longer, the excess characters
+   *      returned string. If it had been longer, the excess characters
    *      are deleted and replaced with `'...'`.
    * - `callback: function`
    *   A custom formatting function, invoked for all numeric elements in `value`,
@@ -57405,8 +57951,10 @@ var createSparseMatrixClass = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPOR
         _remove(k, j, this._values, this._index, this._ptr);
       }
     } else {
-      // insert value @ (i, j)
-      _insert(k, i, j, v, this._values, this._index, this._ptr);
+      if (!eq(v, zero)) {
+        // insert value @ (i, j)
+        _insert(k, i, j, v, this._values, this._index, this._ptr);
+      }
     }
 
     return this;
@@ -61157,8 +61705,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "createUnitClass": function() { return /* binding */ createUnitClass; }
 /* harmony export */ });
-/* harmony import */ var _babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var _babel_runtime_helpers_extends__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime/helpers/extends */ "./node_modules/@babel/runtime/helpers/esm/extends.js");
+/* harmony import */ var _babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+/* harmony import */ var _babel_runtime_helpers_extends__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime/helpers/extends */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/extends.js");
 /* harmony import */ var _utils_is_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/is.js */ "./node_modules/mathjs/lib/esm/utils/is.js");
 /* harmony import */ var _utils_factory_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/factory.js */ "./node_modules/mathjs/lib/esm/utils/factory.js");
 /* harmony import */ var _utils_function_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/function.js */ "./node_modules/mathjs/lib/esm/utils/function.js");
@@ -64060,56 +64608,56 @@ var createUnitClass = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODU
     K: {
       name: 'K',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.SHORT,
       value: 1,
       offset: 0
     },
     degC: {
       name: 'degC',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.SHORT,
       value: 1,
       offset: 273.15
     },
     degF: {
       name: 'degF',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.SHORT,
       value: 1 / 1.8,
       offset: 459.67
     },
     degR: {
       name: 'degR',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.SHORT,
       value: 1 / 1.8,
       offset: 0
     },
     kelvin: {
       name: 'kelvin',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.LONG,
       value: 1,
       offset: 0
     },
     celsius: {
       name: 'celsius',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.LONG,
       value: 1,
       offset: 273.15
     },
     fahrenheit: {
       name: 'fahrenheit',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.LONG,
       value: 1 / 1.8,
       offset: 459.67
     },
     rankine: {
       name: 'rankine',
       base: BASE_UNITS.TEMPERATURE,
-      prefixes: PREFIXES.NONE,
+      prefixes: PREFIXES.LONG,
       value: 1 / 1.8,
       offset: 0
     },
@@ -65002,16 +65550,11 @@ var createUnitClass = /* #__PURE__ */(0,_utils_factory_js__WEBPACK_IMPORTED_MODU
    *     base unit, the name of the newly create base unit. Otherwise, this property
    *     has no effect.
    *
-   * @param {Object} options   (optional) An object containing any of the following
-   * properties:
-   *   - override {boolean} Whether this unit should be allowed to override existing
-   *     units.
-   *
    * @return {Unit}
    */
 
 
-  Unit.createUnitSingle = function (name, obj, options) {
+  Unit.createUnitSingle = function (name, obj) {
     if (typeof obj === 'undefined' || obj === null) {
       obj = {};
     }
@@ -69884,8 +70427,143 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "version": function() { return /* binding */ version; }
 /* harmony export */ });
-var version = '11.2.1'; // Note: This file is automatically generated when building math.js.
+var version = '11.5.1'; // Note: This file is automatically generated when building math.js.
 // Changes made in this file will be overwritten.
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/defineProperty.js":
+/*!***************************************************************************************!*\
+  !*** ./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/defineProperty.js ***!
+  \***************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ _defineProperty; }
+/* harmony export */ });
+/* harmony import */ var _toPropertyKey_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./toPropertyKey.js */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/toPropertyKey.js");
+
+function _defineProperty(obj, key, value) {
+  key = (0,_toPropertyKey_js__WEBPACK_IMPORTED_MODULE_0__["default"])(key);
+
+  if (key in obj) {
+    Object.defineProperty(obj, key, {
+      value: value,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  } else {
+    obj[key] = value;
+  }
+
+  return obj;
+}
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/extends.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/extends.js ***!
+  \********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ _extends; }
+/* harmony export */ });
+function _extends() {
+  _extends = Object.assign ? Object.assign.bind() : function (target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var source = arguments[i];
+
+      for (var key in source) {
+        if (Object.prototype.hasOwnProperty.call(source, key)) {
+          target[key] = source[key];
+        }
+      }
+    }
+
+    return target;
+  };
+  return _extends.apply(this, arguments);
+}
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/toPrimitive.js":
+/*!************************************************************************************!*\
+  !*** ./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/toPrimitive.js ***!
+  \************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ _toPrimitive; }
+/* harmony export */ });
+/* harmony import */ var _typeof_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./typeof.js */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/typeof.js");
+
+function _toPrimitive(input, hint) {
+  if ((0,_typeof_js__WEBPACK_IMPORTED_MODULE_0__["default"])(input) !== "object" || input === null) return input;
+  var prim = input[Symbol.toPrimitive];
+
+  if (prim !== undefined) {
+    var res = prim.call(input, hint || "default");
+    if ((0,_typeof_js__WEBPACK_IMPORTED_MODULE_0__["default"])(res) !== "object") return res;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+
+  return (hint === "string" ? String : Number)(input);
+}
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/toPropertyKey.js":
+/*!**************************************************************************************!*\
+  !*** ./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/toPropertyKey.js ***!
+  \**************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ _toPropertyKey; }
+/* harmony export */ });
+/* harmony import */ var _typeof_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./typeof.js */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/typeof.js");
+/* harmony import */ var _toPrimitive_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./toPrimitive.js */ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/toPrimitive.js");
+
+
+function _toPropertyKey(arg) {
+  var key = (0,_toPrimitive_js__WEBPACK_IMPORTED_MODULE_1__["default"])(arg, "string");
+  return (0,_typeof_js__WEBPACK_IMPORTED_MODULE_0__["default"])(key) === "symbol" ? key : String(key);
+}
+
+/***/ }),
+
+/***/ "./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/typeof.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/mathjs/node_modules/@babel/runtime/helpers/esm/typeof.js ***!
+  \*******************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ _typeof; }
+/* harmony export */ });
+function _typeof(obj) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
+    return typeof obj;
+  } : function (obj) {
+    return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+  }, _typeof(obj);
+}
 
 /***/ }),
 
@@ -69901,7 +70579,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "Decimal": function() { return /* binding */ Decimal; }
 /* harmony export */ });
 /*!
- *  decimal.js v10.4.1
+ *  decimal.js v10.4.3
  *  An arbitrary-precision Decimal type for JavaScript.
  *  https://github.com/MikeMcl/decimal.js
  *  Copyright (c) 2022 Michael Mclaughlin <M8ch88l@gmail.com>
@@ -75169,8 +75847,11 @@ class TWER_SHAPES {
       this.map = new TWER_MAPBOX.mapboxgl.Map({
         container: 'js-twer-map',
         style: twer_ajax.current_style_map,
-        center: $mapLngLatField.value.trim() !== '' ? JSON.parse($mapLngLatField.value) : [-74.5, 40],
-        zoom: $mapZoomField.value.trim() !== '' ? JSON.parse($mapZoomField.value) : 9
+        center: $mapLngLatField.value.trim() !== '' ? JSON.parse($mapLngLatField.value) : [0.1, 0.1],
+        zoom: $mapZoomField.value.trim() !== '' ? JSON.parse($mapZoomField.value) : 0.00,
+        projection: {
+          name: twer_ajax.mapProjection
+        }
       });
       this.draw_bar_init();
       this.set_center_map();
@@ -75929,6 +76610,7 @@ class TWER_SHAPES {
   init_map_multiselect() {
     let scope = this;
     let defaultMapStyle = '';
+    let defaultMapProjection = '';
     $('.js-map-multiselect').select2({
       placeholder: 'No maps selected',
       width: '100%',
@@ -75941,23 +76623,35 @@ class TWER_SHAPES {
       $(this).append($element);
       $(this).trigger('change');
       let styleV = $('#map_id option:selected').toArray().map(item => {
-        return twer_ajax.maps[item.value];
+        return twer_ajax.maps[item.value].style;
+      });
+      let mapProjection = $('#map_id option:selected').toArray().map(item => {
+        return twer_ajax.maps[item.value].projection;
       });
 
       if (styleV.length <= 0) {
-        styleV = ['mapbox://styles/mapbox/streets-v11'];
+        styleV = ['mapbox://styles/mapbox/streets-v12'];
+      }
+
+      if (mapProjection.length <= 0) {
+        mapProjection = ['mercator'];
       } //console.log(styleV[0], styleV);
 
 
       defaultMapStyle = styleV[0];
       scope.map.setStyle(styleV[0]);
+      defaultMapProjection = mapProjection[0];
+      scope.map.setProjection(mapProjection[0]);
     }).on('change', function () {
       let styleV = $('#map_id option:selected').toArray().map(item => {
-        return twer_ajax.maps[item.value];
+        return twer_ajax.maps[item.value].style;
+      });
+      let mapProjection = $('#map_id option:selected').toArray().map(item => {
+        return twer_ajax.maps[item.value].projection;
       });
 
       if (styleV.length <= 0) {
-        styleV = ['mapbox://styles/mapbox/streets-v11'];
+        styleV = ['mapbox://styles/mapbox/streets-v12'];
         scope.map.setStyle(styleV[0]);
       }
 
@@ -75965,6 +76659,16 @@ class TWER_SHAPES {
         defaultMapStyle = styleV[0]; //console.log(scope.map);
 
         scope.map.setStyle(defaultMapStyle);
+      }
+
+      if (mapProjection.length <= 0) {
+        mapProjection = ['mercator'];
+        scope.map.setProjection(mapProjection[0]);
+      }
+
+      if (mapProjection.length > 0 && !mapProjection.includes(defaultMapProjection)) {
+        defaultMapProjection = mapProjection[0];
+        scope.map.setProjection(defaultMapProjection);
       }
     });
   }

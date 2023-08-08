@@ -86,14 +86,20 @@ const {
  */
 
 class TWER_CUSTOM_FIELDS {
+  elementCount(arr, element) {
+    return arr.filter(currentElement => currentElement == element).length;
+  }
   /**
    * Uploads constructor
    *
    * @param props
    */
+
+
   constructor(props) {
     // Init JQuery
     this.$ = $ = props;
+    const scope = this;
     $('.js-ui-slider-wrap').each((index, element) => {
       const $sortableList = $(element);
       $sortableList.sortable({
@@ -126,41 +132,69 @@ class TWER_CUSTOM_FIELDS {
         }
       }).disableSelection();
     });
-    $('input:checkbox').each(function () {
+    $('select, input:checkbox').each(function () {
       const readOnly = $(this).attr('readonly');
 
       if (readOnly === 'readonly') {
-        $(this).closest('.col-fixed').css({
+        $(this).closest('.col-simple, .col-fixed').css({
           pointerEvents: "none"
         });
+        $(this).closest('.col-simple, .col-fixed').addClass('penoneSelect');
       }
     });
     $(document).on('click', '.js-twer-ui-del-tr', function (e) {
       e.preventDefault();
-      const $sortableList = $(this).closest('.js-ui-slider-wrap');
+      const $removeButton = $(this);
+      const $sortableList = $removeButton.closest('.js-ui-slider-wrap');
       const $input = $sortableList.find('input.js-twer-custom-fields-list');
-      const $select = $sortableList.find('#treweler-custom-field-add');
+      const $select = $sortableList.find('.js-custom-fields-list');
       const ids = [];
-      const id = $(this).closest('.js-ui-slider-item').data('id');
-      const label = $(this).closest('.js-ui-slider-item').find('th label').text();
-      $select.append('<option value="' + id + '">' + label + '</option>');
-      $(this).closest('.js-ui-slider-item').remove();
+      const id = parseInt($removeButton.closest('.js-ui-slider-item').data('id'));
+      const label = $removeButton.closest('.js-ui-slider-item').find('th label').text();
+
+      if (0 === $select.find('option[value=' + id + ']').length && !isNaN(id)) {
+        $select.append(`<option value="${id}">${label}</option>`);
+      }
+
+      $removeButton.closest('.js-ui-slider-item').remove();
       $sortableList.children('.js-ui-slider-item').each(function (divIndex, div) {
         ids.push($(div).data('id'));
       });
       $input.val(ids.join(','));
+      const popupIds = $('#treweler-custom-fields-list').val().trim() !== '' ? $('#treweler-custom-fields-list').val().split(',').map(id => parseInt(id)) : [];
+      const locatorPreviewIds = $('#treweler-custom-fields-list-locator-preview').val().trim() !== '' ? $('#treweler-custom-fields-list-locator-preview').val().split(',').map(id => parseInt(id)) : [];
+      const locatorIds = $('#treweler-custom-fields-list-locator').val().trim() !== '' ? $('#treweler-custom-fields-list-locator').val().split(',').map(id => parseInt(id)) : [];
+      const allCustomFieldsIds = [...popupIds, ...locatorPreviewIds, ...locatorIds];
+      setTimeout(function () {
+        if ($removeButton.closest('.tab-pane').attr('id') !== 'twer-nav-custom-fields-wo-template' && scope.elementCount(allCustomFieldsIds, id) === 0) {
+          const $uniqueInput = $('#treweler-custom-fields-list-unique');
+          const $uniqueInputWrapper = $uniqueInput.closest('.js-ui-slider-wrap');
+          const $uniqueRow = $uniqueInputWrapper.find('.js-ui-slider-item[data-id="' + id + '"]');
+          $uniqueRow.find('.js-twer-ui-del-tr').trigger('click');
+        }
+      }, 500);
+      setTimeout(() => {
+        scope.toggleNotEditableFieldsNotice();
+      }, 600);
     });
     $(document).on('click', '.js-add-custom-field', function (e) {
       e.preventDefault();
-      const $select = $('#treweler-custom-field-add');
+      const $addButton = $(this);
+      const $sortableWrap = $addButton.closest('.js-ui-slider-wrap');
+      const $select = $sortableWrap.find('.js-custom-fields-list');
       const selectedId = $select.val();
 
       if ('none' !== selectedId) {
-        const $row = $('.js-hidden-item[data-id="' + selectedId + '"]').clone();
+        const $row = $sortableWrap.find('.js-hidden-item[data-id="' + selectedId + '"]').clone();
         const ids = [];
+        $row.find('select.js-field-multiselect').select2({
+          placeholder: 'No values selected',
+          width: '100%',
+          minimumResultsForSearch: -1
+        });
         $row.toggleClass('d-none js-ui-slider-item');
         $row.removeClass('js-hidden-item');
-        $row.find('input:not(:checkbox):not(.js-twer-lock-status)').each(function () {
+        $row.find('textarea:not(.select2-search__field), input:not(:checkbox):not(.js-twer-lock-status)').each(function () {
           const $input = $(this);
           $input.prop('disabled', false);
           $input.prop('readonly', true);
@@ -174,8 +208,7 @@ class TWER_CUSTOM_FIELDS {
           $input.val('close');
           $input.attr('value', 'close');
         });
-        $row.find('.js-twer-lock').removeClass('twer-lock--open'); //$row.find('input:checkbox').prop( "checked", false );
-
+        $row.find('.js-twer-lock').removeClass('twer-lock--open');
         $row.find('input:checkbox').each(function () {
           const $input = $(this);
           $input.prop('disabled', false);
@@ -185,7 +218,25 @@ class TWER_CUSTOM_FIELDS {
             pointerEvents: "none"
           });
         });
-        $row.insertBefore('.js-hidden-item:first');
+        $row.find('select').each(function () {
+          const $input = $(this);
+          $input.prop('disabled', false);
+          $input.prop('readonly', true);
+          let defaultValue = $input.data('default');
+
+          if (defaultValue === '') {
+            defaultValue = null;
+          } else {
+            defaultValue = typeof defaultValue === 'string' ? JSON.parse(defaultValue) : defaultValue;
+          }
+
+          $input.val(defaultValue).trigger('change');
+          $input.closest('.col-simple').css({
+            pointerEvents: "none"
+          });
+          $input.closest('.col-simple').addClass('penoneSelect');
+        });
+        $row.insertBefore($sortableWrap.find('.js-hidden-item:first'));
         $select.find('option:selected').remove();
         const $sortableList = $(this).closest('.js-ui-slider-wrap');
         const $input = $sortableList.find('input.js-twer-custom-fields-list');
@@ -195,7 +246,20 @@ class TWER_CUSTOM_FIELDS {
           ids.push($(div).data('id'));
         });
         $input.val(ids.join(','));
+        setTimeout(function () {
+          if ($addButton.closest('.tab-pane').attr('id') !== 'twer-nav-custom-fields-wo-template') {
+            const $uniqueInput = $('#treweler-custom-fields-list-unique');
+            const $uniqueInputWrapper = $uniqueInput.closest('.js-ui-slider-wrap');
+            console.log(selectedId);
+            $uniqueInputWrapper.find('.js-custom-fields-list').val(selectedId);
+            $uniqueInputWrapper.find('.js-add-custom-field').trigger('click');
+          }
+        }, 500);
       }
+
+      setTimeout(() => {
+        scope.toggleNotEditableFieldsNotice();
+      }, 700);
     });
     $(document).on('click', '.js-twer-lock', function (e) {
       e.preventDefault();
@@ -211,7 +275,7 @@ class TWER_CUSTOM_FIELDS {
       }
 
       if ('open' === lockStatus) {
-        const $input = $field.find('input:not(.js-twer-lock-status):not(:checkbox)');
+        const $input = $field.find('textarea:not(.select2-search__field), input:not(.js-twer-lock-status):not(:checkbox)');
         $input.prop('readonly', true);
         $input.data('current', $input.val());
         $input.val($input.data('default'));
@@ -227,10 +291,27 @@ class TWER_CUSTOM_FIELDS {
         $checkbox.closest('.col-fixed').css({
           pointerEvents: "none"
         });
+        const $select = $field.find('select');
+        $select.prop('disabled', false);
+        $select.prop('readonly', true);
+        $select.data('current', JSON.stringify($select.val()));
+        let defaultValue = $select.data('default');
+
+        if (defaultValue === '') {
+          defaultValue = null;
+        } else {
+          defaultValue = typeof defaultValue === 'string' ? JSON.parse(defaultValue) : defaultValue;
+        }
+
+        $select.val(defaultValue).trigger('change');
+        $select.closest('.col-simple').css({
+          pointerEvents: "none"
+        });
+        $select.closest('.col-simple').addClass('penoneSelect');
       }
 
       if ('close' === lockStatus) {
-        const $input = $field.find('input:not(.js-twer-lock-status):not(:checkbox)');
+        const $input = $field.find('textarea:not(.select2-search__field), input:not(.js-twer-lock-status):not(:checkbox)');
         $input.prop('readonly', false);
         $input.val($input.data('current'));
         $input.attr('value', $input.data('current'));
@@ -244,8 +325,41 @@ class TWER_CUSTOM_FIELDS {
         $checkbox.closest('.col-fixed').css({
           pointerEvents: "auto"
         });
+        const $select = $field.find('select');
+        $select.prop('disabled', false);
+        $select.prop('readonly', false);
+        let currentValue = $select.data('current');
+
+        if (currentValue === '') {
+          currentValue = null;
+        } else {
+          currentValue = typeof currentValue === 'string' ? JSON.parse(currentValue) : currentValue;
+        }
+
+        $select.val(currentValue).trigger('change');
+        $select.closest('.col-simple').css({
+          pointerEvents: "auto"
+        });
+        $select.closest('.col-simple').removeClass('penoneSelect');
       }
     });
+  }
+
+  toggleNotEditableFieldsNotice() {
+    const $notEditableCustomFieldsNotice = $('#js-twer-not-fields-message');
+
+    if ($notEditableCustomFieldsNotice.length > 0) {
+      const allTrLength = $notEditableCustomFieldsNotice.closest('.tab-pane').find('tr').length;
+      const allTrHiddenLength = $notEditableCustomFieldsNotice.closest('.tab-pane').find('tr.d-none').length;
+      const allTrHiddenHardLength = $notEditableCustomFieldsNotice.closest('.tab-pane').find('tr.d-none-hard:not(.d-none)').length;
+      const allTrHide = allTrHiddenLength + allTrHiddenHardLength;
+
+      if (allTrLength === allTrHide) {
+        $notEditableCustomFieldsNotice.removeClass('d-none');
+      } else {
+        $notEditableCustomFieldsNotice.addClass('d-none');
+      }
+    }
   }
 
 }
@@ -538,8 +652,7 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
     } //console.log(currentMarkerId, showIcon.id);
 
 
-    if (currentMarkerId !== showIcon.id) continue; //console.log(pickerIds);
-
+    if (currentMarkerId !== showIcon.id) continue;
     const icon = document.getElementById(pickerIds[i]).value;
     const color = document.getElementById(colorsIds[i]).value;
     const size = Number.isNaN(parseFloat(document.getElementById(sizeIds[i]).value)) ? 15 : parseFloat(document.getElementById(sizeIds[i]).value);
@@ -572,8 +685,26 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
   }
 };
 
+function toggleNotEditableFieldsNotice() {
+  const $notEditableCustomFieldsNotice = $('#js-twer-not-fields-message');
+
+  if ($notEditableCustomFieldsNotice.length > 0) {
+    const allTrLength = $notEditableCustomFieldsNotice.closest('.tab-pane').find('tr').length;
+    const allTrHiddenLength = $notEditableCustomFieldsNotice.closest('.tab-pane').find('tr.d-none').length;
+    const allTrHiddenHardLength = $notEditableCustomFieldsNotice.closest('.tab-pane').find('tr.d-none-hard:not(.d-none)').length;
+    const allTrHide = allTrHiddenLength + allTrHiddenHardLength;
+
+    if (allTrLength === allTrHide) {
+      $notEditableCustomFieldsNotice.removeClass('d-none');
+    } else {
+      $notEditableCustomFieldsNotice.addClass('d-none');
+    }
+  }
+}
+
 (function ($) {
   $(function () {
+    toggleNotEditableFieldsNotice();
     const markerStyle = $('#marker_style');
     const markerStyleVal = markerStyle.val();
     const colorPicker = $('.color-picker');
@@ -630,8 +761,9 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
       if (tp.length !== 0) {
         let lat = $('#latitude').val().trim() !== '' && $('#latitude').val() !== 0 ? $('#latitude').val().trim() : 0.1,
             lng = $('#longitude').val().trim() !== '' && $('#longitude').val() !== 0 ? $('#longitude').val().trim() : 0.1,
-            zoom = $('#setZoom').val().trim() !== '' ? $('#setZoom').val() : 0,
+            zoom = $('#setZoom').val().trim() !== '' ? $('#setZoom').val() : 0.00,
             map_style = $('#map_id option:selected').toArray().map(item => item.dataset.map_style),
+            mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection),
             color = $('#markerColor').val(),
             halo_opacity = Number.isNaN(parseFloat($('#treweler-marker-halo-opacity').val())) ? 0.5 : parseFloat($('#treweler-marker-halo-opacity').val()),
             halo_color = hex2rgba($('#marker_halo_color').val(), halo_opacity),
@@ -653,9 +785,20 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
             markerHeightTriangle = Number.isNaN(parseFloat($('#treweler-marker-height-triangle').val())) ? 10 : parseFloat($('#treweler-marker-height-triangle').val());
 
         if (map_style.length <= 0) {
-          map_style = ['mapbox://styles/mapbox/streets-v11'];
-        } //console.log(map_style);
+          map_style = ['mapbox://styles/mapbox/streets-v12'];
+        }
 
+        if (mapProjection.length <= 0) {
+          mapProjection = ['mercator'];
+        }
+
+        if (lng === '0') {
+          lng = 0.1;
+        }
+
+        if (lat === '0') {
+          lat = 0.1;
+        }
 
         TWER_MAPBOX.mapboxgl.accessToken = tp;
         map = new TWER_MAPBOX.mapboxgl.Map({
@@ -664,7 +807,10 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
           center: [lng, lat],
           zoom: zoom,
           minZoom: 0,
-          maxZoom: 24
+          maxZoom: 24,
+          projection: {
+            name: mapProjection[0]
+          }
         });
         /**
          * Mapbox Geocoder
@@ -902,35 +1048,52 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
        */
 
       let defaultMapStyle = '';
-      $(".js-twer-select-2").on("select2:select.bsnselect", function (evt) {
+      let defaultMapProjection = '';
+      $('.js-twer-select-2').on('select2:select.bsnselect', function (evt) {
         var element = evt.params.data.element;
         var $element = $(element);
         $element.detach();
         $(this).append($element);
-        $(this).trigger("change");
+        $(this).trigger('change');
         let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
+        let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
 
         if (styleV.length <= 0) {
-          styleV = ['mapbox://styles/mapbox/streets-v11'];
-        } //console.log(styleV[0], styleV);
+          styleV = ['mapbox://styles/mapbox/streets-v12'];
+        }
 
+        if (mapProjection.length <= 0) {
+          mapProjection = ['mercator'];
+        }
 
         defaultMapStyle = styleV[0];
         map.setStyle(styleV[0]);
+        defaultMapProjection = mapProjection[0];
+        map.setProjection(mapProjection[0]);
       });
-      $(".js-twer-select-2").on('change', function () {
+      $('.js-twer-select-2').on('change', function () {
         let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
+        let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
 
         if (styleV.length <= 0) {
-          styleV = ['mapbox://styles/mapbox/streets-v11'];
+          styleV = ['mapbox://styles/mapbox/streets-v12'];
           map.setStyle(styleV[0]);
         }
 
         if (styleV.length > 0 && !styleV.includes(defaultMapStyle)) {
           defaultMapStyle = styleV[0];
           map.setStyle(defaultMapStyle);
-        } //console.log(styleV);
+        }
 
+        if (mapProjection.length <= 0) {
+          mapProjection = ['mercator'];
+          map.setProjection(mapProjection[0]);
+        }
+
+        if (mapProjection.length > 0 && !mapProjection.includes(defaultMapProjection)) {
+          defaultMapProjection = mapProjection[0];
+          map.setProjection(defaultMapProjection);
+        }
       });
       /**
        * Change marker on change of style
@@ -2062,15 +2225,19 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
       let event = 'none' === id ? 'reset' : 'set';
       const $defaultLocks = $('.js-twer-defaults');
       const $cf_wrap = $('.js-ui-slider-wrap');
+      const $customFieldsTabs = $('.js-custom-fields-tabs'); // marker has template
 
       if ('none' !== id) {
+        $customFieldsTabs.addClass('d-none');
+        $('#twer-nav-custom-fields-wo-template-tab').tab('show');
+        document.getElementById('twer-nav-template-tab').classList.add('nav-link--has-icon');
         const templateData = templates[id];
         $defaultLocks.removeClass('d-none');
         $defaultLocks.find('input').val('close');
         $defaultLocks.find('input').attr('value', 'close');
         $defaultLocks.find('a').removeClass('twer-lock--open');
-        $cf_wrap.find('#treweler-custom-field-add').closest('tr').addClass('d-none');
-        $cf_wrap.find('.js-twer-ui-del-tr, .js-twer-ui-sort-tr').addClass('d-none');
+        $cf_wrap.find('.js-custom-fields-list').closest('tr').addClass('d-none');
+        $cf_wrap.find('.js-twer-ui-del-tr, .js-twer-ui-sort-tr, .js-twer-ui-disable-tr').addClass('d-none');
         $cf_wrap.find('.twer-defaults').css('right', 0);
 
         for (const property in templateData) {
@@ -2082,36 +2249,39 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
               template_apply('#treweler-picker', 'checkbox', value, event);
               break;
 
+            case 'custom_field_show_locator':
+              template_apply('#treweler-custom-field-show-locator', 'checkbox', value, event);
+              break;
+
+            case 'custom_field_show_locator_preview':
+              template_apply('#treweler-custom-field-show-locator-preview', 'checkbox', value, event);
+              break;
+
             case 'custom_field_show':
               template_apply('#treweler-custom-field-show', 'checkbox', value, event);
               break;
 
-            case 'custom_fields_font':
-              template_apply('[name="_treweler_custom_field_size"]', 'number', value.size, event);
-              template_apply('[name="_treweler_custom_field_weight"]', 'select', value.weight, event);
-              break;
+            case 'uniqueTemplateCustomFieldsIds':
+              const $wrapper1 = $('#treweler-custom-fields-list-unique').closest('.js-ui-slider-wrap');
+              const inputVal = $('#treweler-custom-fields-list-unique').val();
 
-            case 'custom_fields_list':
-              //template_apply('#treweler-custom-fields-list', 'text', value, event);
-              const inputVal = $('#treweler-custom-fields-list').val();
-
-              if (!hasAttr($('#treweler-custom-fields-list'))) {
-                $('#treweler-custom-fields-list').attr('data-current', inputVal);
+              if (!hasAttr($('#treweler-custom-fields-list-unique'))) {
+                $('#treweler-custom-fields-list-unique').attr('data-current', inputVal);
               }
 
-              $('#treweler-custom-fields-list').attr('data-readonly', 'true');
-              $('.js-twer-ui-del-tr').trigger('click');
+              $('#treweler-custom-fields-list-unique').attr('data-readonly', 'true');
+              $wrapper1.find('.js-twer-ui-del-tr').trigger('click');
 
-              if (value) {
-                let listFields = value.split(',');
+              if (value.length > 0) {
+                let listFields = typeof value === 'string' ? value.split(',') : value;
 
                 for (let i = 0; i < listFields.length; i++) {
-                  $('#treweler-custom-field-add').val(listFields[i]);
-                  $('.js-add-custom-field').trigger('click');
+                  $wrapper1.find('.js-custom-fields-list').val(listFields[i]);
+                  $wrapper1.find('.js-add-custom-field').trigger('click');
                 }
               }
 
-              $('.js-ui-slider-item').each(function () {
+              $wrapper1.find('.js-ui-slider-item').each(function () {
                 const $lockIU = $(this).find('.js-twer-lock');
 
                 if ($lockIU.hasClass('twer-lock--open')) {
@@ -2193,18 +2363,31 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
               template_apply('#treweler-marker-enable-center-on-click', 'checkbox', value, event);
               break;
 
+            case 'marker_hide_in_locator':
+              template_apply('#treweler-marker-hide-in-locator', 'checkbox', value, event);
+              break;
+
+            case 'marker_ignore_filters':
+              template_apply('#treweler-marker-ignore-filters', 'checkbox', value, event);
+              break;
+
+            case 'marker_ignore_radius_filter':
+              template_apply('#treweler-marker-ignore-radius-filter', 'checkbox', value, event);
+              break;
+
+            case 'marker_open_link_by_click':
+              template_apply('#treweler-marker-open-link-by-click', 'checkbox', value, event);
+              break;
+
+            case 'marker_click_offset':
+              template_apply('#treweler-marker-click-offset-top', 'number', value.top, event);
+              template_apply('#treweler-marker-click-offset-bottom', 'number', value.bottom, event);
+              template_apply('#treweler-marker-click-offset-left', 'number', value.left, event);
+              template_apply('#treweler-marker-click-offset-right', 'number', value.right, event);
+              break;
+
             case 'marker_icon_size':
               template_apply('#marker_icon_size', 'text', value, event);
-              break;
-
-            case 'popup_content_align':
-              template_apply('#treweler-popup-content-align', 'select', value, event);
-              break;
-
-            case 'popup_description':
-              template_apply('[name="_treweler_popup_description"]', 'text', value.text, event);
-              template_apply('[name="_treweler_popup_description_size"]', 'number', value.size, event);
-              template_apply('[name="_treweler_popup_description_font_weight"]', 'select', value.weight, event);
               break;
 
             case 'popup_gallery':
@@ -2223,15 +2406,19 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
               template_apply('#treweler-popup-image-width', 'number', value, event);
               break;
 
-            case 'popup_heading':
-              template_apply('[name="_treweler_popup_heading"]', 'text', value.text, event);
-              template_apply('[name="_treweler_popup_heading_size"]', 'number', value.size, event);
-              template_apply('[name="_treweler_popup_heading_font_weight"]', 'select', value.weight, event);
-              break;
-
             case 'popup_open_on':
               template_apply('#treweler-popup-open-group-open-on', 'select', value.action, event);
               template_apply('#treweler-popup-open-group-open-default', 'checkbox', value.default, event);
+              break;
+
+            case 'popup_close_button':
+              template_apply('#treweler-popup-close-button-style', 'select', value.style, event);
+              template_apply('#treweler-popup-close-button-show', 'checkbox', value.show, event);
+              break;
+
+            case 'marker_link':
+              template_apply('#treweler-marker-link-url', 'text', value.url, event);
+              template_apply('#treweler-marker-link-target', 'checkbox', value.target, event);
               break;
 
             case 'popup_show':
@@ -2262,12 +2449,6 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
 
             case 'popup_style':
               template_apply('#treweler-popup-style', 'select', value, event);
-              break;
-
-            case 'popup_subheading':
-              template_apply('[name="_treweler_popup_subheading"]', 'text', value.text, event);
-              template_apply('[name="_treweler_popup_subheading_size"]', 'number', value.size, event);
-              template_apply('[name="_treweler_popup_subheading_font_weight"]', 'select', value.weight, event);
               break;
 
             case 'balloon':
@@ -2310,13 +2491,6 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
 
             case 'point_halo_color':
               template_apply('#marker_halo_color', 'colorpicker', value, event);
-              break;
-
-            case 'popup_button':
-              template_apply('#treweler-popup-button-text', 'text', value.text, event);
-              template_apply('#treweler-popup-button-url', 'url', value.url, event);
-              template_apply('[name="_treweler_popup_button[color]"]', 'colorpicker', value.color, event);
-              template_apply('#treweler-popup-button-target', 'checkbox', value.target, event);
               break;
 
             case 'label_padding':
@@ -2363,21 +2537,17 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
           $('#treweler-picker-dot, #treweler-picker, #marker_style, #treweler-popup-image-position, #treweler-popup-open-group-open-on').trigger('change');
         }
       } else {
+        $customFieldsTabs.removeClass('d-none');
+        $('#twer-nav-custom-fields-wo-template-tab').tab('show');
+        document.getElementById('twer-nav-template-tab').classList.remove('nav-link--has-icon');
         $defaultLocks.addClass('d-none');
         $defaultLocks.find('input').val('open');
         $defaultLocks.find('input').attr('value', 'open');
         $defaultLocks.find('a').removeClass('twer-lock--close');
-        $cf_wrap.find('#treweler-custom-field-add').closest('tr').removeClass('d-none');
-        $cf_wrap.find('.js-twer-ui-del-tr, .js-twer-ui-sort-tr').removeClass('d-none');
-        $cf_wrap.find('.twer-defaults').css('right', '56px');
-        $('.js-twer-ui-del-tr').trigger('click'); //$('.js-ui-slider-item').each(function(){
-        //  const $lockIU = $(this).find('.js-twer-lock');
-        //
-        //  if($lockIU.hasClass('twer-lock--open')) {
-        //    $lockIU.trigger('click');
-        //  }
-        //})
-
+        $cf_wrap.find('.js-custom-fields-list').closest('tr').removeClass('d-none');
+        $cf_wrap.find('.js-twer-ui-del-tr, .js-twer-ui-sort-tr, .js-twer-ui-disable-tr').removeClass('d-none');
+        $cf_wrap.find('.twer-defaults').css('right', '80px');
+        $('.js-twer-ui-del-tr').trigger('click');
         $('[data-readonly]').each(function () {
           const $element = $(this);
           $element.removeAttr('data-readonly');
@@ -2409,8 +2579,8 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
                 let listFields = $element.val().split(',');
 
                 for (let i = 0; i < listFields.length; i++) {
-                  $('#treweler-custom-field-add').val(listFields[i]);
-                  $('.js-add-custom-field').trigger('click');
+                  $element.closest('.js-ui-slider-wrap').find('.js-custom-fields-list').val(listFields[i]);
+                  $element.closest('.js-ui-slider-wrap').find('.js-add-custom-field').trigger('click');
                 }
               }
             }
@@ -2474,6 +2644,10 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
           $('#marker_style').trigger('change');
         }, 500);
       }
+
+      setTimeout(() => {
+        toggleNotEditableFieldsNotice();
+      }, 600);
     });
   });
 })(jQuery);
@@ -2523,6 +2697,10 @@ const pickerMapApply = (toggleElementIds, pickerIds, colorsIds, sizeIds) => {
     };
 
     toggleElements();
+
+    document.getElementById('treweler-marker-open-link-by-click').onchange = function () {
+      toggleElements();
+    };
 
     document.getElementById('marker_style').onchange = function () {
       toggleElements();

@@ -140,7 +140,7 @@ class TWER_Admin_List_Table_Marker extends TWER_Admin_List_Table {
 
         $edit_links[] = '<a href="' . esc_url( get_edit_post_link( $id ) ) . '" title="' . get_the_title( $id ) . '">' . get_the_title( $id ) . '</a>';
       }
-      printf('%s', implode( ', ', $edit_links )) ;
+      echo implode( ', ', $edit_links );
     } else {
       if ( $marker_map_id !== '' && 'publish' === get_post_status( $marker_map_id ) ) {
         edit_post_link( get_the_title( $marker_map_id ), '', '', $marker_map_id );

@@ -139,7 +139,7 @@ class TWER_Admin_List_Table_Route extends TWER_Admin_List_Table {
         }
         $edit_links[] = '<a href="' . esc_url( get_edit_post_link( $id ) ) . '" title="' . get_the_title( $id ) . '">' . get_the_title( $id ) . '</a>';
       }
-      printf('%s', implode( ', ', $edit_links )) ;
+      echo implode( ', ', $edit_links );
     } else {
       if ( $route_map_id !== '' && 'publish' === get_post_status( $route_map_id ) ) {
         edit_post_link( get_the_title( $route_map_id ), '', '', $route_map_id );
