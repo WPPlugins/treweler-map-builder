@@ -67,6 +67,8 @@ class TWER_Shortcodes {
 	 * @return string
 	 */
 	public static function treweler( $atts ) {
+		global $post;
+
 
 		// Get all shortcode params
 		$atts = wp_parse_args( $atts, [
@@ -78,23 +80,19 @@ class TWER_Shortcodes {
 			'width'      => '',
       'lat' => '',
       'lon' => '',
-      'zoom' => ''
+      'zoom' => '',
+			'root-id' => $post->ID ?? 0,
 		] );
 
-		// Generate iframe map URL
-		$map_page = add_query_arg( array(
-			'tw'              => 'iframe',
-			'twer-index'      => $atts['index'],
-			'twer-map-id'     => $atts['map-id'],
-			'twer-height'     => $atts['height'],
-			'twer-type'       => $atts['type'],
-			'twer-scrollzoom' => $atts['scrollzoom'],
-			'twer-width'      => $atts['width'],
-      'twer-lat' => $atts['lat'],
-      'twer-lon' => $atts['lon'],
-      'twer-zoom' => $atts['zoom']
-		), get_permalink( $atts['map-id'] ) );
+		$prefix = 'twer-';
 
+		$newArray = [];
+		foreach ($atts as $key => $value) {
+			$newKey = $prefix . $key;
+			$newArray[$newKey] = $value;
+		}
+
+		$newArray['tw'] = 'iframe';
 
 		$style = [];
 		$class = [ 'twer-map-wrapper' ];
@@ -111,7 +109,7 @@ class TWER_Shortcodes {
 		if ( $atts['map-id'] ) {
 			$html .= '<div class="' . implode( ' ' ,$class) . '" >';
 			$html .= '<div class="twer-iframe-embed" style="' . implode( $style ) . '">';
-			$html .= '<iframe loading="lazy" class="twer-iframe" src="' . esc_url( $map_page ) . '"  frameborder="0" title="' . esc_attr__( 'Treweler Map',
+			$html .= '<iframe loading="lazy" class="twer-iframe" src="' . esc_url( add_query_arg( $newArray, get_permalink( $newArray['twer-map-id'] ) ) ) . '"  frameborder="0" title="' . esc_attr__( 'Treweler Map',
 					'treweler' ) . '"></iframe>';
 			$html .= '</div></div>';
 		}

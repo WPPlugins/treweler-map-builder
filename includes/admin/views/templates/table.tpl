@@ -8,16 +8,17 @@
                 {else}
                     {if isset($field.label)}
                         <th class="{$settings.table_th_class} {$field.labelThClass}">
-                            <div class="twer-cell__label">
-                            {if 'group'=== $field.type}
-                                {$field.label}
-                            {else}
-                                <label for="{$field.id}">{$field.label}</label>
+                            {if !empty($field.label)}
+                                <div class="twer-cell__label">
+                                {if 'group'=== $field.type}
+                                    {$field.label}
+                                {else}
+                                    <label for="{$field.id}">{$field.label}</label>
+                                {/if}
+
+                                    {if $field.labelThDescription}<div class="twer-cell__description">{$field.labelThDescription}</div>{/if}
+                                </div>
                             {/if}
-
-                                {if $field.labelThDescription}<div class="twer-cell__description">{$field.labelThDescription}</div>{/if}
-                            </div>
-
                         </th>
                     {/if}
                     <td class="{$settings.table_td_class}">

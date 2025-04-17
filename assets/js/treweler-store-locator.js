@@ -31783,6 +31783,81 @@ class TWER_STORE_LOCATOR {
     } else {
       $('.js-twer-store-locator').closest('div[class^="mapboxgl-ctrl-"]').css('width', 'auto');
     }
+
+    if (this.isExtendedStoreLocatorEnabled()) {
+      if (window.matchMedia('(max-width: 650px)').matches) {
+        document.getElementById('js-twer-store-locator-panel-btn-open').classList.remove('d-none');
+        this.extendedStoreLocatorPanel.classList.remove('open');
+        this.extendedStoreLocatorPanel.classList.add('close');
+      } else {
+        if (this.mapProperties.storeLocatorSidebarClose) {
+          document.getElementById('js-twer-store-locator-panel-btn-open').classList.remove('d-none');
+          this.extendedStoreLocatorPanel.classList.remove('open');
+          this.extendedStoreLocatorPanel.classList.add('close');
+        } else {
+          document.getElementById('js-twer-store-locator-panel-btn-open').classList.add('d-none');
+          this.extendedStoreLocatorPanel.classList.remove('close');
+          this.extendedStoreLocatorPanel.classList.add('open');
+        }
+      }
+    }
+  }
+
+  storeLocatorControls() {
+    const scope = this;
+    return {
+      onAdd(map) {
+        this._map = map;
+
+        let _this = this;
+
+        this.toggleStoreLocatorSidebar = document.createElement("button");
+        this.toggleStoreLocatorSidebar.className = `twer-store-locator-panel-btn-open-control d-none`;
+        this.toggleStoreLocatorSidebar.id = "js-twer-store-locator-panel-btn-open";
+        this.toggleStoreLocatorSidebar.type = "button";
+        this._container = document.createElement("div");
+        this._container.className = 'mapboxgl-ctrl-group mapboxgl-ctrl mapboxgl-ctrl--treweler';
+
+        this._container.appendChild(this.toggleStoreLocatorSidebar);
+
+        return this._container;
+      },
+
+      onRemove() {
+        this._container.parentNode.removeChild(this._container);
+
+        this._map = undefined;
+      }
+
+    };
+  }
+
+  startTouch(e) {
+    this.initialX = e.touches[0].clientX;
+    this.initialY = e.touches[0].clientY;
+  }
+
+  moveTouch(e) {
+    if (this.initialX === null || this.initialY === null) {
+      return;
+    }
+
+    const currentX = e.touches[0].clientX;
+    const currentY = e.touches[0].clientY;
+    const diffX = this.initialX - currentX;
+    const diffY = this.initialY - currentY;
+
+    if (Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 0 && this.mapProperties.storeLocatorSidebarPosition === 'left') {
+        this.closeSidebar();
+      } else if (diffX < 0 && this.mapProperties.storeLocatorSidebarPosition === 'right') {
+        this.closeSidebar();
+      }
+    } else {// Detecting vertical swipe, if you need it
+    }
+
+    this.initialX = null;
+    this.initialY = null; // e.preventDefault();
   }
 
   constructor(props) {
@@ -31818,6 +31893,20 @@ class TWER_STORE_LOCATOR {
 
     this.mapProperties = props;
 
+    if (this.isExtendedStoreLocatorEnabled()) {
+      if (props.storeLocatorSidebarOpenButtonPosition === 'top') {
+        TWER.map.addControl(this.storeLocatorControls(), `top-${props.storeLocatorSidebarPosition}`);
+      }
+
+      this.initExtendedStoreLocatorElements();
+      this.initExtendedStoreLocatorPanelHandlers();
+      this.initialX = null;
+      this.initialY = null; // Event listeners
+
+      this.extendedStoreLocatorPanel.addEventListener("touchstart", this.startTouch.bind(this), false);
+      this.extendedStoreLocatorPanel.addEventListener("touchmove", this.moveTouch.bind(this), false);
+    }
+
     if (props.allowStoreLocator) {
       this.radius = props.storeLocatorRadiusDefault === 'unlim' ? props.storeLocatorRadiusDefault.toString() : parseInt(props.storeLocatorRadiusDefault);
       this.radiusDistance = props.storeLocatorRadiusDistance;
@@ -31849,11 +31938,11 @@ class TWER_STORE_LOCATOR {
 
 
           TWER.storeLocator = new (_modules_twer_store_locator_control__WEBPACK_IMPORTED_MODULE_1___default())({
-            accessToken: TWER_MAPBOX.mapboxgl.accessToken,
+            accessToken: mapboxgl.accessToken,
             zoom: 14,
             flyTo: true,
             placeholder: props.storeLocatorSearchPlaceholder,
-            mapboxgl: TWER_MAPBOX.mapboxgl,
+            mapboxgl: mapboxgl,
             marker: false,
             positionOptions: {
               enableHighAccuracy: true
@@ -32271,7 +32360,7 @@ class TWER_STORE_LOCATOR {
                         const desc = props === null || props === void 0 ? void 0 : props.description;
                         props.showPopup = false;
                         const markerElement = TWER.createNewMarker(props, coords, desc);
-                        TWER.markersDataDump[removedIndexesMarkers[i]].element = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
+                        TWER.markersDataDump[removedIndexesMarkers[i]].element = new mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
 
                         TWER.__afterCreateNewMarker(markerElement, props);
                       }
@@ -32423,8 +32512,6 @@ class TWER_STORE_LOCATOR {
 
   initExtendedStoreLocator() {
     if (this.isExtendedStoreLocatorEnabled()) {
-      this.initExtendedStoreLocatorElements();
-      this.initExtendedStoreLocatorPanelHandlers();
       this.addExtendedLocatorCards();
       this.initExtendedStoreLocatorDetailsCardsHandlers();
       this.initExtendedStoreLocatorCardsHandlers();
@@ -32461,19 +32548,41 @@ class TWER_STORE_LOCATOR {
     this.customFieldCategory = document.getElementById('js-twer-custom-field-category').content;
   }
 
+  closeSidebar() {
+    this.extendedStoreLocatorPanel.classList.add('close');
+    this.extendedStoreLocatorPanel.classList.remove('open');
+    this.buttonOpenStoreLocatorPanel.classList.remove('d-none');
+    TWER.map.resize();
+  }
+
   initExtendedStoreLocatorPanelHandlers() {
     this.buttonCloseStoreLocatorPanel.addEventListener('click', event => {
       event.preventDefault();
-      this.extendedStoreLocatorPanel.classList.add('close');
-      this.extendedStoreLocatorPanel.classList.remove('open');
-      TWER.map.resize();
+      this.closeSidebar();
     });
     this.buttonOpenStoreLocatorPanel.addEventListener('click', event => {
       event.preventDefault();
       this.extendedStoreLocatorPanel.classList.add('open');
       this.extendedStoreLocatorPanel.classList.remove('close');
       TWER.map.resize();
+      event.target.classList.add('d-none');
     });
+
+    if (window.matchMedia('(max-width: 650px)').matches) {
+      document.getElementById('js-twer-store-locator-panel-btn-open').classList.remove('d-none');
+      this.extendedStoreLocatorPanel.classList.remove('open');
+      this.extendedStoreLocatorPanel.classList.add('close');
+    } else {
+      if (this.mapProperties.storeLocatorSidebarClose) {
+        document.getElementById('js-twer-store-locator-panel-btn-open').classList.remove('d-none');
+        this.extendedStoreLocatorPanel.classList.remove('open');
+        this.extendedStoreLocatorPanel.classList.add('close');
+      } else {
+        document.getElementById('js-twer-store-locator-panel-btn-open').classList.add('d-none');
+        this.extendedStoreLocatorPanel.classList.remove('close');
+        this.extendedStoreLocatorPanel.classList.add('open');
+      }
+    }
   }
 
   spatialJoin(sourceGeoJSON, filterFeature) {
@@ -33651,7 +33760,7 @@ class TWER_STORE_LOCATOR {
 
   addMarker(props, coords) {
     const markerElement = this.createNewMarker(props, coords, '');
-    TWER.markerLocation = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
+    TWER.markerLocation = new mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
   }
 
   removeMarker() {

@@ -16,12 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TWER_Admin {
 
-  private $options = [];
-
   /**
    * Constructor.
    */
   public function __construct() {
+
+
     add_action( 'init', [ $this, 'includes' ] );
     add_action( 'admin_init', [ $this, 'register_settings' ] );
 
@@ -29,10 +29,8 @@ class TWER_Admin {
     add_action( 'wp_ajax_treweler_get_admin_token', [ $this, 'get_admin_token' ] );
     add_action( 'wp_ajax_treweler_add_colorpicker_custom_color', [ $this, 'add_colorpicker_custom_color' ] );
 
-    add_action( 'admin_init', [ $this, 'remove_revisions' ] );
 
 
-    add_action( 'parent_file', [ $this, 'menu_highlight' ] );
     add_action( 'admin_menu', [ $this, 'admin_menu' ], 9 );
     add_action( 'admin_menu', [ $this, 'settings_menu' ], 50 );
     add_action( 'admin_menu', [ $this, 'menu_order_count' ], 60 );
@@ -59,7 +57,7 @@ class TWER_Admin {
       $pluginClasses[] = 'treweler-is-free-page';
     }
 
-    $classes .= implode( ' ', $pluginClasses );
+    $classes .= ' ' . implode( ' ', $pluginClasses );
 
     return $classes;
   }
@@ -73,22 +71,7 @@ class TWER_Admin {
     include_once dirname( __FILE__ ) . '/class-twer-admin-assets.php';
   }
 
-  /**
-   * Highlights the correct top level admin menu item for post type add screens.
-   */
-  public function menu_highlight( $parent_file ) {
-    if(TWER_IS_FREE) return $parent_file;
 
-    global $plugin_page, $submenu_file, $post_type, $taxonomy;
-    if ( 'map' === $post_type ) {
-      if ( $taxonomy === 'map-category' ) {
-        $plugin_page = 'edit-tags.php?taxonomy=map-category&post_type=map'; // the submenu slug
-        $submenu_file = 'edit-tags.php?taxonomy=map-category&post_type=map';    // the submenu slug
-      }
-    }
-
-    return $parent_file;
-  }
 
   /**
    * Add menu items.
@@ -104,9 +87,7 @@ class TWER_Admin {
 
     add_menu_page( __( 'Treweler', 'treweler' ), __( 'Treweler', 'treweler' ), 'edit_treweler', 'treweler', null, $treweler_icon, '55.5' );
 
-    if(!TWER_IS_FREE) {
-      add_submenu_page( 'treweler', __( 'Categories', 'treweler' ), __( 'Categories', 'treweler' ), 'edit_treweler', 'edit-tags.php?taxonomy=map-category&post_type=map' );
-    }
+    do_action('twerAdminMenu');
   }
 
 
@@ -117,8 +98,7 @@ class TWER_Admin {
     global $submenu;
 
     if ( isset( $submenu['treweler'] ) ) {
-      $menu_order = TWER_IS_FREE ? [ 0, 1, 2, 3, 5, 6, 7, 8, 4] : [ 0, 2, 3, 4, 5, 1, 6, 7, 8];
-
+      $menu_order = apply_filters('twerMainMenuOrder', [ 0, 1, 2, 3, 5, 6, 7, 8, 9, 4], $submenu['treweler'] );
       uksort( $submenu['treweler'], function( $key1, $key2 ) use ( $menu_order ) {
         return ( ( array_search( $key1, $menu_order, true ) > array_search( $key2, $menu_order, true ) ) ? 1 : - 1 );
       } );
@@ -137,27 +117,6 @@ class TWER_Admin {
    */
   public function custom_menu_order( $enabled ) {
     return $enabled || current_user_can( 'edit_treweler' );
-  }
-
-
-  /**
-   * Remove revisions for Custom Fields
-   *
-   * @return void
-   */
-  public function remove_revisions() {
-    global $wpdb;
-    remove_post_type_support( 'twer-custom-fields', 'revisions' );
-    remove_post_type_support( 'twer-templates', 'revisions' );
-
-    // This query will delete all revisions from your Database table.
-    $revision_ids = $wpdb->get_col( $wpdb->prepare( "SELECT `ID` FROM $wpdb->posts WHERE `post_type` = %s AND `post_type` = %s", 'twer-custom-fields', 'twer-templates' ) );
-
-    if ( ! empty( $revision_ids ) ) {
-      foreach ( $revision_ids as $revision_id ) {
-        wp_delete_post_revision( $revision_id );
-      }
-    }
   }
 
 
@@ -205,6 +164,10 @@ class TWER_Admin {
       [
         'slug'  => 'templates',
         'label' => esc_html__( 'Templates', 'treweler' ),
+      ],
+      [
+        'slug'  => 'import',
+        'label' => esc_html__( 'Import', 'treweler' ),
       ]
     ];
 
@@ -219,9 +182,8 @@ class TWER_Admin {
    */
   public function settings_page() {
     $smarty = new TWER_Smarty();
-    $this->options = get_option( 'treweler' );
-
-    $css = isset( $this->options['css'] ) ? $this->options['css'] : '';
+	  $options = get_option( 'treweler' );
+    $css = isset( $options['css'] ) ? $options['css'] : '';
 
     $smarty->assign( 'css', $css );
     $smarty->display( 'settings.tpl' );
@@ -241,7 +203,7 @@ class TWER_Admin {
     register_setting(
       'treweler-options', // Option group
       'treweler', // Option name
-      [ $this, 'sanitize' ] // Sanitize
+	    array('sanitize_callback' => array($this, 'sanitize' ))
     );
 
     add_settings_section(
@@ -253,7 +215,7 @@ class TWER_Admin {
 
     add_settings_field(
       'api_key',
-      esc_html__( 'Access Token', 'treweler' ),
+      esc_html__( 'Mapbox Access Token', 'treweler' ),
       [ $this, 'api_key_cb' ],
       'treweler-settings',
       'treweler-section',
@@ -261,6 +223,46 @@ class TWER_Admin {
         'label_for' => 'api_key'
       ]
     );
+
+    if(TWER_IS_FREE) {
+      add_settings_field(
+        'google_sheets_api_json',
+        esc_html__( 'Google Sheets Credentials ', 'treweler' ),
+        [ $this, 'google_sheets_api_json_cb' ],
+        'treweler-settings',
+        'treweler-section',
+      );
+    }
+
+  }
+
+
+  public function google_sheets_api_json_cb() { ?>
+      <div class="form-row align-items-stretch">
+          <div class="form-group col">
+              <div class="twer-attach">
+                  <div class="twer-attach__thumb js-twer-attach-thumb">
+                      <button type="button" class="btn btn-outline-light twer-attach__add-media" style="display:block;"><?php _e('Select JSON File','treweler'); ?></button>
+                  </div>
+              </div>
+          </div>
+      </div>
+    <?php
+
+
+    echo '<p style="font-size: 14px; margin-bottom: 0; margin-top: 5px;" class="description">';
+    echo sprintf( '%s %s%s%s %s %s%s%s %s',
+      esc_html__( 'Upload a valid', 'treweler' ),
+      '<a  style="text-decoration: underline;" href="https://www.youtube.com/watch?v=k_Y4aiz1nt8" target="_blank">',
+      esc_html__( 'Google Sheets API JSON File', 'treweler' ),
+      '</a>',
+      esc_html__( 'to enable the', 'treweler' ),
+      '<a style="text-decoration: underline;" href="' . admin_url( 'edit.php?post_type=treweler-import' ) . '" target="_blank">',
+      esc_html__( 'Import', 'treweler' ),
+      '</a>',
+      esc_html__( 'functionality.', 'treweler' ),
+    );
+    echo '</p>';
   }
 
 
@@ -268,18 +270,30 @@ class TWER_Admin {
    * Get the settings option array and print one of its values
    */
   public function api_key_cb() {
-    printf(
-      '<input type="text" id="api_key" name="treweler[api_key]" value="%s" class="large-text">',
-      isset( $this->options['api_key'] ) ? esc_attr( $this->options['api_key'] ) : ''
-    );
-    echo '<p class="description">';
-    echo sprintf( '%s %s%s%s',
-      esc_html__( 'Enter a valid', 'treweler' ),
-      '<a href="https://account.mapbox.com/access-tokens/" target="_blank">',
-      esc_html__( 'Mapbox access token', 'treweler' ),
-      '</a>'
-    );
-    echo '</p>';
+	  $options = get_option( 'treweler' );
+
+      ?>
+    <div class="form-row align-items-stretch">
+      <div class="form-group col">
+        <?php
+        printf(
+            '<input type="text" id="api_key" name="treweler[api_key]" value="%s" class="form-control form-control-sm">',
+            isset($options['api_key'] ) ? esc_attr( $options['api_key'] ) : ''
+        );
+
+        echo '<p style="font-size: 14px; margin-bottom: 0; margin-top: 5px;" class="description">';
+        echo sprintf( '%s %s%s%s %s',
+	        esc_html__( 'Enter a valid', 'treweler' ),
+	        '<a style="text-decoration: underline;" href="https://account.mapbox.com/access-tokens/" target="_blank">',
+	        esc_html__( 'Mapbox Access Token', 'treweler' ),
+	        '</a>',
+	        esc_html__('to enable all plugin features.', 'treweler')
+        );
+        echo '</p>';
+        ?>
+      </div>
+    </div>
+<?php
   }
 
   public function sanitize( $input ) {
@@ -289,38 +303,35 @@ class TWER_Admin {
     if ( isset( $input['api_key'] ) ) {
       $is_valid = true;
 
-      $new_input['api_key'] = trim( $input['api_key'] );
+	    $input['api_key'] = trim( $input['api_key'] );
 
-      if ( ! empty( $new_input['api_key'] ) ) {
-        $response = wp_remote_get( 'https://api.mapbox.com/tokens/v2?access_token=' . $new_input['api_key'] );
+      if ( ! empty( $input['api_key'] ) ) {
+        $response = wp_remote_get( 'https://api.mapbox.com/tokens/v2?access_token=' . $input['api_key'] );
         if ( is_wp_error( $response ) ) {
           echo $response->get_error_message();
-          $is_valid = false;
           add_settings_error( 'treweler-options', 'treweler_error', sprintf( esc_html__( 'Something went wrong: %s', 'treweler' ), $response->get_error_message() ) );
         } elseif ( wp_remote_retrieve_response_code( $response ) === 200 ) {
           $body = json_decode( wp_remote_retrieve_body( $response ), true );
           $code = isset( $body['code'] ) ? $body['code'] : '';
           if ( $code !== 'TokenValid' ) {
             $is_valid = false;
-            add_settings_error( 'treweler-options', 'treweler_invalid_api', esc_html__( 'Enter a valid Mapbox access token.', 'treweler' ) );
+            add_settings_error( 'treweler-options', 'treweler_invalid_api', esc_html__( 'Enter a valid Mapbox Access Token.', 'treweler' ) );
           }
         }
       } else {
-        $is_valid = false;
         add_settings_error( 'treweler-options', 'treweler_invalid_api', esc_html__( 'API key cannot be empty.', 'treweler' ) );
       }
 
-      if ( ! $is_valid ) {
-        $new_input['api_key'] = '';
-      }
+//
     }
 
     if ( isset( $input['css'] ) ) {
-      $new_input['css'] = $input['css'];
+	    $input['css'] = $input['css'];
     }
 
+    do_action('twerSettingsValidation', $input);
 
-    return $new_input;
+    return $input;
   }
 
 

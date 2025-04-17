@@ -1339,6 +1339,140 @@ class TWER_CONTROLS {
 
 /***/ }),
 
+/***/ "./src/js/admin/modules/layers.js":
+/*!****************************************!*\
+  !*** ./src/js/admin/modules/layers.js ***!
+  \****************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+
+
+
+
+class TwerLayers {
+  constructor() {
+    (0,_babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__["default"])(this, "layerMappings", {
+      place_labels: 'showPlaceLabels',
+      road_labels: 'showRoadLabels',
+      points_of_interest: 'showPointOfInterestLabels',
+      transit_labels: 'showTransitLabels'
+    });
+
+    this.mapStylesElement = document.getElementById('map_styles');
+    this.layersTypes = ['showPlaceLabels', 'showRoadLabels', 'showPointOfInterestLabels', 'showTransitLabels'];
+    TWER.map.on('style.load', () => {
+      this.handleStyleLoad();
+    });
+    this.mapStylesElement.addEventListener('change', event => {
+      this.toggleLayerSettings();
+    });
+    document.addEventListener('change', event => {
+      if (!event.target.name.startsWith('_treweler_map_layers')) return;
+      this.handleStyleLoad();
+    });
+    this.toggleLayerSettings();
+  }
+
+  toggleLayerSettings() {
+    const mapStyle = this.mapStylesElement.value;
+    const checkedBoxes = document.querySelectorAll('input[name^="_treweler_map_layers"]');
+    const layersTab = document.getElementById('twer-nav-layers-tab');
+
+    if (mapStyle === 'mapbox://styles/mapbox/navigation-guidance-day-v4' || mapStyle === 'mapbox://styles/mapbox/navigation-guidance-night-v4' || jQuery('#custom_style').val().trim() !== '') {
+      layersTab.classList.add('d-none');
+      jQuery('#twer-nav-general-tab').tab('show');
+    } else {
+      layersTab.classList.remove('d-none');
+    }
+
+    [...checkedBoxes].map(element => {
+      if (mapStyle === 'mapbox://styles/mapbox/standard-beta') {
+        if (this.layerMappings[element.value]) {
+          if (element.value === 'place_labels') {
+            element.closest('.section-treweler-map-layers').classList.add('is-first-row');
+          }
+
+          element.closest('.section-treweler-map-layers').classList.remove('d-none');
+        } else {
+          element.closest('.section-treweler-map-layers').classList.add('d-none');
+        }
+      } else if (mapStyle === 'mapbox://styles/mapbox/navigation-guidance-day-v4' || mapStyle === 'mapbox://styles/mapbox/navigation-guidance-night-v4') {
+        element.checked = true;
+      } else {
+        element.closest('.section-treweler-map-layers').classList.remove('is-first-row');
+        element.closest('.section-treweler-map-layers').classList.remove('d-none');
+      }
+    });
+  }
+
+  getCheckboxValues() {
+    const checkedBoxes = document.querySelectorAll('input[name^="_treweler_map_layers"]:checked');
+    return [...checkedBoxes].map(element => this.layerMappings[element.value] || element.value);
+  }
+
+  setLayerVisibility(layerId, visibility) {
+    TWER.map.setLayoutProperty(layerId, 'visibility', visibility ? 'visible' : 'none');
+  }
+
+  updateLayerVisibility(layers, activeLayers, layerType) {
+    layers.forEach(layerId => {
+      this.setLayerVisibility(layerId, activeLayers.includes(layerType));
+    });
+  }
+
+  handleStyleLoad() {
+    const activeLayers = this.getCheckboxValues();
+
+    if (this.mapStylesElement.value === 'mapbox://styles/mapbox/standard-beta') {
+      this.layersTypes.forEach(item => {
+        TWER.map.setConfigProperty('basemap', item, activeLayers.includes(item));
+      });
+    } else {
+      if (jQuery('#custom_style').val().trim() === '') {
+        this.updateMapLayers();
+      }
+    }
+  }
+
+  updateMapLayers() {
+    const activeLayers = this.getCheckboxValues();
+    const layerGroups = {
+      showPlaceLabels: ['continent-label', 'country-label', 'state-label', 'settlement-major-label', 'settlement-minor-label', 'settlement-subdivision-label'],
+      showRoadLabels: ['road-exit-shield', 'road-label-simple', 'road-exit-shield-navigation', 'road-number-shield', 'road-number-shield-navigation', 'road-label-navigation', 'road-label', 'road-intersection'],
+      showPointOfInterestLabels: ['poi-label'],
+      showTransitLabels: ['airport-label', 'transit-label', 'ferry-aerialway-label'],
+      boundaries: ['admin-0-boundary-disputed', 'admin-0-boundary', 'admin-1-boundary', 'admin-0-boundary-bg', 'admin-1-boundary-bg'],
+      building_labels: ['block-number-label', 'building-number-label', 'building-entrance'],
+      buildings: ['building', 'building-underground', 'building-outline'],
+      natural_features: ['water-point-label', 'water-line-label', 'natural-point-label', 'natural-line-label', 'waterway-label'],
+      pedestrian_labels: ['golf-hole-label', 'path-pedestrian-label'],
+      pedestrian_roads: ['bridge-pedestrian', 'bridge-steps', 'bridge-path', 'bridge-pedestrian-case', 'bridge-steps-bg', 'bridge-path-bg', 'golf-hole-line', 'road-pedestrian', 'road-steps', 'road-path', 'road-pedestrian-case', 'road-steps-bg', 'road-path-bg', 'road-pedestrian-polygon-pattern', 'road-pedestrian-polygon-fill', 'tunnel-pedestrian', 'tunnel-steps', 'tunnel-path', 'gate-label', 'bridge-path-cycleway-piste', 'bridge-path-trail', 'road-path-cycleway-piste', 'road-path-trail', 'tunnel-path-cycleway-piste', 'tunnel-path-trail'],
+      transit: ['aerialway', 'bridge-rail-tracks', 'bridge-rail', 'road-rail-tracks', 'road-rail', 'ferry-auto', 'ferry', 'aeroway-line', 'aeroway-polygon'],
+      roads: ["bridge-oneway-arrow-white", "bridge-oneway-arrow-blue", "bridge-motorway-trunk-2", "bridge-major-link-2", "bridge-motorway-trunk-2-case", "bridge-major-link-2-case", "bridge-motorway-trunk", "bridge-primary", "bridge-secondary-tertiary", "bridge-street-low", "bridge-street", "bridge-major-link", "bridge-minor-link", "bridge-minor", "bridge-construction", "bridge-motorway-trunk-case", "bridge-major-link-case", "bridge-primary-case", "bridge-secondary-tertiary-case", "bridge-minor-link-case", "bridge-street-case", "bridge-minor-case", "crosswalks", "road-oneway-arrow-white", "road-oneway-arrow-blue", "level-crossing", "road-motorway-trunk", "road-primary", "road-secondary-tertiary", "road-street-low", "road-street", "road-major-link", "road-minor-link", "road-minor", "road-construction", "turning-feature", "road-motorway-trunk-case", "road-major-link-case", "road-primary-case", "road-secondary-tertiary-case", "road-minor-link-case", "road-street-case", "road-minor-case", "turning-feature-outline", "road-polygon", "tunnel-oneway-arrow-white", "tunnel-oneway-arrow-blue", "tunnel-motorway-trunk", "tunnel-primary", "tunnel-secondary-tertiary", "tunnel-street-low", "tunnel-street", "tunnel-major-link", "tunnel-minor-link", "tunnel-minor", "tunnel-construction", "tunnel-motorway-trunk-case", "tunnel-major-link-case", "tunnel-primary-case", "tunnel-secondary-tertiary-case", "tunnel-minor-link-case", "tunnel-street-case", "tunnel-minor-case", "bridge-simple", "bridge-case-simple", "road-simple", "tunnel-simple", "incident-startpoints-navigation", "incident-endpoints-navigation", "incident-closure-line-highlights-navigation", "incident-closure-lines-navigation", "traffic-bridge-oneway-arrow-white-navigation", "traffic-bridge-oneway-arrow-blue-navigation", "traffic-road-oneway-arrow-white-navigation", "traffic-road-oneway-arrow-blue-navigation", "traffic-tunnel-oneway-arrow-white-navigation", "traffic-tunnel-oneway-arrow-blue-navigation", "traffic-level-crossing-navigation", "traffic-bridge-road-motorway-trunk-navigation", "traffic-bridge-road-motorway-trunk-case-navigation", "traffic-bridge-road-major-link-navigation", "traffic-bridge-road-primary-navigation", "traffic-bridge-road-secondary-tertiary-navigation", "traffic-bridge-road-street-navigation", "traffic-bridge-road-minor-navigation", "traffic-bridge-road-link-navigation", "bridge-motorway-trunk-2-navigation", "bridge-major-link-2-navigation", "bridge-motorway-trunk-2-case-navigation", "bridge-major-link-2-case-navigation", "bridge-motorway-trunk-navigation", "bridge-primary-navigation", "bridge-secondary-tertiary-navigation", "bridge-street-navigation", "bridge-minor-navigation", "bridge-major-link-navigation", "bridge-construction-navigation", "bridge-motorway-trunk-case-navigation", "bridge-major-link-case-navigation", "bridge-primary-case-navigation", "bridge-secondary-tertiary-case-navigation", "bridge-street-case-navigation", "bridge-street-low-navigation", "bridge-minor-case-navigation", "turning-feature-navigation", "level-crossing-navigation", "traffic-tunnel-motorway-trunk-navigation", "road-motorway-trunk-navigation", "traffic-tunnel-major-link-navigation", "road-motorway-trunk-case-low-navigation", "traffic-tunnel-primary-navigation", "road-primary-navigation", "traffic-tunnel-secondary-tertiary-navigation", "road-secondary-tertiary-navigation", "traffic-tunnel-street-navigation", "road-street-navigation", "traffic-tunnel-minor-navigation", "traffic-tunnel-link-navigation", "road-minor-navigation", "road-major-link-navigation", "road-construction-navigation", "road-motorway-trunk-case-navigation", "road-major-link-case-navigation", "road-primary-case-navigation", "road-secondary-tertiary-case-navigation", "road-street-case-navigation", "road-street-low-navigation", "road-minor-case-navigation", "turning-feature-outline-navigation", "tunnel-motorway-trunk-navigation", "tunnel-primary-navigation", "tunnel-secondary-tertiary-navigation", "tunnel-street-navigation", "tunnel-minor-navigation", "tunnel-major-link-navigation", "tunnel-construction-navigation", "tunnel-motorway-trunk-case-navigation", "tunnel-major-link-case-navigation", "tunnel-primary-case-navigation", "tunnel-secondary-tertiary-case-navigation", "tunnel-street-case-navigation", "tunnel-street-low-navigation", "tunnel-minor-case-navigation"],
+      land_structure: ["land-structure-line", "land-structure-polygon", "pitch-outline", "landuse", "national-park", "landcover", "national-park_tint-band", "cliff", "wetland-pattern", "wetland"],
+      hillshade: ['hillshade'],
+      water_depth: ['water-depth'],
+      contour_lines: ['contour-label', 'contour-line']
+    };
+    TWER.map.getStyle().layers.map(layer => {
+      for (const [layerType, layerIds] of Object.entries(layerGroups)) {
+        if (layerIds.includes(layer.id)) {
+          this.setLayerVisibility(layer.id, activeLayers.includes(layerType));
+          break;
+        }
+      }
+    });
+  }
+
+}
+
+/* harmony default export */ __webpack_exports__["default"] = (TwerLayers);
+
+/***/ }),
+
 /***/ "./src/js/admin/modules/uploads.js":
 /*!*****************************************!*\
   !*** ./src/js/admin/modules/uploads.js ***!
@@ -1352,9 +1486,6 @@ __webpack_require__.r(__webpack_exports__);
 const {
   __
 } = wp.i18n;
-/**
- * Init All Uploads Logic
- */
 
 class TWER_UPLOADS {
   /**
@@ -1370,8 +1501,11 @@ class TWER_UPLOADS {
 
     $addAttach.forEach(element => {
       element.addEventListener('click', event => {
+        var _$attachWrap$dataset, _$attachWrap$dataset2, _$attachWrap$dataset3, _$attachWrap$dataset4;
+
         event.preventDefault();
         const $btn = event.target;
+        const $attachWrap = $btn.closest('.js-twer-attach-wrap');
         let xmlFrame;
 
         if (xmlFrame) {
@@ -1380,28 +1514,39 @@ class TWER_UPLOADS {
         }
 
         xmlFrame = wp.media({
-          title: __('Select image', 'treweler'),
+          title: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset = $attachWrap.dataset) === null || _$attachWrap$dataset === void 0 ? void 0 : _$attachWrap$dataset.title) || __('Select image', 'treweler'),
           button: {
-            text: __('Upload image', 'treweler')
+            text: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset2 = $attachWrap.dataset) === null || _$attachWrap$dataset2 === void 0 ? void 0 : _$attachWrap$dataset2.buttonText) || __('Upload image', 'treweler')
           },
           library: {
-            type: ['image']
+            type: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset3 = $attachWrap.dataset) === null || _$attachWrap$dataset3 === void 0 ? void 0 : (_$attachWrap$dataset4 = _$attachWrap$dataset3.libraryType) === null || _$attachWrap$dataset4 === void 0 ? void 0 : _$attachWrap$dataset4.split(',')) || ['image']
           },
           multiple: false
         });
         xmlFrame.on('select', () => {
-          var _$attachWrap$getEleme;
-
-          const xmlFrameFile = xmlFrame.state().get('selection').first();
-          const xmlUrl = xmlFrameFile.toJSON().url;
-          const xmlId = xmlFrameFile.toJSON().id;
-          const $attachWrap = $btn.closest('.js-twer-attach-wrap');
+          const xmlFrameFile = xmlFrame.state().get('selection').first().toJSON();
+          const xmlUrl = xmlFrameFile.url;
+          const xmlId = xmlFrameFile.id;
           const $thumbWrap = $attachWrap.getElementsByClassName('js-twer-attach-thumb')[0];
-          const $img = document.createElement('img');
-          $img.setAttribute('src', xmlUrl);
-          $img.setAttribute('alt', xmlFrameFile.changed.title);
-          (_$attachWrap$getEleme = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme === void 0 ? void 0 : _$attachWrap$getEleme.remove();
-          $thumbWrap.appendChild($img);
+
+          if (xmlFrameFile.type === 'application') {
+            var _$attachWrap$getEleme;
+
+            const $div = document.createElement('div');
+            $div.style.whiteSpace = 'nowrap';
+            $div.className = 'twer-app-file';
+            $div.innerText = xmlFrameFile.filename;
+            (_$attachWrap$getEleme = $attachWrap.getElementsByClassName('twer-app-file')[0]) === null || _$attachWrap$getEleme === void 0 ? void 0 : _$attachWrap$getEleme.remove();
+            $thumbWrap.appendChild($div);
+          } else {
+            var _$attachWrap$getEleme2;
+
+            const $img = document.createElement('img');
+            $img.setAttribute('src', xmlUrl);
+            $img.setAttribute('alt', xmlFrameFile.title);
+            (_$attachWrap$getEleme2 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme2 === void 0 ? void 0 : _$attachWrap$getEleme2.remove();
+            $thumbWrap.appendChild($img);
+          }
 
           if (!$btn.classList.contains('button')) {
             $btn.style.display = 'none';
@@ -1417,13 +1562,19 @@ class TWER_UPLOADS {
 
     $removeAttach.forEach(element => {
       element.addEventListener('click', event => {
-        var _$attachWrap$getEleme2;
-
         event.preventDefault();
         const $btn = event.target;
         const $attachWrap = $btn.closest('.js-twer-attach-wrap');
         const $thumbWrap = $attachWrap.getElementsByClassName('js-twer-attach-thumb')[0];
-        (_$attachWrap$getEleme2 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme2 === void 0 ? void 0 : _$attachWrap$getEleme2.remove();
+
+        if ($attachWrap.getElementsByClassName('twer-app-file')) {
+          $attachWrap.getElementsByClassName('twer-app-file')[0].remove();
+        } else {
+          var _$attachWrap$getEleme3;
+
+          (_$attachWrap$getEleme3 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme3 === void 0 ? void 0 : _$attachWrap$getEleme3.remove();
+        }
+
         $attachWrap.getElementsByTagName('input')[0].value = '';
         $btn.closest('.js-twer-attach-actions').style.display = 'none';
         $thumbWrap.getElementsByClassName('js-twer-attach-add')[0].style.display = 'block';
@@ -1936,6 +2087,34 @@ class TWER_WIDGETS {
 
 /* harmony default export */ __webpack_exports__["default"] = (TWER_WIDGETS);
 
+/***/ }),
+
+/***/ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js":
+/*!*******************************************************************!*\
+  !*** ./node_modules/@babel/runtime/helpers/esm/defineProperty.js ***!
+  \*******************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": function() { return /* binding */ _defineProperty; }
+/* harmony export */ });
+function _defineProperty(obj, key, value) {
+  if (key in obj) {
+    Object.defineProperty(obj, key, {
+      value: value,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  } else {
+    obj[key] = value;
+  }
+
+  return obj;
+}
+
 /***/ })
 
 /******/ 	});
@@ -2014,12 +2193,14 @@ var __webpack_exports__ = {};
   !*** ./src/js/admin/treweler-map.js ***!
   \**************************************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var a_color_picker__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! a-color-picker */ "./node_modules/a-color-picker/dist/acolorpicker.js");
-/* harmony import */ var a_color_picker__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(a_color_picker__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _modules_widgets__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/widgets */ "./src/js/admin/modules/widgets.js");
-/* harmony import */ var _modules_widgets_marker__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/widgets-marker */ "./src/js/admin/modules/widgets-marker.js");
-/* harmony import */ var _modules_uploads__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/uploads */ "./src/js/admin/modules/uploads.js");
-/* harmony import */ var _modules_controls__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/controls */ "./src/js/admin/modules/controls.js");
+/* harmony import */ var _modules_layers__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/layers */ "./src/js/admin/modules/layers.js");
+/* harmony import */ var a_color_picker__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! a-color-picker */ "./node_modules/a-color-picker/dist/acolorpicker.js");
+/* harmony import */ var a_color_picker__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(a_color_picker__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _modules_widgets__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/widgets */ "./src/js/admin/modules/widgets.js");
+/* harmony import */ var _modules_widgets_marker__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/widgets-marker */ "./src/js/admin/modules/widgets-marker.js");
+/* harmony import */ var _modules_uploads__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/uploads */ "./src/js/admin/modules/uploads.js");
+/* harmony import */ var _modules_controls__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/controls */ "./src/js/admin/modules/controls.js");
+
 
 
 
@@ -2065,6 +2246,14 @@ jQuery.noConflict();
     const $minPitch = $('#range-treweler-camera-pitch-mr');
     const $maxPitchRange = $('#treweler-camera-max-pitch-range');
     const $maxPitch = $('#range-treweler-camera-pitch-mr-right');
+    const mapGeolocateControl = new mapboxgl.GeolocateControl({
+      positionOptions: {
+        enableHighAccuracy: true
+      },
+      showAccuracyCircle: false,
+      trackUserLocation: true,
+      showUserHeading: true
+    });
     /**
      * Initialize map
      */
@@ -2079,7 +2268,8 @@ jQuery.noConflict();
           iniBearing = parseInt($initialBearing.val()) != 0 ? parseFloat($initialBearing.val()).toFixed(2) : 0,
           minPitch = $switchPitch.prop('checked') ? parseFloat($minPitch.val()).toFixed(2) : 0,
           maxPitch = $switchPitch.prop('checked') ? parseFloat($maxPitch.val()).toFixed(2) : 85,
-          styleType = $('#custom_style').val().trim() != '' ? $('#custom_style').val() : $('#map_styles').val();
+          styleType = $('#custom_style').val().trim() != '' ? $('#custom_style').val() : $('#map_styles').val(),
+          lightPreset = $('#map_light_preset').val();
       const wordmarkPosition = document.getElementById('twer-wordmark-position');
       const attributionPosition = document.getElementById('twer-attribution-position');
       const compactAttribution = document.getElementById('twer-compact-attribution');
@@ -2105,8 +2295,8 @@ jQuery.noConflict();
         lat = 0.1;
       }
 
-      TWER_MAPBOX.mapboxgl.accessToken = twer_ajax.api_key;
-      TWER.map = new TWER_MAPBOX.mapboxgl.Map({
+      mapboxgl.accessToken = twer_ajax.api_key;
+      TWER.map = new mapboxgl.Map({
         container: 'map',
         style: styleType,
         center: [lng, lat],
@@ -2123,8 +2313,13 @@ jQuery.noConflict();
           name: projectionInput.value
         }
       });
+      new _modules_layers__WEBPACK_IMPORTED_MODULE_0__["default"]();
       TWER.map.on('style.load', () => {
         TWER.map.setFog({});
+
+        if ($('#map_styles').val() === 'mapbox://styles/mapbox/standard-beta' && $('#custom_style').val().trim() === '') {
+          TWER.map.setConfigProperty('basemap', 'lightPreset', lightPreset);
+        }
       });
       projectionInput.addEventListener('change', e => {
         TWER.map.setProjection(e.target.value);
@@ -2314,7 +2509,10 @@ jQuery.noConflict();
 
           if (savedLayers.length > 0) {
             savedLayers.forEach(layer => {
-              TWER.map.addLayer(layer);
+              //console.log(layer);
+              if (!TWER.map.getLayer(layer.id)) {
+                TWER.map.addLayer(layer);
+              }
             });
           }
 
@@ -2342,9 +2540,39 @@ jQuery.noConflict();
        */
 
 
-      $('#map_styles, #custom_style').on('change', function () {
-        let styleType = $('#custom_style').val().trim() != '' ? $('#custom_style').val() : $('#map_styles').val();
+      $('#map_styles').on('change', function () {
+        if ($('#custom_style').val().trim() !== '') return;
+        let styleType = $(this).val();
         changeStyle(styleType);
+
+        if ($('#map_styles').val() === 'mapbox://styles/mapbox/standard-beta') {
+          $('#map_light_preset').closest('.js-twer-row').removeClass('d-none');
+        } else {
+          $('#map_light_preset').closest('.js-twer-row').addClass('d-none');
+        }
+
+        if ($('#map_styles').val() === 'mapbox://styles/mapbox/standard-beta') {
+          TWER.map.setConfigProperty('basemap', 'lightPreset', $('#map_light_preset').val());
+        }
+      });
+      $('#custom_style').on('change', function () {
+        let styleType = $(this).val();
+
+        if (styleType.trim() === '') {
+          styleType = $('#map_styles').val();
+          $('#twer-nav-layers-tab').removeClass('d-none');
+        } else {
+          $('#twer-nav-layers-tab').addClass('d-none');
+          $('#twer-nav-general-tab').tab('show'); //$("input[type='checkbox'][name^='_treweler_map_layers']").prop('checked', true);
+        }
+
+        changeStyle(styleType);
+        $('#map_light_preset').closest('.js-twer-row').addClass('d-none');
+      });
+      $('#map_light_preset').on('change', function () {
+        if ($('#map_styles').val() === 'mapbox://styles/mapbox/standard-beta' && $('#custom_style').val().trim() === '') {
+          TWER.map.setConfigProperty('basemap', 'lightPreset', $('#map_light_preset').val());
+        }
       });
 
       function toggleRestrictFields(value) {
@@ -2392,7 +2620,7 @@ jQuery.noConflict();
        * Add Map DCompact attribution
        */
 
-      TWER.map.addControl(new TWER_MAPBOX.mapboxgl.AttributionControl({
+      TWER.map.addControl(new mapboxgl.AttributionControl({
         compact: compactAttribution.checked
       }), attributionPosition.options[attributionPosition.selectedIndex].value);
       /**
@@ -2400,11 +2628,11 @@ jQuery.noConflict();
        */
 
       if ($('#treweler-map-controls-distance-scale').length && $('#treweler-map-controls-distance-scale').prop('checked')) {
-        TWER.map.addControl(new TWER_MAPBOX.mapboxgl.ScaleControl({
+        const unit = $('#treweler-map-controls-distance-unit').val();
+        TWER.map.addControl(new mapboxgl.ScaleControl({
           maxWidth: 100,
-          unit: 'imperial' //'imperial' , 'metric' or 'nautical'
-
-        }), $('#treweler-map-controls-distance-position').val()); //top-left , top-right , bottom-left , bottom-right
+          unit: unit ? unit : 'imperial'
+        }), $('#treweler-map-controls-distance-position').val());
       }
       /**
        * Add Map Fullscreen Control
@@ -2412,7 +2640,7 @@ jQuery.noConflict();
 
 
       if ($('#treweler-map-controls-fullscreen').length && $('#treweler-map-controls-fullscreen').prop('checked')) {
-        TWER.map.addControl(new TWER_MAPBOX.mapboxgl.FullscreenControl(), $('#treweler-map-controls-fullscreen-position').val()); //$(TWER.map._container).find('.mapboxgl-ctrl-fullscreen').parent('.mapboxgl-ctrl-group').addClass('treweler-fs-ctrl');
+        TWER.map.addControl(new mapboxgl.FullscreenControl(), $('#treweler-map-controls-fullscreen-position').val()); //$(TWER.map._container).find('.mapboxgl-ctrl-fullscreen').parent('.mapboxgl-ctrl-group').addClass('treweler-fs-ctrl');
       }
       /**
        * Add Map Search Control
@@ -2420,11 +2648,11 @@ jQuery.noConflict();
 
 
       if ($('#treweler-map-controls-search').length && $('#treweler-map-controls-search').prop('checked')) {
-        TWER.map.addControl(geo = new TWER_MAPBOX.MapboxGeocoder({
-          accessToken: TWER_MAPBOX.mapboxgl.accessToken,
+        TWER.map.addControl(geo = new MapboxGeocoder({
+          accessToken: mapboxgl.accessToken,
           zoom: 14,
           placeholder: 'Enter search...',
-          mapboxgl: TWER_MAPBOX.mapboxgl,
+          mapboxgl: mapboxgl,
           marker: false
         }), $('#treweler-map-controls-search-position').val());
         geo.on('result', function (res) {
@@ -2439,7 +2667,7 @@ jQuery.noConflict();
 
 
       if ($('#treweler-map-controls-zoom-pan').length && $('#treweler-map-controls-zoom-pan').prop('checked')) {
-        TWER.map.addControl(new TWER_MAPBOX.mapboxgl.NavigationControl(), $('#treweler-map-controls-zoom-pan-position').val()); //top-left , top-right , bottom-left , bottom-right
+        TWER.map.addControl(new mapboxgl.NavigationControl(), $('#treweler-map-controls-zoom-pan-position').val()); //top-left , top-right , bottom-left , bottom-right
         //$(TWER.map._container).find('.mapboxgl-ctrl-zoom-in').parent('.mapboxgl-ctrl-group').addClass('treweler-zp-ctrl');
       }
       /**
@@ -2448,14 +2676,13 @@ jQuery.noConflict();
 
 
       if ($('#treweler-map-controls-geolocate').length && $('#treweler-map-controls-geolocate').prop('checked')) {
-        TWER.map.addControl(new TWER_MAPBOX.mapboxgl.GeolocateControl({
-          positionOptions: {
-            enableHighAccuracy: true
-          },
-          showAccuracyCircle: false,
-          trackUserLocation: true,
-          showUserHeading: true
-        }), $('#treweler-map-controls-geolocate-position').val()); //top-left , top-right , bottom-left , bottom-right
+        TWER.map.addControl(mapGeolocateControl, $('#treweler-map-controls-geolocate-position').val());
+
+        if ($('#treweler-map-controls-geolocate-style').val() === 'treweler-style') {
+          mapGeolocateControl._container.classList.add('twer-geolocation-control');
+        } else {
+          mapGeolocateControl._container.classList.remove('twer-geolocation-control');
+        }
       }
       /**
        * If 'Use the map preview' is checked for latlng
@@ -2545,9 +2772,11 @@ jQuery.noConflict();
               TWER.map._controls.forEach((value, index) => {
                 if (value.constructor.name === 'ScaleControl') {
                   $(TWER.map._container).find('.mapboxgl-ctrl-scale').remove();
-                  TWER.map.addControl(new TWER_MAPBOX.mapboxgl.ScaleControl({
+                  const unit = $('#treweler-map-controls-distance-unit').val();
+                  console.log(unit);
+                  TWER.map.addControl(new mapboxgl.ScaleControl({
                     maxWidth: 100,
-                    unit: 'imperial'
+                    unit: unit ? unit : 'imperial'
                   }), position);
                 }
               });
@@ -2560,7 +2789,7 @@ jQuery.noConflict();
               TWER.map._controls.forEach((value, index) => {
                 if (value.constructor.name === 'FullscreenControl') {
                   $(TWER.map._container).find('.mapboxgl-ctrl-fullscreen').parent('.mapboxgl-ctrl-group').remove();
-                  TWER.map.addControl(new TWER_MAPBOX.mapboxgl.FullscreenControl(), position);
+                  TWER.map.addControl(new mapboxgl.FullscreenControl(), position);
                 }
               });
             }
@@ -2570,11 +2799,11 @@ jQuery.noConflict();
           case 'treweler-map-controls-search-position':
             if ($('#treweler-map-controls-search').prop('checked')) {
               $(TWER.map._container).find('.mapboxgl-ctrl-geocoder').remove();
-              var geo = new TWER_MAPBOX.MapboxGeocoder({
-                accessToken: TWER_MAPBOX.mapboxgl.accessToken,
+              var geo = new MapboxGeocoder({
+                accessToken: mapboxgl.accessToken,
                 zoom: 14,
                 placeholder: 'Enter search...',
-                mapboxgl: TWER_MAPBOX.mapboxgl,
+                mapboxgl: mapboxgl,
                 marker: false
               });
               TWER.map.addControl(geo, position);
@@ -2592,7 +2821,7 @@ jQuery.noConflict();
               TWER.map._controls.forEach((value, index) => {
                 if (value.constructor.name === 'NavigationControl') {
                   $(TWER.map._container).find('.mapboxgl-ctrl-zoom-in').parent('.mapboxgl-ctrl-group').remove();
-                  TWER.map.addControl(new TWER_MAPBOX.mapboxgl.NavigationControl(), position);
+                  TWER.map.addControl(new mapboxgl.NavigationControl(), position);
                 }
               });
             }
@@ -2601,22 +2830,45 @@ jQuery.noConflict();
 
           case 'treweler-map-controls-geolocate-position':
             if ($('#treweler-map-controls-geolocate').prop('checked')) {
-              TWER.map._controls.forEach((value, index) => {
-                if (value.constructor.name === 'GeolocateControl') {
-                  $(TWER.map._container).find('.mapboxgl-ctrl-geolocate').parent('.mapboxgl-ctrl-group').remove();
-                  TWER.map.addControl(new TWER_MAPBOX.mapboxgl.GeolocateControl({
-                    positionOptions: {
-                      enableHighAccuracy: true
-                    },
-                    showAccuracyCircle: false,
-                    trackUserLocation: true,
-                    showUserHeading: true
-                  }), position);
-                }
-              });
+              TWER.map.removeControl(mapGeolocateControl);
+              TWER.map.addControl(mapGeolocateControl, position);
+
+              if ($('#treweler-map-controls-geolocate-style').val() === 'treweler-style') {
+                mapGeolocateControl._container.classList.add('twer-geolocation-control');
+              } else {
+                mapGeolocateControl._container.classList.remove('twer-geolocation-control');
+              }
             }
 
             break;
+
+          case 'treweler-map-controls-geolocate-style':
+            if ($('#treweler-map-controls-geolocate').prop('checked')) {
+              const currentStyles = $('#treweler-map-controls-geolocate-style').val();
+
+              if (currentStyles === 'treweler-style') {
+                $('.mapboxgl-ctrl-geolocate').parent().addClass('twer-geolocation-control');
+              } else {
+                $('.mapboxgl-ctrl-geolocate').parent().removeClass('twer-geolocation-control');
+              }
+            }
+
+            break;
+        }
+      });
+      $('#treweler-map-controls-distance-unit').on('change', function () {
+        const unit = $(this).val();
+
+        if ($('#treweler-map-controls-distance-scale').prop('checked')) {
+          TWER.map._controls.forEach((value, index) => {
+            if (value.constructor.name === 'ScaleControl') {
+              $(TWER.map._container).find('.mapboxgl-ctrl-scale').remove();
+              TWER.map.addControl(new mapboxgl.ScaleControl({
+                maxWidth: 100,
+                unit: unit ? unit : 'imperial'
+              }), $('#treweler-map-controls-distance-position').val());
+            }
+          });
         }
       });
       /* Controls */
@@ -2624,9 +2876,11 @@ jQuery.noConflict();
       $('input[type="checkbox"]').on('change', function () {
         /* Distance Scale Control */
         if ($(this).val() === 'distance_scale') {
-          var ds = new TWER_MAPBOX.mapboxgl.ScaleControl({
+          const unit = $('#treweler-map-controls-distance-unit').val();
+          console.log(unit);
+          var ds = new mapboxgl.ScaleControl({
             maxWidth: 100,
-            unit: 'imperial'
+            unit: unit ? unit : 'imperial'
           });
 
           if ($(this).prop('checked')) {
@@ -2639,7 +2893,7 @@ jQuery.noConflict();
 
 
         if ($(this).val() === 'fullscreen') {
-          var fs = new TWER_MAPBOX.mapboxgl.FullscreenControl();
+          var fs = new mapboxgl.FullscreenControl();
 
           if ($(this).prop('checked')) {
             TWER.map.addControl(fs, $('#treweler-map-controls-fullscreen-position').val()); //$(TWER.map._container).find('.mapboxgl-ctrl-fullscreen').parent('.mapboxgl-ctrl-group').addClass('treweler-fs-ctrl');
@@ -2652,11 +2906,11 @@ jQuery.noConflict();
 
         if ($(this).val() === 'search') {
           if ($(this).prop('checked')) {
-            var geo = new TWER_MAPBOX.MapboxGeocoder({
-              accessToken: TWER_MAPBOX.mapboxgl.accessToken,
+            var geo = new MapboxGeocoder({
+              accessToken: mapboxgl.accessToken,
               zoom: 14,
               placeholder: 'Enter search...',
-              mapboxgl: TWER_MAPBOX.mapboxgl,
+              mapboxgl: mapboxgl,
               marker: false
             });
             TWER.map.addControl(geo, $('#treweler-map-controls-search-position').val());
@@ -2673,7 +2927,7 @@ jQuery.noConflict();
 
 
         if ($(this).val() === 'zoom_pan') {
-          var zp = new TWER_MAPBOX.mapboxgl.NavigationControl();
+          var zp = new mapboxgl.NavigationControl();
 
           if ($(this).prop('checked')) {
             TWER.map.addControl(zp, $('#treweler-map-controls-zoom-pan-position').val()); //$(TWER.map._container).find('.mapboxgl-ctrl-zoom-in').parent('.mapboxgl-ctrl-group').addClass('treweler-zp-ctrl');
@@ -2685,19 +2939,16 @@ jQuery.noConflict();
 
 
         if ($(this).val() === 'geolocate') {
-          var go = new TWER_MAPBOX.mapboxgl.GeolocateControl({
-            positionOptions: {
-              enableHighAccuracy: true
-            },
-            showAccuracyCircle: false,
-            trackUserLocation: true,
-            showUserHeading: true
-          });
-
           if ($(this).prop('checked')) {
-            TWER.map.addControl(go, $('#treweler-map-controls-geolocate-position').val()); //$(TWER.map._container).find('.mapboxgl-ctrl-geolocate').parent('.mapboxgl-ctrl-group').addClass('treweler-go-ctrl');
+            TWER.map.addControl(mapGeolocateControl, $('#treweler-map-controls-geolocate-position').val()); //$(TWER.map._container).find('.mapboxgl-ctrl-geolocate').parent('.mapboxgl-ctrl-group').addClass('treweler-go-ctrl');
+
+            if ($('#treweler-map-controls-geolocate-style').val() === 'treweler-style') {
+              mapGeolocateControl._container.classList.add('twer-geolocation-control');
+            } else {
+              mapGeolocateControl._container.classList.remove('twer-geolocation-control');
+            }
           } else {
-            $(TWER.map._container).find('.mapboxgl-ctrl-geolocate').parent('.mapboxgl-ctrl-group').remove();
+            TWER.map.removeControl(mapGeolocateControl);
           }
         }
       });
@@ -3466,12 +3717,11 @@ jQuery.noConflict();
 
 
 jQuery(document).ready(function ($) {
-  new _modules_uploads__WEBPACK_IMPORTED_MODULE_3__["default"]($);
-  new _modules_widgets__WEBPACK_IMPORTED_MODULE_1__["default"]($);
-  new _modules_widgets_marker__WEBPACK_IMPORTED_MODULE_2__["default"]($);
-  new _modules_controls__WEBPACK_IMPORTED_MODULE_4__["default"]($);
+  new _modules_uploads__WEBPACK_IMPORTED_MODULE_4__["default"]($);
+  new _modules_widgets__WEBPACK_IMPORTED_MODULE_2__["default"]($);
+  new _modules_widgets_marker__WEBPACK_IMPORTED_MODULE_3__["default"]($);
+  new _modules_controls__WEBPACK_IMPORTED_MODULE_5__["default"]($);
 });
 }();
 /******/ })()
 ;
-//# sourceMappingURL=treweler-map.js.map

@@ -431,6 +431,261 @@ setTransitionEndSupport();
 
 /***/ }),
 
+/***/ "./src/js/admin/modules/editor.js":
+/*!****************************************!*\
+  !*** ./src/js/admin/modules/editor.js ***!
+  \****************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "initEditor": function() { return /* binding */ initEditor; }
+/* harmony export */ });
+/* harmony import */ var codemirror__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! codemirror */ "./node_modules/@codemirror/view/dist/index.js");
+/* harmony import */ var codemirror__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! codemirror */ "./node_modules/codemirror/dist/index.js");
+/* harmony import */ var _codemirror_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @codemirror/lang-css */ "./node_modules/@codemirror/lang-css/dist/index.js");
+
+
+function initEditor(textarea) {
+  if (!textarea) return;
+  textarea.style.display = 'none';
+  const editor = new codemirror__WEBPACK_IMPORTED_MODULE_0__.EditorView({
+    doc: textarea.value,
+    extensions: [codemirror__WEBPACK_IMPORTED_MODULE_1__.basicSetup, (0,_codemirror_lang_css__WEBPACK_IMPORTED_MODULE_2__.css)()],
+    parent: document.querySelector('#js-twer-editor')
+  });
+  const {
+    form
+  } = textarea;
+
+  if (form) {
+    form.addEventListener('submit', () => {
+      textarea.value = editor.state.doc.toString();
+    });
+  }
+}
+
+/***/ }),
+
+/***/ "./src/js/admin/modules/uploads.js":
+/*!*****************************************!*\
+  !*** ./src/js/admin/modules/uploads.js ***!
+  \*****************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+
+
+const {
+  __
+} = wp.i18n;
+
+class TWER_UPLOADS {
+  /**
+   * Uploads constructor
+   *
+   * @param props
+   */
+  constructor(props) {
+    // Init JQuery
+    this.$ = $ = props;
+    const $addAttach = document.querySelectorAll('.js-twer-attach-add');
+    const $removeAttach = document.querySelectorAll('.js-twer-attach-remove'); // Click on Upload attach button in metabox
+
+    $addAttach.forEach(element => {
+      element.addEventListener('click', event => {
+        var _$attachWrap$dataset, _$attachWrap$dataset2, _$attachWrap$dataset3, _$attachWrap$dataset4;
+
+        event.preventDefault();
+        const $btn = event.target;
+        const $attachWrap = $btn.closest('.js-twer-attach-wrap');
+        let xmlFrame;
+
+        if (xmlFrame) {
+          xmlFrame.open();
+          return;
+        }
+
+        xmlFrame = wp.media({
+          title: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset = $attachWrap.dataset) === null || _$attachWrap$dataset === void 0 ? void 0 : _$attachWrap$dataset.title) || __('Select image', 'treweler'),
+          button: {
+            text: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset2 = $attachWrap.dataset) === null || _$attachWrap$dataset2 === void 0 ? void 0 : _$attachWrap$dataset2.buttonText) || __('Upload image', 'treweler')
+          },
+          library: {
+            type: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset3 = $attachWrap.dataset) === null || _$attachWrap$dataset3 === void 0 ? void 0 : (_$attachWrap$dataset4 = _$attachWrap$dataset3.libraryType) === null || _$attachWrap$dataset4 === void 0 ? void 0 : _$attachWrap$dataset4.split(',')) || ['image']
+          },
+          multiple: false
+        });
+        xmlFrame.on('select', () => {
+          const xmlFrameFile = xmlFrame.state().get('selection').first().toJSON();
+          const xmlUrl = xmlFrameFile.url;
+          const xmlId = xmlFrameFile.id;
+          const $thumbWrap = $attachWrap.getElementsByClassName('js-twer-attach-thumb')[0];
+
+          if (xmlFrameFile.type === 'application') {
+            var _$attachWrap$getEleme;
+
+            const $div = document.createElement('div');
+            $div.style.whiteSpace = 'nowrap';
+            $div.className = 'twer-app-file';
+            $div.innerText = xmlFrameFile.filename;
+            (_$attachWrap$getEleme = $attachWrap.getElementsByClassName('twer-app-file')[0]) === null || _$attachWrap$getEleme === void 0 ? void 0 : _$attachWrap$getEleme.remove();
+            $thumbWrap.appendChild($div);
+          } else {
+            var _$attachWrap$getEleme2;
+
+            const $img = document.createElement('img');
+            $img.setAttribute('src', xmlUrl);
+            $img.setAttribute('alt', xmlFrameFile.title);
+            (_$attachWrap$getEleme2 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme2 === void 0 ? void 0 : _$attachWrap$getEleme2.remove();
+            $thumbWrap.appendChild($img);
+          }
+
+          if (!$btn.classList.contains('button')) {
+            $btn.style.display = 'none';
+          }
+
+          $thumbWrap.nextElementSibling.style.display = 'block';
+          $attachWrap.getElementsByTagName('input')[0].value = xmlId;
+          $(document).trigger('twer-attach-add', [xmlFrame]);
+        });
+        xmlFrame.open();
+      });
+    }); // Click on Remove attach button in metabox
+
+    $removeAttach.forEach(element => {
+      element.addEventListener('click', event => {
+        event.preventDefault();
+        const $btn = event.target;
+        const $attachWrap = $btn.closest('.js-twer-attach-wrap');
+        const $thumbWrap = $attachWrap.getElementsByClassName('js-twer-attach-thumb')[0];
+
+        if ($attachWrap.getElementsByClassName('twer-app-file')) {
+          $attachWrap.getElementsByClassName('twer-app-file')[0].remove();
+        } else {
+          var _$attachWrap$getEleme3;
+
+          (_$attachWrap$getEleme3 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme3 === void 0 ? void 0 : _$attachWrap$getEleme3.remove();
+        }
+
+        $attachWrap.getElementsByTagName('input')[0].value = '';
+        $btn.closest('.js-twer-attach-actions').style.display = 'none';
+        $thumbWrap.getElementsByClassName('js-twer-attach-add')[0].style.display = 'block';
+        $(document).trigger('twer-attach-remove');
+      });
+    });
+    const $addAttachGallery = document.querySelectorAll('.js-twer-attach-gallery-add');
+    $('.js-twer-attach-gallery-wrap').each((index, element) => {
+      const $sortableList = $(element);
+      $sortableList.sortable({
+        cursor: 'move',
+        placeholder: 'twer-attach-gallery__thumb',
+        forcePlaceholderSize: true,
+        forceHelperSize: true,
+        scroll: true,
+        revert: false,
+        tolerance: 'pointer',
+        items: '> div',
+        update: function (event, ui) {
+          const $input = $sortableList.find('input');
+          const ids = [];
+          $sortableList.children('div').each(function (divIndex, div) {
+            ids.push($(div).data('id'));
+          });
+          $input.val(ids.join(','));
+        }
+      }).disableSelection();
+    });
+    $(document).on('click', '.js-twer-attach-gallery-remove', function (e) {
+      e.preventDefault();
+      const $sortableList = $(this).closest('.js-twer-attach-gallery-wrap');
+      const $input = $sortableList.find('input');
+      const ids = [];
+      $(this).closest('.twer-attach-gallery__thumb').remove();
+      $sortableList.children('div').each(function (divIndex, div) {
+        ids.push($(div).data('id'));
+      });
+      $input.val(ids.join(','));
+    }); // Click on Upload attach gallery button in metabox
+
+    $addAttachGallery.forEach(element => {
+      element.addEventListener('click', event => {
+        event.preventDefault();
+        const $btn = event.target;
+        let xmlFrame;
+
+        if (xmlFrame) {
+          xmlFrame.open();
+          return;
+        }
+
+        xmlFrame = wp.media({
+          title: __('Select images', 'treweler'),
+          button: {
+            text: __('Upload images', 'treweler')
+          },
+          library: {
+            type: ['image']
+          },
+          multiple: 'add'
+        });
+        xmlFrame.on('open', () => {
+          const $attachWrap = $btn.closest('.js-twer-attach-gallery-wrap');
+          const attachIds = $attachWrap.getElementsByTagName('input')[0].value;
+          let selection = xmlFrame.state().get('selection');
+
+          if (attachIds.length > 0) {
+            let ids = attachIds.split(',');
+            ids.forEach(function (id) {
+              let attachment = wp.media.attachment(id);
+              attachment.fetch();
+              selection.add(attachment ? [attachment] : []);
+            });
+          }
+        });
+        xmlFrame.on('select', () => {
+          const selection = xmlFrame.state().get('selection');
+          const $attachWrap = $btn.closest('.js-twer-attach-gallery-wrap');
+          const attachIds = [];
+          const elements = $attachWrap.getElementsByClassName('twer-attach-gallery__thumb');
+
+          while (elements.length > 0) {
+            elements[0].parentNode.removeChild(elements[0]);
+          } //let index = 0;
+
+
+          selection.map(function (attachment) {
+            attachment = attachment.toJSON();
+            let $divThumb = document.createElement('div');
+            $divThumb.setAttribute('class', 'twer-attach-gallery__thumb');
+            $divThumb.setAttribute('data-id', attachment.id); //$divThumb.setAttribute('data-index', index++);
+
+            let $imgThumb = document.createElement('img');
+            $imgThumb.setAttribute('src', attachment.url);
+            $imgThumb.setAttribute('alt', attachment.title);
+            let $close = document.createElement('a');
+            $close.setAttribute('href', '#');
+            $close.setAttribute('title', __('Remove', 'treweler'));
+            $close.setAttribute('class', 'twer-attach-gallery__remove js-twer-attach-gallery-remove');
+            $divThumb.appendChild($imgThumb);
+            $divThumb.appendChild($close);
+            $attachWrap.insertBefore($divThumb, $btn); //console.log($attachWrap, $divThumb, $btn);
+
+            attachIds.push(attachment.id);
+          });
+          $attachWrap.getElementsByTagName('input')[0].value = attachIds.join(',');
+        });
+        xmlFrame.open();
+      });
+    });
+  }
+
+}
+
+/* harmony default export */ __webpack_exports__["default"] = (TWER_UPLOADS);
+
+/***/ }),
+
 /***/ "jquery":
 /*!*************************!*\
   !*** external "jQuery" ***!
@@ -438,33 +693,6 @@ setTransitionEndSupport();
 /***/ (function(module) {
 
 module.exports = jQuery;
-
-/***/ }),
-
-/***/ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js":
-/*!*******************************************************************!*\
-  !*** ./node_modules/@babel/runtime/helpers/esm/defineProperty.js ***!
-  \*******************************************************************/
-/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": function() { return /* binding */ _defineProperty; }
-/* harmony export */ });
-function _defineProperty(obj, key, value) {
-  if (key in obj) {
-    Object.defineProperty(obj, key, {
-      value: value,
-      enumerable: true,
-      configurable: true,
-      writable: true
-    });
-  } else {
-    obj[key] = value;
-  }
-
-  return obj;
-}
 
 /***/ }),
 
@@ -32466,50 +32694,24 @@ var __webpack_exports__ = {};
   !*** ./src/js/admin/treweler-settings.js ***!
   \*******************************************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js");
-/* harmony import */ var bootstrap_js_src_tab__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! bootstrap/js/src/tab */ "./node_modules/bootstrap/js/src/tab.js");
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! jquery */ "jquery");
-/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var codemirror__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! codemirror */ "./node_modules/@codemirror/view/dist/index.js");
-/* harmony import */ var codemirror__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! codemirror */ "./node_modules/codemirror/dist/index.js");
-/* harmony import */ var _codemirror_lang_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @codemirror/lang-css */ "./node_modules/@codemirror/lang-css/dist/index.js");
-
-
-
-const {
-  __,
-  _x,
-  _n,
-  _nx
-} = wp.i18n;
+/* harmony import */ var bootstrap_js_src_tab__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! bootstrap/js/src/tab */ "./node_modules/bootstrap/js/src/tab.js");
+/* harmony import */ var _modules_uploads__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/uploads */ "./src/js/admin/modules/uploads.js");
+/* harmony import */ var _modules_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/editor */ "./src/js/admin/modules/editor.js");
 
 
 
 
-
-class TWER_SETTINGS {
+class TrewelerSettings {
   constructor() {
-    (0,_babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__["default"])(this, "$textarea", null);
-
     this.$textarea = document.getElementById('js-twer-editor-textarea');
-    this.$textarea.style.display = 'none';
-    let editor = new codemirror__WEBPACK_IMPORTED_MODULE_3__.EditorView({
-      doc: this.$textarea.value,
-      extensions: [codemirror__WEBPACK_IMPORTED_MODULE_4__.basicSetup, (0,_codemirror_lang_css__WEBPACK_IMPORTED_MODULE_5__.css)()],
-      parent: document.querySelector('#js-twer-editor')
-    });
-
-    if (this.$textarea.form) {
-      this.$textarea.form.addEventListener('submit', () => {
-        this.$textarea.value = editor.state.doc.toString();
-      });
-    }
+    (0,_modules_editor__WEBPACK_IMPORTED_MODULE_2__.initEditor)(this.$textarea);
   }
 
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  new TWER_SETTINGS();
+  new TrewelerSettings();
+  new _modules_uploads__WEBPACK_IMPORTED_MODULE_1__["default"](jQuery);
 });
 }();
 /******/ })()

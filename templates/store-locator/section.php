@@ -17,9 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
   exit; // Exit if accessed directly
 }
 ?>
-<button type="button" class="twer-store-locator-panel-btn-toggle" id="js-twer-store-locator-panel-btn-open"></button>
 
-<aside class="twer-map-wrap__cell twer-store-locator-panel" id="js-twer-store-locator-panel">
+<?php if('middle' === twerGetStoreLocatorSidebarOpenButtonPosition()) { ?>
+    <button type="button" class="twer-store-locator-panel-btn-toggle <?php printf('twer-store-locator-panel-btn-toggle--%s', twerStoreLocatorGetSidebarPosition()); ?>" id="js-twer-store-locator-panel-btn-open"></button>
+<?php } ?>
+
+<aside <?php twerStoreLocatorSidebarClass(); ?> id="js-twer-store-locator-panel">
     <div class="twer-store-locator-panel__container">
         <div class="twer-store-locator-preloader" id="js-twer-store-locator-preloader"><div class="twer-store-locator-preloader__icon"></div></div>
         <div class="twer-store-locator-panel__overlap hide" id="js-twer-store-locator-card-detail-area"></div>
@@ -31,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             </div>
         </div>
         <div class="twer-store-locator-panel__body" id="js-twer-store-locator-cards-area">
-            <button type="button" class="twer-store-locator-panel-btn-toggle twer-store-locator-panel-btn-toggle--close" id="js-twer-store-locator-panel-btn-close"></button>
+            <button type="button" class="twer-store-locator-panel-btn-toggle twer-store-locator-panel-btn-toggle--simple <?php printf('twer-store-locator-panel-btn-toggle--simple--%s', twerStoreLocatorGetSidebarPosition()); ?>" id="js-twer-store-locator-panel-btn-close"></button>
           <?php
           /**
            * twer_extended_store_locator_body hook.

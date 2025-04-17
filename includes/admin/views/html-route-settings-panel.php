@@ -35,10 +35,14 @@ if ( ! empty( $maps_posts ) ) {
     $mapProjection = get_post_meta($postId, '_treweler_map_projection', true);
     $mapProjection = !empty($mapProjection) ? $mapProjection : 'mercator';
 
+	  $mapLightPreset = get_post_meta($postId, '_treweler_map_light_preset', true);
+	  $mapLightPreset = !empty($mapLightPreset) ? $mapLightPreset : 'day';
+
     $maps[ $postId ] = [
       'title' => $post_title,
       'style' => $map_style,
-      'projection' => $mapProjection
+      'projection' => $mapProjection,
+      'light_preset' => $map_style === twerGetDefaultMapStyle() ? $mapLightPreset : ''
     ];
   }
   wp_reset_postdata();
@@ -97,7 +101,7 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
               } else {
                 $selected = $setMap == $map_id ? 'selected' : '';
               }
-              echo '<option value="' . esc_attr( $map_id ) . '" data-map_style="' . esc_attr( $map_data['style'] ) . '" data-map-projection="' . esc_attr( $map_data['projection'] ) . '" ' . $selected . '>' . esc_html( $map_data['title'] ) . '</option>';
+              echo '<option value="' . esc_attr( $map_id ) . '" data-map-light-preset="' . esc_attr( $map_data['light_preset'] ) . '" data-map_style="' . esc_attr( $map_data['style'] ) . '" data-map-projection="' . esc_attr( $map_data['projection'] ) . '" ' . $selected . '>' . esc_html( $map_data['title'] ) . '</option>';
             }
           }
 

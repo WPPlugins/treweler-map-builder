@@ -3,7 +3,7 @@
  * Treweler Autoloader.
  *
  * @package Treweler/Classes
- * @version 0.24
+ * @version 1.14
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,7 +18,9 @@ class TWER_Autoloader {
 	 *
 	 * @var string
 	 */
-	private $include_path = '';
+	private $include_path;
+
+  private $include_path_pro;
 
 	/**
 	 * The Constructor.
@@ -31,6 +33,7 @@ class TWER_Autoloader {
 		spl_autoload_register( [ $this, 'autoload' ] );
 
 		$this->include_path = untrailingslashit( plugin_dir_path( TWER_PLUGIN_FILE ) ) . '/includes/';
+    $this->include_path_pro = untrailingslashit( plugin_dir_path( TWER_PLUGIN_FILE ) ) . '/pro/includes/';
 	}
 
 	/**
@@ -41,25 +44,39 @@ class TWER_Autoloader {
 	public function autoload( $class ) {
 		$class = strtolower( $class );
 
-		if ( 0 !== strpos( $class, 'twer_' ) ) {
+		if (strpos($class, 'twer_') === false ) {
 			return;
 		}
 
 		$file = $this->get_file_name_from_class( $class );
 		$path = '';
 
-		if ( 0 === strpos( $class, 'twer_shortcode_' ) ) {
-			$path = $this->include_path . 'shortcodes/';
-		} elseif ( 0 === strpos( $class, 'twer_meta_box' ) ) {
-			$path = $this->include_path . 'admin/meta-boxes/';
-		} elseif ( 0 === strpos( $class, 'twer_admin' ) ) {
-			$path = $this->include_path . 'admin/';
+
+		if (strpos($class, 'twer_shortcode_') !== false ) {
+			$path = $this->getPathByClassName($class, 'shortcodes/');
+		} elseif ( strpos($class, 'twer_meta_box') !== false ) {
+			$path = $this->getPathByClassName($class, 'admin/meta-boxes/');
+		} elseif (strpos($class, 'twer_admin') !== false ) {
+			$path = $this->getPathByClassName($class, 'admin/');
 		}
 
 		if ( empty( $path ) || ! $this->load_file( $path . $file ) ) {
-			$this->load_file( $this->include_path . $file );
+      $loadedPath = $this->getClassPath($class);
+			$this->load_file( $loadedPath . $file );
 		}
 	}
+
+  public function isProClass( string $className ): string {
+    return strpos( $className, 'trewelerpro' ) !== false;
+  }
+
+  public function getClassPath( string $className ): string {
+    return $this->isProClass( $className ) ? $this->include_path_pro : $this->include_path;
+  }
+
+  public function getPathByClassName( string $className, string $destination ) : string {
+    return $this->getClassPath( $className ) . $destination;
+  }
 
 	/**
 	 * Take a class name and turn it into a file name.
@@ -69,7 +86,10 @@ class TWER_Autoloader {
 	 * @return string
 	 */
 	private function get_file_name_from_class( $class ) {
-		return 'class-' . str_replace( '_', '-', $class ) . '.php';
+    $array = explode( '\\', $class );
+    $className = end( $array );
+
+		return 'class-' . str_replace( '_', '-', $className ) . '.php';
 	}
 
 	/**

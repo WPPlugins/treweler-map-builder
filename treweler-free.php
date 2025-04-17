@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Treweler Map Builder
  * Description: Create customized maps and describe the surroundings with a multi-featured, WordPress and Mapbox based, Treweler plugin.
- * Version: 1.01
+ * Version: 1.02
  * Author: Aisconverse
  * Plugin URI: https://treweler.com/
  * Author URI: https://aisconverse.com/
@@ -18,13 +18,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
+@ini_set('memory_limit', '4000M');
+
 if ( ! defined( 'TWER_VERSION' ) ) {
-  define( 'TWER_VERSION', '1.01' );
+  define( 'TWER_VERSION', '1.02' );
 }
 
 if ( ! defined( 'TWER_PLUGIN_FILE' ) ) {
   define( 'TWER_PLUGIN_FILE', __FILE__ );
 }
+
+// Load core packages and the autoloader.
+require __DIR__ . '/libs/autoload.php';
+
 
 // Include the main Treweler class.
 if ( ! class_exists( 'Treweler', false ) ) {

@@ -52,7 +52,7 @@ class TWER_AJAX {
   /**
    * Send headers for TWER Ajax Requests.
    *
-   * @since 2.5.0
+   * @since 1.14
    */
   private static function twer_ajax_headers() {
     if ( ! headers_sent() ) {

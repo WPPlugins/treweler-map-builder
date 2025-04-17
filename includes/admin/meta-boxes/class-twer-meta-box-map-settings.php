@@ -38,8 +38,9 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
   }
 
   protected function set_fields() {
-    $this->fields = [
+	 $defaultMapBoxStyle = twerGetDefaultMapStyle();
 
+    $this->fields = [
       [
         'type'        => 'select',
         'name'        => 'map_styles',
@@ -48,18 +49,31 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
         'label'       => esc_html__( 'Styles', 'treweler' ),
         'options'     => [
           "mapbox://styles/mapbox/streets-v12"                  => esc_html__( 'Streets', 'treweler' ),
-          "mapbox://styles/mapbox/outdoors-v12"                 => esc_html__( 'Outdoors', 'treweler' ),
-          "mapbox://styles/mapbox/light-v11"                    => esc_html__( 'Streets Light', 'treweler' ),
-          "mapbox://styles/mapbox/dark-v11"                     => esc_html__( 'Streets Dark', 'treweler' ),
-          "mapbox://styles/mapbox/satellite-v9"                 => esc_html__( 'Satellite', 'treweler' ),
-          "mapbox://styles/mapbox/satellite-streets-v12"        => esc_html__( 'Satellite Streets', 'treweler' ),
-          "mapbox://styles/mapbox/navigation-day-v1"    => esc_html__( 'Navigation Day', 'treweler' ),
-          "mapbox://styles/mapbox/navigation-night-v1"  => esc_html__( 'Navigation Night', 'treweler' ),
-          "mapbox://styles/mapbox/navigation-guidance-day-v4"   => esc_html__( 'Navigations Guidance Day', 'treweler' ),
-          "mapbox://styles/mapbox/navigation-guidance-night-v4" => esc_html__( 'Navigations Guidance Night', 'treweler' ),
+	        "mapbox://styles/mapbox/outdoors-v12"                 => esc_html__( 'Outdoors', 'treweler' ),
+	        "mapbox://styles/mapbox/light-v11"                    => esc_html__( 'Streets Light', 'treweler' ),
+	        "mapbox://styles/mapbox/dark-v11"                     => esc_html__( 'Streets Dark', 'treweler' ),
+          $defaultMapBoxStyle => esc_html__( 'Standard', 'treweler' ),
+	        "mapbox://styles/mapbox/satellite-v9"                 => esc_html__( 'Satellite', 'treweler' ),
+	        "mapbox://styles/mapbox/satellite-streets-v12"        => esc_html__( 'Satellite Streets', 'treweler' ),
+	        "mapbox://styles/mapbox/navigation-day-v1"            => esc_html__( 'Navigation Day', 'treweler' ),
+	        "mapbox://styles/mapbox/navigation-night-v1"          => esc_html__( 'Navigation Night', 'treweler' ),
+	        "mapbox://styles/mapbox/navigation-guidance-day-v4"   => esc_html__( 'Navigations Guidance Day', 'treweler' ),
+	        "mapbox://styles/mapbox/navigation-guidance-night-v4" => esc_html__( 'Navigations Guidance Night', 'treweler' ),
         ],
         'selected'    => 'mapbox://styles/mapbox/streets-v12'
       ],
+	    [
+		    'type'        => 'select',
+		    'name'        => 'map_light_preset',
+		    'group_class' => 'form-group col-12',
+		    'options'     => [
+			    'day'   => esc_html__( 'Day', 'treweler' ),
+			    'night' => esc_html__( 'Night', 'treweler' ),
+			    'dusk'   => esc_html__( 'Dusk', 'treweler' ),
+			    'dawn'  => esc_html__( 'Dawn', 'treweler' ),
+		    ],
+		    'selected'    => 'day'
+	    ],
       [
         'type'        => 'text',
         'name'        => 'map_custom_style',
@@ -222,7 +236,9 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
   public function add_old_capability( $fields, $metabox ) {
     $post_id = get_the_ID();
     $post_meta_old = get_post_meta( $post_id );
-
+	  $meta = twer_get_data();
+	  $defaultMapStyle = twerGetDefaultMapStyle();
+	  $mapStyle = $meta->map_styles ?? 'mapbox://styles/mapbox/streets-v12';
     $nonce = isset($post_meta_old['_treweler_noncefield'][0]) ? true : false;
 
     if(!$nonce) {
@@ -321,6 +337,15 @@ class TWER_Meta_Box_Map_Settings extends TWER_Meta_Boxes {
       unset( $field );
     }
 
+
+	  foreach ( $fields as &$field ) {
+		  if ( $field['id'] === 'map_light_preset' ) {
+			  if($mapStyle !== $defaultMapStyle) {
+				  $field['row_class'] = implode( ' ', array_merge( [ $field['row_class'] ], [ 'd-none' ] ) );
+			  }
+		  }
+	  }
+		  unset( $field );
     return $fields;
   }
 

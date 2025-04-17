@@ -338,7 +338,7 @@ class TWER_CATEGORY_SWITCHER {
                 const desc = props === null || props === void 0 ? void 0 : props.description;
                 props.showPopup = false;
                 const markerElement = TWER.createNewMarker(props, coords, desc);
-                TWER.markersDataDump[removedIndexesMarkers[i]].element = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
+                TWER.markersDataDump[removedIndexesMarkers[i]].element = new mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
 
                 TWER.__afterCreateNewMarker(markerElement, props);
               }
@@ -386,6 +386,8 @@ class TWER_CATEGORY_SWITCHER {
 
 __webpack_require__.r(__webpack_exports__);
 
+
+Fancybox.defaults.Hash = false;
 /**
  * Init Gallery Logic
  */
@@ -397,7 +399,7 @@ class TWER_GALLERY {
    * @param props
    */
   constructor(props) {
-    TWER_LIBS.fancybox.bind('[data-fancybox]', {
+    Fancybox.bind('[data-fancybox]', {
       closeButton: 'outside',
       template: {
         closeButton: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.00146L22.9988 23.0008" stroke="white" stroke-linecap="round"/><path d="M23 1L1.00094 22.9991" stroke="white" stroke-linecap="round"/></svg>'
@@ -493,6 +495,92 @@ class TWER_GALLERY {
 }
 
 /* harmony default export */ __webpack_exports__["default"] = (TWER_GALLERY);
+
+/***/ }),
+
+/***/ "./src/js/front/modules/layers.js":
+/*!****************************************!*\
+  !*** ./src/js/front/modules/layers.js ***!
+  \****************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/helpers/defineProperty */ "./node_modules/@babel/runtime/helpers/esm/defineProperty.js");
+
+
+
+
+class TwerLayers {
+  constructor(data) {
+    (0,_babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__["default"])(this, "layerMappings", {
+      place_labels: 'showPlaceLabels',
+      road_labels: 'showRoadLabels',
+      points_of_interest: 'showPointOfInterestLabels',
+      transit_labels: 'showTransitLabels'
+    });
+
+    this.mapStyle = data.style;
+    this.activeLayers = data.layers;
+    this.layersTypes = ['showPlaceLabels', 'showRoadLabels', 'showPointOfInterestLabels', 'showTransitLabels'];
+    TWER.map.on('style.load', () => {
+      if (data.customStyle === '') {
+        this.handleStyleLoad();
+      }
+    });
+  }
+
+  handleStyleLoad() {
+    if (this.mapStyle === 'mapbox://styles/mapbox/standard-beta') {
+      this.layersTypes.forEach(item => {
+        TWER.map.setConfigProperty('basemap', item, this.activeLayers.includes(item));
+      });
+    } else {
+      this.updateMapLayers();
+    }
+  }
+
+  setLayerVisibility(layerId, visibility) {
+    TWER.map.setLayoutProperty(layerId, 'visibility', visibility ? 'visible' : 'none');
+  }
+
+  updateLayerVisibility(layers, activeLayers, layerType) {
+    layers.forEach(layerId => {
+      this.setLayerVisibility(layerId, activeLayers.includes(layerType));
+    });
+  }
+
+  updateMapLayers() {
+    const layerGroups = {
+      showPlaceLabels: ['continent-label', 'country-label', 'state-label', 'settlement-major-label', 'settlement-minor-label', 'settlement-subdivision-label'],
+      showRoadLabels: ['road-exit-shield', 'road-label-simple', 'road-exit-shield-navigation', 'road-number-shield', 'road-number-shield-navigation', 'road-label-navigation', 'road-label', 'road-intersection'],
+      showPointOfInterestLabels: ['poi-label'],
+      showTransitLabels: ['airport-label', 'transit-label', 'ferry-aerialway-label'],
+      boundaries: ['admin-0-boundary-disputed', 'admin-0-boundary', 'admin-1-boundary', 'admin-0-boundary-bg', 'admin-1-boundary-bg'],
+      building_labels: ['block-number-label', 'building-number-label', 'building-entrance'],
+      buildings: ['building', 'building-underground', 'building-outline'],
+      natural_features: ['water-point-label', 'water-line-label', 'natural-point-label', 'natural-line-label', 'waterway-label'],
+      pedestrian_labels: ['golf-hole-label', 'path-pedestrian-label'],
+      pedestrian_roads: ['bridge-pedestrian', 'bridge-steps', 'bridge-path', 'bridge-pedestrian-case', 'bridge-steps-bg', 'bridge-path-bg', 'golf-hole-line', 'road-pedestrian', 'road-steps', 'road-path', 'road-pedestrian-case', 'road-steps-bg', 'road-path-bg', 'road-pedestrian-polygon-pattern', 'road-pedestrian-polygon-fill', 'tunnel-pedestrian', 'tunnel-steps', 'tunnel-path', 'gate-label', 'bridge-path-cycleway-piste', 'bridge-path-trail', 'road-path-cycleway-piste', 'road-path-trail', 'tunnel-path-cycleway-piste', 'tunnel-path-trail'],
+      transit: ['aerialway', 'bridge-rail-tracks', 'bridge-rail', 'road-rail-tracks', 'road-rail', 'ferry-auto', 'ferry', 'aeroway-line', 'aeroway-polygon'],
+      roads: ["bridge-oneway-arrow-white", "bridge-oneway-arrow-blue", "bridge-motorway-trunk-2", "bridge-major-link-2", "bridge-motorway-trunk-2-case", "bridge-major-link-2-case", "bridge-motorway-trunk", "bridge-primary", "bridge-secondary-tertiary", "bridge-street-low", "bridge-street", "bridge-major-link", "bridge-minor-link", "bridge-minor", "bridge-construction", "bridge-motorway-trunk-case", "bridge-major-link-case", "bridge-primary-case", "bridge-secondary-tertiary-case", "bridge-minor-link-case", "bridge-street-case", "bridge-minor-case", "crosswalks", "road-oneway-arrow-white", "road-oneway-arrow-blue", "level-crossing", "road-motorway-trunk", "road-primary", "road-secondary-tertiary", "road-street-low", "road-street", "road-major-link", "road-minor-link", "road-minor", "road-construction", "turning-feature", "road-motorway-trunk-case", "road-major-link-case", "road-primary-case", "road-secondary-tertiary-case", "road-minor-link-case", "road-street-case", "road-minor-case", "turning-feature-outline", "road-polygon", "tunnel-oneway-arrow-white", "tunnel-oneway-arrow-blue", "tunnel-motorway-trunk", "tunnel-primary", "tunnel-secondary-tertiary", "tunnel-street-low", "tunnel-street", "tunnel-major-link", "tunnel-minor-link", "tunnel-minor", "tunnel-construction", "tunnel-motorway-trunk-case", "tunnel-major-link-case", "tunnel-primary-case", "tunnel-secondary-tertiary-case", "tunnel-minor-link-case", "tunnel-street-case", "tunnel-minor-case", "bridge-simple", "bridge-case-simple", "road-simple", "tunnel-simple", "incident-startpoints-navigation", "incident-endpoints-navigation", "incident-closure-line-highlights-navigation", "incident-closure-lines-navigation", "traffic-bridge-oneway-arrow-white-navigation", "traffic-bridge-oneway-arrow-blue-navigation", "traffic-road-oneway-arrow-white-navigation", "traffic-road-oneway-arrow-blue-navigation", "traffic-tunnel-oneway-arrow-white-navigation", "traffic-tunnel-oneway-arrow-blue-navigation", "traffic-level-crossing-navigation", "traffic-bridge-road-motorway-trunk-navigation", "traffic-bridge-road-motorway-trunk-case-navigation", "traffic-bridge-road-major-link-navigation", "traffic-bridge-road-primary-navigation", "traffic-bridge-road-secondary-tertiary-navigation", "traffic-bridge-road-street-navigation", "traffic-bridge-road-minor-navigation", "traffic-bridge-road-link-navigation", "bridge-motorway-trunk-2-navigation", "bridge-major-link-2-navigation", "bridge-motorway-trunk-2-case-navigation", "bridge-major-link-2-case-navigation", "bridge-motorway-trunk-navigation", "bridge-primary-navigation", "bridge-secondary-tertiary-navigation", "bridge-street-navigation", "bridge-minor-navigation", "bridge-major-link-navigation", "bridge-construction-navigation", "bridge-motorway-trunk-case-navigation", "bridge-major-link-case-navigation", "bridge-primary-case-navigation", "bridge-secondary-tertiary-case-navigation", "bridge-street-case-navigation", "bridge-street-low-navigation", "bridge-minor-case-navigation", "turning-feature-navigation", "level-crossing-navigation", "traffic-tunnel-motorway-trunk-navigation", "road-motorway-trunk-navigation", "traffic-tunnel-major-link-navigation", "road-motorway-trunk-case-low-navigation", "traffic-tunnel-primary-navigation", "road-primary-navigation", "traffic-tunnel-secondary-tertiary-navigation", "road-secondary-tertiary-navigation", "traffic-tunnel-street-navigation", "road-street-navigation", "traffic-tunnel-minor-navigation", "traffic-tunnel-link-navigation", "road-minor-navigation", "road-major-link-navigation", "road-construction-navigation", "road-motorway-trunk-case-navigation", "road-major-link-case-navigation", "road-primary-case-navigation", "road-secondary-tertiary-case-navigation", "road-street-case-navigation", "road-street-low-navigation", "road-minor-case-navigation", "turning-feature-outline-navigation", "tunnel-motorway-trunk-navigation", "tunnel-primary-navigation", "tunnel-secondary-tertiary-navigation", "tunnel-street-navigation", "tunnel-minor-navigation", "tunnel-major-link-navigation", "tunnel-construction-navigation", "tunnel-motorway-trunk-case-navigation", "tunnel-major-link-case-navigation", "tunnel-primary-case-navigation", "tunnel-secondary-tertiary-case-navigation", "tunnel-street-case-navigation", "tunnel-street-low-navigation", "tunnel-minor-case-navigation"],
+      land_structure: ["land-structure-line", "land-structure-polygon", "pitch-outline", "landuse", "national-park", "landcover", "national-park_tint-band", "cliff", "wetland-pattern", "wetland"],
+      hillshade: ['hillshade'],
+      water_depth: ['water-depth'],
+      contour_lines: ['contour-label', 'contour-line']
+    };
+    TWER.map.getStyle().layers.map(layer => {
+      for (const [layerType, layerIds] of Object.entries(layerGroups)) {
+        if (layerIds.includes(layer.id)) {
+          this.setLayerVisibility(layer.id, this.activeLayers.includes(layerType));
+          break;
+        }
+      }
+    });
+  }
+
+}
+
+/* harmony default export */ __webpack_exports__["default"] = (TwerLayers);
 
 /***/ }),
 
@@ -954,6 +1042,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_category_switcher__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/category-switcher */ "./src/js/front/modules/category-switcher.js");
 /* harmony import */ var _modules_addons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/addons */ "./src/js/front/modules/addons.js");
 /* harmony import */ var _modules_tour__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/tour */ "./src/js/front/modules/tour.js");
+/* harmony import */ var _modules_layers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/layers */ "./src/js/front/modules/layers.js");
+
+
 
 
 
@@ -1020,7 +1111,7 @@ window.TWER = {
     this.currentMapPageId = data.mapPageId; //this.initAllMapMarkers();
     // Parse access token from php
 
-    TWER_MAPBOX.mapboxgl.accessToken = data.accessToken; // Set global cluster variable
+    mapboxgl.accessToken = data.accessToken; // Set global cluster variable
 
     TWER.clusterColor = data.clusterColor;
     TWER.allowCluster = data.allowCluster;
@@ -1049,9 +1140,16 @@ window.TWER = {
     } // Init map by values from php
 
 
-    TWER.map = new TWER_MAPBOX.mapboxgl.Map(params);
+    TWER.map = new mapboxgl.Map(params);
+    new _modules_layers__WEBPACK_IMPORTED_MODULE_5__["default"](data);
     TWER.map.on('style.load', () => {
       TWER.map.setFog({});
+
+      if (data.style === 'mapbox://styles/mapbox/standard-beta') {
+        if (data.mapLightPreset) {
+          TWER.map.setConfigProperty('basemap', 'lightPreset', data.mapLightPreset);
+        }
+      }
     }); // Disables the "drag to pan" interaction.
 
     if (data.disableDragPan) {
@@ -1059,13 +1157,13 @@ window.TWER = {
     } // Add Attribution Compact Control param
 
 
-    TWER.map.addControl(new TWER_MAPBOX.mapboxgl.AttributionControl({
+    TWER.map.addControl(new mapboxgl.AttributionControl({
       compact: data.compactAttribution
     }), data.attributionPosition); // Languanges Config
 
     if (data.mapLanguange !== 'browser') {
-      TWER_MAPBOX.mapboxgl.setRTLTextPlugin('https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-rtl-text/v0.2.3/mapbox-gl-rtl-text.js');
-      TWER.map.addControl(new TWER_MAPBOX.MapboxLanguage({
+      mapboxgl.setRTLTextPlugin('https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-rtl-text/v0.2.3/mapbox-gl-rtl-text.js');
+      TWER.map.addControl(new MapboxLanguage({
         defaultLanguage: data.mapLanguange
       }));
       setTimeout(function () {
@@ -1080,24 +1178,24 @@ window.TWER = {
 
 
     if (data.scaleControl) {
-      TWER.map.addControl(new TWER_MAPBOX.mapboxgl.ScaleControl({
+      TWER.map.addControl(new mapboxgl.ScaleControl({
         maxWidth: 100,
-        unit: 'imperial'
+        unit: data.scaleControlUnit ? data.scaleControlUnit : 'imperial'
       }), data.scaleControlPosition);
     } // Add fullscreen control button
 
 
     if (data.fullscreenControl) {
-      TWER.map.addControl(new TWER_MAPBOX.mapboxgl.FullscreenControl(), data.fullscreenControlPosition);
+      TWER.map.addControl(new mapboxgl.FullscreenControl(), data.fullscreenControlPosition);
     } // Add search control field
 
 
     if (data.searchControl) {
-      TWER.MapboxGeocoder = new TWER_MAPBOX.MapboxGeocoder({
-        accessToken: TWER_MAPBOX.mapboxgl.accessToken,
+      TWER.MapboxGeocoder = new MapboxGeocoder({
+        accessToken: mapboxgl.accessToken,
         zoom: 14,
         placeholder: data.searchControlPlaceholder,
-        mapboxgl: TWER_MAPBOX.mapboxgl,
+        mapboxgl: mapboxgl,
         marker: false
       });
       TWER.map.addControl(TWER.MapboxGeocoder, data.searchControlPosition);
@@ -1105,7 +1203,7 @@ window.TWER = {
 
 
     if (data.zoomControl) {
-      TWER.map.addControl(new TWER_MAPBOX.mapboxgl.NavigationControl(), data.zoomControlPosition);
+      TWER.map.addControl(new mapboxgl.NavigationControl(), data.zoomControlPosition);
     } // Enable/disable shortcode scrollzoom
 
 
@@ -1225,7 +1323,7 @@ window.TWER = {
             const props = feature.properties;
             const desc = props === null || props === void 0 ? void 0 : props.description;
             const markerElement = TWER.createNewMarker(props, coords, desc);
-            marker.element = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
+            marker.element = new mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
 
             TWER.__afterCreateNewMarker(markerElement, props, coords);
 
@@ -1406,7 +1504,7 @@ window.TWER = {
                 const coords = clustersData[i].geometry.coordinates;
                 let clusterElement = TWER.createNewCluster(props);
                 let cluster = {};
-                cluster.element = new TWER_MAPBOX.mapboxgl.Marker(clusterElement).setLngLat(coords).addTo(TWER.map); //console.log(clusterElement, cluster);
+                cluster.element = new mapboxgl.Marker(clusterElement).setLngLat(coords).addTo(TWER.map); //console.log(clusterElement, cluster);
 
                 cluster.feature = clustersData[i];
                 cluster.show = true;
@@ -1489,7 +1587,7 @@ window.TWER = {
   },
   addMarker: function (props, coords) {
     const markerElement = this.createNewMarker1(props, coords, '');
-    this.markerLocation = new TWER_MAPBOX.mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
+    this.markerLocation = new mapboxgl.Marker(markerElement).setLngLat(coords).addTo(TWER.map);
   },
   setMarkerStyle: function (props) {
     this.markerLocationProps = { ...this.markerLocationProps,
@@ -1692,7 +1790,7 @@ window.TWER = {
         } // Show popup after marker click
 
 
-        const popup = new TWER_MAPBOX.mapboxgl.Popup({
+        const popup = new mapboxgl.Popup({
           closeButton: false,
           className: classLists,
           closeOnClick: false,
@@ -2266,7 +2364,7 @@ window.TWER = {
         } // Show popup after marker click
 
 
-        const popup = new TWER_MAPBOX.mapboxgl.Popup({
+        const popup = new mapboxgl.Popup({
           className: classLists,
           closeButton: false,
           closeOnClick: false,
@@ -2309,4 +2407,3 @@ window.TWER = {
 }();
 /******/ })()
 ;
-//# sourceMappingURL=treweler.js.map

@@ -52,7 +52,7 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
                         <div class="tab-content" id="twer-Nav-tabContent">
 
                             <!-- Styles -->
-                            <div class="tab-pane tab-style fade show active" style="position: relative;" id="twer-nav-route-style" role="tabpanel"
+                            <div class="tab-pane tab-style fade show active" id="twer-nav-route-style" role="tabpanel"
                                  aria-labelledby="twer-nav-popup-tab">
                                 <div class="table-responsive">
                                     <table class="table twer-table twer-table--cells-3">
@@ -154,7 +154,7 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
 
 
                             <!-- GPX -->
-                            <div class="tab-pane fade" id="twer-nav-route-gpx" style="position: relative;" role="tabpanel" aria-labelledby="twer-nav-popup-tab"><?php twerGoToProNotice(); ?></div>
+                            <div class="tab-pane fade" style="position: relative;" id="twer-nav-route-gpx" role="tabpanel" aria-labelledby="twer-nav-popup-tab"><?php twerGoToProNotice(); ?></div>
                             <!-- End of GPX -->
 
                         </div>

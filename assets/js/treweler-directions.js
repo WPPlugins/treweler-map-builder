@@ -106,7 +106,7 @@ class TrewelerDirections {
     (0,_babel_runtime_helpers_defineProperty__WEBPACK_IMPORTED_MODULE_0__["default"])(this, "startCoordinates", []);
 
     this.directions = new MapboxDirections({
-      accessToken: TWER_MAPBOX.mapboxgl.accessToken,
+      accessToken: mapboxgl.accessToken,
       unit: 'metric',
       profile: `mapbox/${TWER.data.directions.profile}`,
       interactive: false,
@@ -348,4 +348,3 @@ class TrewelerDirections {
 }();
 /******/ })()
 ;
-//# sourceMappingURL=treweler-directions.js.map

@@ -3,9 +3,9 @@ Contributors: aisconverse
 Donate link: https://treweler.com/
 Tags: map, mapbox, interactive map, map markers, travel map, map embed, store locator, world map, gpx, routes, boundaries, interactive tour
 Requires at least: 5.7
-Tested up to: 6.3
+Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.01
+Stable tag: 1.02
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -25,10 +25,14 @@ These features are available in the free version of the plugin, which can be dow
 * Display full-screen maps using any WordPress page.
 * Publish your map in any place using shortcode functionality and settings.
 * Great choice of pre-installed map styles.
+* Mapbox Standard map style with 3D environment.
+* Day, Dusk, Dawn and Night light presets for the Mapbox Standard style.
 * Ability to create your own style using Mapbox Design Studio.
+* Ability to hide layers for classic and custom map styles.
 * The initial geographical center and zoom level.
 * Using the same map with different initial point and zoom settings.
 * Setting the display of standard map controls such as Distance Scale, Fullscreen, Search, Zoom & Pan, Geocoder and Geolocation.
+* Imperial, metric and nautical units for the distance scale control.
 * Manage the display of the required Mapbox logo and text attribution.
 * Сhanging the language of text labels on maps.
 * The “Geolocation” control to manually obtain the user’s current location.
@@ -128,6 +132,8 @@ These features are only available with a [Treweler Pro](https://treweler.com/) l
 * Setting default value for sorting by distance.
 * Setting distance sorting in either kilometers or miles.
 * Intuitive address search with auto-completion.
+* Left or right position of the sidebar.
+* Option to close the locator sidebar by default.
 
 = 🔖 Filters & Filtering =
 
@@ -166,6 +172,15 @@ These features are only available with a [Treweler Pro](https://treweler.com/) l
 * Use the following types of custom fields: text & title, link, email, phone, separator, button, line, number, true/false, multiselect, custom HTML, categories.
 * Edit custom fields text information, and change their style and order.
 * Default and custom values.
+* Audio player shortcode for the “Custom HTML” custom field.
+
+= 📥 Marker Importer =
+
+* Import markers and their associated data from Google Sheets.
+* Create multiple imports, each linked to separate Google spreadsheet.
+* Select a particular page within the spreadsheet from which the data will be imported.
+* Import data for both standard and custom marker field.
+* Choose from different rules to remove existing markers when importing new data.
 
 == Installation ==
 
@@ -229,7 +244,14 @@ After you have downloaded the plugin zip file, you can upload and install it thr
 15. Treweler Pro. USA States Population Interactive Boundaries.
 
 == Changelog ==
-= 1.1 - 2023-08-04 =
+= 1.02 - 2023-10-26 =
+* Added - New Mapbox Standard map style with 3D environment
+* Added - Day, Dusk, Dawn and Night light presets for the Mapbox Standard style
+* Added - Ability to hide layers for classic and Standard map styles
+* Added - Imperial, metric and nautical units for the distance scale control
+* Fixed - Minor fixes and improvements
+
+= 1.01 - 2023-08-04 =
 * Added - Marker offset on click
 * Added - Custom CSS classes for maps
 * Added - Popup close icon
@@ -243,5 +265,5 @@ After you have downloaded the plugin zip file, you can upload and install it thr
 * Initial release
 
 == Upgrade Notice ==
-= 1.1 =
-Please update to 1.1 or above for the latest stability improvements.
+= 1.02 =
+Please update to 1.02 or above for the latest stability improvements.

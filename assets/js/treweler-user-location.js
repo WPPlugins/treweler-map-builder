@@ -115,6 +115,7 @@ class TrewelerUserLocation {
 
     this.initGeolocateControl();
     this.hideGeolocateControl();
+    this.addGeolocateControlStyle();
     this.setGeolocationMarkerStyle();
     this.detectUserLocation();
   }
@@ -238,7 +239,7 @@ class TrewelerUserLocation {
 
           if (!this.isCenteredMapOnLoadUserLocation() && this.isUserAutoGeolocation()) {
             const position = window.TWER_GEOLOCATE._lastKnownPosition;
-            const center = new TWER_MAPBOX.mapboxgl.LngLat(position.coords.longitude, position.coords.latitude);
+            const center = new mapboxgl.LngLat(position.coords.longitude, position.coords.latitude);
             const radius = position.coords.accuracy;
             const bearing = TWER.map.getBearing();
             const options = this.extend({
@@ -256,7 +257,7 @@ class TrewelerUserLocation {
             window.TWER_GEOLOCATE._geolocateButton.classList.add('mapboxgl-ctrl-geolocate-active');
 
             window.TWER_GEOLOCATE._updateCamera = position => {
-              const center = new TWER_MAPBOX.mapboxgl.LngLat(position.coords.longitude, position.coords.latitude);
+              const center = new mapboxgl.LngLat(position.coords.longitude, position.coords.latitude);
               const radius = position.coords.accuracy;
               const bearing = TWER.map.getBearing();
               const options = this.extend({
@@ -290,7 +291,7 @@ class TrewelerUserLocation {
   }
 
   initGeolocateControl() {
-    window.TWER_GEOLOCATE = new TWER_MAPBOX.mapboxgl.GeolocateControl({
+    window.TWER_GEOLOCATE = new mapboxgl.GeolocateControl({
       positionOptions: {
         enableHighAccuracy: true
       },
@@ -316,6 +317,12 @@ class TrewelerUserLocation {
           geolocateSource: false
         });
       };
+    }
+  }
+
+  addGeolocateControlStyle() {
+    if (TWER.data.geolocateControlStyle === 'treweler-style') {
+      window.TWER_GEOLOCATE._container.classList.add('twer-geolocation-control');
     }
   }
 

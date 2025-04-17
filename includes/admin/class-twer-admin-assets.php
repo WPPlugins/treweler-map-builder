@@ -23,11 +23,10 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
     public function __construct() {
       add_action( 'admin_enqueue_scripts', [ $this, 'admin_styles' ] );
       add_action( 'admin_enqueue_scripts', [ $this, 'admin_scripts' ] );
-      add_action( 'admin_print_scripts', [ $this, 'admin_print_scripts' ] );
       add_action( 'admin_footer', [ $this, 'print_uploader_scripts' ], 1 );
       add_action( 'admin_head', [ $this, 'printAdminHeadStyles' ], 1 );
 
-      add_action('admin_enqueue_scripts', [$this, 'admin_scripts_unloader'], 999);
+      add_action( 'admin_enqueue_scripts', [ $this, 'admin_scripts_unloader' ], 999 );
     }
 
     function admin_scripts_unloader() {
@@ -83,30 +82,35 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
       $suffix = defined( 'STYLE_DEBUG' ) && STYLE_DEBUG ? '' : '.min';
 
 
+      if ( in_array( $screen_id, twerGetScreenIdsUsedMapbox(), true ) ) {
+        wp_enqueue_style( 'treweler-mapbox-lib-style', 'https://api.mapbox.com/mapbox-gl-js/v3.0.0-beta.5/mapbox-gl.css', [], TWER_VERSION );
+        wp_enqueue_style( 'treweler-mapbox-lib-geocoder-style', 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css', [], TWER_VERSION );
+        wp_enqueue_style( 'treweler-mapbox-lib-draw-style', 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-draw/v1.4.2/mapbox-gl-draw.css', [], TWER_VERSION );
+      }
+
       if ( TWER_IS_FREE && in_array( $screen_id, twer_get_free_screen_ids() ) ) {
         wp_enqueue_style( 'treweler-free', TWER()->plugin_url() . '/assets/css/treweler-free' . $suffix . '.css', [], TWER_VERSION );
       }
 
+      if ( in_array( $screen_id, twerGetScreenIdsUsedMaterialIcons(), true ) ) {
+        wp_enqueue_style( 'treweler-icons', 'https://fonts.googleapis.com/css2?family=Material+Icons&display=block', [], TWER_VERSION );
+      }
+
+      if ($screen_id === 'page' ) {
+        wp_enqueue_style( 'treweler-style', TWER()->plugin_url() . '/assets/css/treweler-admin-new' . $suffix . '.css', [], TWER_VERSION );
+      }
+
+      if ( $screen_id === 'marker' ) {
+        wp_enqueue_style( 'treweler-style', TWER()->plugin_url() . '/assets/css/treweler-admin-markers' . $suffix . '.css', [], TWER_VERSION );
+      }
+
+      if ( $screen_id === 'treweler_page_treweler-settings' ) {
+        wp_enqueue_style( 'treweler-style', TWER()->plugin_url() . '/assets/css/treweler-admin-new' . $suffix . '.css', [], TWER_VERSION );
+      }
 
       // Register admin styles.
-      if ( in_array( $screen_id, twer_get_screen_ids() ) || $screen_id === 'page' ) {
-        if ( $screen_id === 'marker' || $screen_id === 'twer-templates' ) {
-          wp_enqueue_style( 'treweler-icons', 'https://fonts.googleapis.com/css2?family=Material+Icons&display=block', [], TWER_VERSION );
-        }
-
-        if ( $screen_id !== 'twer-custom-fields' && $screen_id !== 'treweler_page_treweler-settings' && $screen_id !== 'page' ) {
-          wp_enqueue_style( 'treweler-mapbox', TWER()->plugin_url() . '/assets/css/treweler-mapbox' . $suffix . '.css', [], TWER_VERSION );
-        }
-
-        if ( $screen_id === 'twer-custom-fields' || $screen_id === 'twer-templates' || $screen_id === 'twer-shapes' || $screen_id === 'page'  ) {
-          wp_enqueue_style( 'treweler-style', TWER()->plugin_url() . '/assets/css/treweler-admin-new' . $suffix . '.css', [], TWER_VERSION );
-        } elseif ( $screen_id === 'marker' ) {
-          wp_enqueue_style( 'treweler-style', TWER()->plugin_url() . '/assets/css/treweler-admin-markers' . $suffix . '.css', [], TWER_VERSION );
-        } elseif ( $screen_id === 'treweler_page_treweler-settings' ) {
-          wp_enqueue_style( 'treweler-style', TWER()->plugin_url() . '/assets/css/treweler-settings' . $suffix . '.css', [], TWER_VERSION );
-        } else {
+      if ( $screen_id === 'map' || $screen_id === 'route' || $screen_id === 'marker' ) {
           wp_enqueue_style( 'treweler-style', TWER()->plugin_url() . '/assets/css/treweler-admin' . $suffix . '.css', [], TWER_VERSION );
-        }
       }
     }
 
@@ -115,6 +119,7 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
      * Enqueue scripts.
      */
     public function admin_scripts() {
+
       $screen = get_current_screen();
       $screen_id = $screen->id ?? '';
       $suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
@@ -137,17 +142,25 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
         'default_colors'   => $defaultColors
       ];
 
+	    if ( in_array( $screen_id, twerGetScreenIdsUsedMapbox(), true ) ) {
+
+            wp_enqueue_script( 'treweler-mapbox-lib', 'https://api.mapbox.com/mapbox-gl-js/v3.0.0-beta.5/mapbox-gl.js', [ 'jquery' ], TWER_VERSION, true );
+
+		    wp_enqueue_script( 'treweler-mapbox-lib-geocoder', 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js', [ 'jquery' ], TWER_VERSION, true );
+		    wp_enqueue_script( 'treweler-mapbox-lib-draw', 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-draw/v1.4.2/mapbox-gl-draw.js', [ 'jquery' ], TWER_VERSION, true );
+	    }
+
       // Register scripts.
       if ( in_array( $screen_id, twer_get_screen_ids() ) ) {
-
-
 
         wp_enqueue_media();
         wp_enqueue_script( 'jquery-ui-slider' );
         wp_enqueue_script( 'jquery-ui-sortable' );
 
+
         if ( $screen_id !== 'twer-custom-fields' && $screen_id !== 'treweler_page_treweler-settings' ) {
-          wp_enqueue_script( 'treweler-mapbox', TWER()->plugin_url() . '/assets/js/treweler-mapbox' . $suffix . '.js', [ 'jquery' ], TWER_VERSION, true );
+          //wp_enqueue_script( 'treweler-mapbox', TWER()->plugin_url() . '/assets/js/treweler-mapbox' . $suffix . '.js', [ 'jquery' ], TWER_VERSION, true );
+
         }
 
         if ( $screen_id !== 'twer-shapes' && $screen_id !== 'treweler_page_treweler-settings' ) {
@@ -156,12 +169,6 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
 
         if ( $screen_id === 'map' ) {
           wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-map' . $suffix . '.js', [ 'jquery', 'jquery-ui-sortable' ], TWER_VERSION, true );
-          if(!TWER_IS_FREE) {
-            wp_enqueue_script( 'treweler-boundaries', TWER()->plugin_url() . '/assets/js/treweler-manage-boundaries' . $suffix . '.js', [ 'treweler-script' ], TWER_VERSION, true );
-            wp_enqueue_script( 'treweler-store-locator', TWER()->plugin_url() . '/assets/js/treweler-manage-store-locator' . $suffix . '.js', [ 'treweler-script' ], TWER_VERSION, true );
-            wp_enqueue_script( 'treweler-tour', TWER()->plugin_url() . '/assets/js/treweler-manage-tour' . $suffix . '.js', ['treweler-script'], TWER_VERSION, true );
-          }
-
           wp_enqueue_script( 'treweler-shortcode', TWER()->plugin_url() . '/assets/js/treweler-manage-shortcode' . $suffix . '.js', [ 'treweler-script' ], TWER_VERSION, true );
         } elseif ( $screen_id === 'marker' ) {
 
@@ -178,7 +185,7 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
             foreach ( $cpt_templates as $template ) {
               $id = isset( $template->ID ) ? $template->ID : 0;
               $meta = twer_get_data( $id );
-              $meta->uniqueTemplateCustomFieldsIds = twerGetUniqueCustomFieldsIds($id);
+              $meta->uniqueTemplateCustomFieldsIds = twerGetUniqueCustomFieldsIds( $id );
               $templates[ $id ] = $meta;
             }
 
@@ -187,68 +194,13 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
 
           wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-marker' . $suffix . '.js', [ 'jquery', 'jquery-ui-sortable' ], TWER_VERSION, true );
         } elseif ( $screen_id === 'route' ) {
-          wp_enqueue_script( 'treweler-mapbox-draw', TWER()->plugin_url() . '/assets/js/treweler-mapbox-draw' . $suffix . '.js', [ 'jquery' ], TWER_VERSION, true );
+          //wp_enqueue_script( 'treweler-mapbox-draw', TWER()->plugin_url() . '/assets/js/treweler-mapbox-draw' . $suffix . '.js', [ 'jquery' ], TWER_VERSION, true );
           wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-manage-routes' . $suffix . '.js', [ 'jquery', 'jquery-ui-slider', 'jquery-ui-sortable', 'wp-i18n' ], TWER_VERSION, true );
-        } elseif ( $screen_id === 'twer-custom-fields' ) {
-          wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-custom-fields' . $suffix . '.js', [], TWER_VERSION, true );
-          wp_deregister_script( 'autosave' );
-          wp_dequeue_script( 'autosave' );
-        } elseif ( $screen_id === 'twer-templates' ) {
-          wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-templates' . $suffix . '.js', [ 'jquery', 'jquery-ui-sortable' ], TWER_VERSION, true );
-          wp_deregister_script( 'autosave' );
-          wp_dequeue_script( 'autosave' );
-        } elseif ( $screen_id === 'twer-shapes' ) {
-          wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-draw-shapes' . $suffix . '.js', null, TWER_VERSION, true );
-
-          $maps_posts = get_posts( [
-            'post_type'      => 'map',
-            'post_status'    => 'publish',
-            'posts_per_page' => - 1,
-            'orderby'        => 'title',
-            'order'          => 'ASC'
-          ] );
-          $maps = [];
-          if ( ! empty( $maps_posts ) ) {
-            foreach ( $maps_posts as $map_post ) {
-              $id = isset( $map_post->ID ) ? $map_post->ID : 0;
-              $map_style = trim( get_post_meta( $id, '_treweler_map_custom_style',
-                true ) ) != "" ? get_post_meta( $id, '_treweler_map_custom_style',
-                true ) : get_post_meta( $id, '_treweler_map_styles', true );
-              $mapProjection = get_post_meta($id, '_treweler_map_projection', true);
-              $maps[ $id ] = [ 'style' =>  $map_style, 'projection' => $mapProjection ];
-            }
-          }
-          $wp_localize_script['maps'] = $maps;
-
-          global $post;
-          $post_id = isset( $post->ID ) ? $post->ID : 0;
-          $map_id = get_post_meta( $post_id, '_treweler_map_id', true );
-
-
-          $current_style_map = 'mapbox://styles/mapbox/streets-v12';
-          $mapProjection = 'mercator';
-
-          if ( ! empty( $map_id ) ) {
-            if ( is_array( $map_id ) ) {
-              $current_style_map_id = $map_id[0];
-            } else {
-              $current_style_map_id = $map_id;
-            }
-
-            $current_style_map = trim( get_post_meta( $current_style_map_id, '_treweler_map_custom_style',
-              true ) ) != "" ? get_post_meta( $current_style_map_id, '_treweler_map_custom_style',
-              true ) : get_post_meta( $current_style_map_id, '_treweler_map_styles', true );
-
-            $mapProjection = get_post_meta($current_style_map_id, '_treweler_map_projection', true);
-            $mapProjection = !empty($mapProjection) ? $mapProjection : 'mercator';
-          }
-
-          $wp_localize_script['current_style_map'] = $current_style_map;
-          $wp_localize_script['mapProjection'] = $mapProjection;
-
         } elseif ( $screen_id === 'treweler_page_treweler-settings' ) {
           wp_enqueue_script( 'treweler-script', TWER()->plugin_url() . '/assets/js/treweler-settings' . $suffix . '.js', [ 'jquery', 'wp-i18n' ], TWER_VERSION, true );
         }
+
+
 
         wp_localize_script( 'treweler-script', 'twer_ajax', $wp_localize_script );
 
@@ -273,18 +225,6 @@ if ( ! class_exists( 'TWER_Admin_Assets', false ) ) :
       wp_set_script_translations( 'treweler-script', 'treweler' );
     }
 
-    /**
-     * Disable auto save posts for custom fields
-     *
-     * @return void
-     */
-    public function admin_print_scripts() {
-      global $post;
-      $post_id = isset( $post->ID ) ? $post->ID : 0;
-      if ( get_post_type( $post_id ) === 'twer-custom-fields' || get_post_type( $post_id ) === 'twer-templates' ) {
-        wp_deregister_script( 'autosave' );
-      }
-    }
 
   }
 

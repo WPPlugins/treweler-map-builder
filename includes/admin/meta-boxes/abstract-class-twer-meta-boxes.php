@@ -368,6 +368,20 @@ abstract class TWER_Meta_Boxes {
             $field['extra'] = $this->prepare( $field['extra'], [ 'is_group' => true, 'group_name' => $field['name'] . '_extra', 'group_row_id' => $field['row_id'] ] );
           }
           break;
+        case 'radios' :
+
+          if ( isset( $meta->$meta_key ) ) {
+            if ( $is_group ) {
+              $checked = isset( $meta->$meta_key[ $meta_value ] ) ? $meta->$meta_key[ $meta_value ] : $field['selected'];
+            } else {
+              $checked = $meta->$meta_key;
+            }
+          } else {
+            $checked = $field['selected'];
+          }
+
+          $field['selected'] = is_array( $checked ) ? reset( $checked ) : $checked;
+          break;
         case 'checkbox' :
 
           if ( isset( $meta->$meta_key ) ) {
@@ -451,8 +465,11 @@ abstract class TWER_Meta_Boxes {
         'group_class'    => 'form-group col col-220',
         'class'          => 'form-control form-control-sm',
         'checkbox_class' => 'twer-switcher',
+        'option_disabled' => null,
+        'option_hidden' => null,
         'help'           => '',
         'note'           => '',
+        'bottom_note'           => '',
         'id'             => $id,
         'placeholder'    => '',
         'label_inline'   => '',

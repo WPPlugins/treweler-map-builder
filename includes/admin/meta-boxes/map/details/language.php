@@ -99,7 +99,7 @@ function getLanguageSettings() {
             isset( $meta_data->map_languanges ) ? (array) $meta_data->map_languanges : [] )
         ]
       ],
-      'help'  => esc_html__( 'Language settings are not fully supported for Streets, Outdoors, Satellite and custom styles.',
+      'help'  => esc_html__( 'Language settings are not fully supported for Standard, Streets, Outdoors, Satellite and custom styles.',
         'treweler' )
     ],
   ];

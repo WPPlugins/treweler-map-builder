@@ -13,13 +13,15 @@
                 <input type="hidden" name="{$field.name}" value="" {' '|implode:$field.atts}>
                 {$field.name="`$field.name`[]"}
                 {if in_array('disabled', $field.atts)}
-                    {html_options id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected disabled="disabled" multiple="multipe"}
+                    {html_options_extended option_hidden=$field.option_hidden option_disabled=$field.option_disabled id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected disabled="disabled" multiple="multipe"}
                 {else}
-                {html_options id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected multiple="multipe"}
+                {html_options_extended option_hidden=$field.option_hidden option_disabled=$field.option_disabled id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected multiple="multipe"}
                 {/if}
             {else}
-                {html_options id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected}
+                {html_options_extended option_hidden=$field.option_hidden option_disabled=$field.option_disabled id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected}
             {/if}
+
+            {if !empty($field.spinner)}<span class="twer-input-spinner position-absolute spinner m-0"></span>{/if}
         {/if}
 
         {if 'selectNew' === $field.type}
@@ -27,7 +29,7 @@
                 <label for="{$field.id}">{$field.label_inline}</label>
             {/if}
 
-            {html_select id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected multiple=$field.isMultiple}
+            {html_select_extended id=$field.id class=$field.class name=$field.name options=$field.options selected=$field.selected multiple=$field.isMultiple}
         {/if}
 
 
@@ -36,6 +38,8 @@
             {if !empty($field.label_inline)}
                 <label for="{$field.id}">{$field.label_inline}</label>
             {/if}
+
+
 
             {if !empty($field.append)}<div class="input-group flex-nowrap input-group-sm">{/if}
             <input type="{$field.type}" class="{$field.class}" id="{$field.id}" name="{$field.name}" value="{$field.value}" placeholder="{$field.placeholder}" {' '|implode:$field.atts}>
@@ -50,6 +54,11 @@
             {if !empty($field.help)}
                 <a href="#" class="twer-help-tooltip" data-toggle="tooltip" title="{$field.help}"><span class="dashicons dashicons-editor-help"></span></a>
             {/if}
+
+            {if !empty($field.spinner)}<span class="twer-input-spinner position-absolute spinner m-0"></span>{/if}
+
+
+
         {/if}
 
         {if 'textarea' === $field.type}
@@ -66,7 +75,7 @@
             {if 'default' === $field.style}
                 <div class="form-check">
                     <input type="hidden" name="{$field.name}" value="" {' '|implode:$field.atts}>
-                    {html_checkboxes id=$field.id name=$field.name class="form-check-input" labels=false values=[true] checked=$field.checked}
+                    {html_checkboxes_extended id=$field.id name=$field.name class="form-check-input" labels=false values=[true] checked=$field.checked}
                     {if !empty($field.label_inline)}
                         <label class="form-check-label" for="{$field.id}">
                             {$field.label_inline}
@@ -81,9 +90,9 @@
                     {/if}
                     <span class="twer-switcher__inner">
                         {if in_array('disabled', $field.atts)}
-                            {html_checkboxes id=$field.id name=$field.name labels=false values=[true] checked=$field.checked disabled="disabled"}
+                            {html_checkboxes_extended id=$field.id name=$field.name labels=false values=[true] checked=$field.checked disabled="disabled"}
                         {else}
-                            {html_checkboxes id=$field.id name=$field.name labels=false values=[true] checked=$field.checked}
+                            {html_checkboxes_extended id=$field.id name=$field.name labels=false values=[true] checked=$field.checked}
                         {/if}
                         <span class="twer-switcher__slider"></span>
                     </span>
@@ -168,6 +177,13 @@
             <button type="button" class="{$field.class}">{$field.label_inline}</button>
         {/if}
 
+        {if 'radios' === $field.type}
+            {html_radios_extended name=$field.name atts=$field.atts options=$field.options label_ids=$field.label_ids selected=$field.selected separator=$field.separator}
+        {/if}
+
+        {if 'html' === $field.type}
+            {$field.value}
+        {/if}
 
 
         {if isset($field.extra)}
@@ -178,4 +194,12 @@
             </div>
         {/if}
     </div>
+
+    {if !empty($field.bottom_note)}
+        <div class="w-100"></div>
+
+            <div class="col-12">
+                <p style="font-size: 14px; margin-bottom: 0; margin-top: -1px;" class="description">{$field.bottom_note}</p>
+            </div>
+    {/if}
 {/if}

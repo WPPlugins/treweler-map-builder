@@ -380,9 +380,6 @@ __webpack_require__.r(__webpack_exports__);
 const {
   __
 } = wp.i18n;
-/**
- * Init All Uploads Logic
- */
 
 class TWER_UPLOADS {
   /**
@@ -398,8 +395,11 @@ class TWER_UPLOADS {
 
     $addAttach.forEach(element => {
       element.addEventListener('click', event => {
+        var _$attachWrap$dataset, _$attachWrap$dataset2, _$attachWrap$dataset3, _$attachWrap$dataset4;
+
         event.preventDefault();
         const $btn = event.target;
+        const $attachWrap = $btn.closest('.js-twer-attach-wrap');
         let xmlFrame;
 
         if (xmlFrame) {
@@ -408,28 +408,39 @@ class TWER_UPLOADS {
         }
 
         xmlFrame = wp.media({
-          title: __('Select image', 'treweler'),
+          title: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset = $attachWrap.dataset) === null || _$attachWrap$dataset === void 0 ? void 0 : _$attachWrap$dataset.title) || __('Select image', 'treweler'),
           button: {
-            text: __('Upload image', 'treweler')
+            text: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset2 = $attachWrap.dataset) === null || _$attachWrap$dataset2 === void 0 ? void 0 : _$attachWrap$dataset2.buttonText) || __('Upload image', 'treweler')
           },
           library: {
-            type: ['image']
+            type: ($attachWrap === null || $attachWrap === void 0 ? void 0 : (_$attachWrap$dataset3 = $attachWrap.dataset) === null || _$attachWrap$dataset3 === void 0 ? void 0 : (_$attachWrap$dataset4 = _$attachWrap$dataset3.libraryType) === null || _$attachWrap$dataset4 === void 0 ? void 0 : _$attachWrap$dataset4.split(',')) || ['image']
           },
           multiple: false
         });
         xmlFrame.on('select', () => {
-          var _$attachWrap$getEleme;
-
-          const xmlFrameFile = xmlFrame.state().get('selection').first();
-          const xmlUrl = xmlFrameFile.toJSON().url;
-          const xmlId = xmlFrameFile.toJSON().id;
-          const $attachWrap = $btn.closest('.js-twer-attach-wrap');
+          const xmlFrameFile = xmlFrame.state().get('selection').first().toJSON();
+          const xmlUrl = xmlFrameFile.url;
+          const xmlId = xmlFrameFile.id;
           const $thumbWrap = $attachWrap.getElementsByClassName('js-twer-attach-thumb')[0];
-          const $img = document.createElement('img');
-          $img.setAttribute('src', xmlUrl);
-          $img.setAttribute('alt', xmlFrameFile.changed.title);
-          (_$attachWrap$getEleme = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme === void 0 ? void 0 : _$attachWrap$getEleme.remove();
-          $thumbWrap.appendChild($img);
+
+          if (xmlFrameFile.type === 'application') {
+            var _$attachWrap$getEleme;
+
+            const $div = document.createElement('div');
+            $div.style.whiteSpace = 'nowrap';
+            $div.className = 'twer-app-file';
+            $div.innerText = xmlFrameFile.filename;
+            (_$attachWrap$getEleme = $attachWrap.getElementsByClassName('twer-app-file')[0]) === null || _$attachWrap$getEleme === void 0 ? void 0 : _$attachWrap$getEleme.remove();
+            $thumbWrap.appendChild($div);
+          } else {
+            var _$attachWrap$getEleme2;
+
+            const $img = document.createElement('img');
+            $img.setAttribute('src', xmlUrl);
+            $img.setAttribute('alt', xmlFrameFile.title);
+            (_$attachWrap$getEleme2 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme2 === void 0 ? void 0 : _$attachWrap$getEleme2.remove();
+            $thumbWrap.appendChild($img);
+          }
 
           if (!$btn.classList.contains('button')) {
             $btn.style.display = 'none';
@@ -445,13 +456,19 @@ class TWER_UPLOADS {
 
     $removeAttach.forEach(element => {
       element.addEventListener('click', event => {
-        var _$attachWrap$getEleme2;
-
         event.preventDefault();
         const $btn = event.target;
         const $attachWrap = $btn.closest('.js-twer-attach-wrap');
         const $thumbWrap = $attachWrap.getElementsByClassName('js-twer-attach-thumb')[0];
-        (_$attachWrap$getEleme2 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme2 === void 0 ? void 0 : _$attachWrap$getEleme2.remove();
+
+        if ($attachWrap.getElementsByClassName('twer-app-file')) {
+          $attachWrap.getElementsByClassName('twer-app-file')[0].remove();
+        } else {
+          var _$attachWrap$getEleme3;
+
+          (_$attachWrap$getEleme3 = $attachWrap.getElementsByTagName('img')[0]) === null || _$attachWrap$getEleme3 === void 0 ? void 0 : _$attachWrap$getEleme3.remove();
+        }
+
         $attachWrap.getElementsByTagName('input')[0].value = '';
         $btn.closest('.js-twer-attach-actions').style.display = 'none';
         $thumbWrap.getElementsByClassName('js-twer-attach-add')[0].style.display = 'block';
@@ -764,6 +781,7 @@ function toggleNotEditableFieldsNotice() {
             zoom = $('#setZoom').val().trim() !== '' ? $('#setZoom').val() : 0.00,
             map_style = $('#map_id option:selected').toArray().map(item => item.dataset.map_style),
             mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection),
+            mapLightPreset = $('#map_id option:selected').toArray().map(item => item.dataset.mapLightPreset),
             color = $('#markerColor').val(),
             halo_opacity = Number.isNaN(parseFloat($('#treweler-marker-halo-opacity').val())) ? 0.5 : parseFloat($('#treweler-marker-halo-opacity').val()),
             halo_color = hex2rgba($('#marker_halo_color').val(), halo_opacity),
@@ -785,7 +803,7 @@ function toggleNotEditableFieldsNotice() {
             markerHeightTriangle = Number.isNaN(parseFloat($('#treweler-marker-height-triangle').val())) ? 10 : parseFloat($('#treweler-marker-height-triangle').val());
 
         if (map_style.length <= 0) {
-          map_style = ['mapbox://styles/mapbox/streets-v12'];
+          map_style = ['mapbox://styles/mapbox/standard-beta'];
         }
 
         if (mapProjection.length <= 0) {
@@ -800,8 +818,8 @@ function toggleNotEditableFieldsNotice() {
           lat = 0.1;
         }
 
-        TWER_MAPBOX.mapboxgl.accessToken = tp;
-        map = new TWER_MAPBOX.mapboxgl.Map({
+        mapboxgl.accessToken = tp;
+        map = new mapboxgl.Map({
           container: 'marker_map',
           style: map_style[0],
           center: [lng, lat],
@@ -812,13 +830,19 @@ function toggleNotEditableFieldsNotice() {
             name: mapProjection[0]
           }
         });
+        map.on('style.load', () => {
+          if (map_style[0] === 'mapbox://styles/mapbox/standard-beta') {
+            let mapLightPresetString = mapLightPreset[0] ? mapLightPreset[0] : 'day';
+            map.setConfigProperty('basemap', 'lightPreset', mapLightPresetString);
+          }
+        });
         /**
          * Mapbox Geocoder
          */
 
-        let geocoder = new TWER_MAPBOX.MapboxGeocoder({
-          accessToken: TWER_MAPBOX.mapboxgl.accessToken,
-          mapboxgl: TWER_MAPBOX.mapboxgl,
+        let geocoder = new MapboxGeocoder({
+          accessToken: mapboxgl.accessToken,
+          mapboxgl: mapboxgl,
           marker: false
         });
         geocoder.on('result', function (e) {
@@ -868,7 +892,7 @@ function toggleNotEditableFieldsNotice() {
             defaultAnchor = 'center';
           }
 
-          marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+          marker = new mapboxgl.Marker(markerEle, {
             draggable: true,
             anchor: defaultAnchor
           }).setLngLat([lng, lat]).addTo(map);
@@ -895,7 +919,7 @@ function toggleNotEditableFieldsNotice() {
           markerEle.style.backgroundPosition = 'center center';
           markerEle.style.width = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : parseInt(iWidth) + 'px';
           markerEle.style.height = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : parseInt(iHeight) + 'px';
-          marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+          marker = new mapboxgl.Marker(markerEle, {
             draggable: true,
             anchor: anchorV
           }).setLngLat([lng, lat]).addTo(map);
@@ -1005,7 +1029,7 @@ function toggleNotEditableFieldsNotice() {
         defaultAnchor = 'center';
       }
 
-      marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+      marker = new mapboxgl.Marker(markerEle, {
         draggable: true,
         anchor: defaultAnchor
       }).setLngLat([lng, lat]).addTo(map);
@@ -1049,6 +1073,7 @@ function toggleNotEditableFieldsNotice() {
 
       let defaultMapStyle = '';
       let defaultMapProjection = '';
+      let defaultMapLightPreset = '';
       $('.js-twer-select-2').on('select2:select.bsnselect', function (evt) {
         var element = evt.params.data.element;
         var $element = $(element);
@@ -1057,9 +1082,10 @@ function toggleNotEditableFieldsNotice() {
         $(this).trigger('change');
         let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
         let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
+        let mapLightPreset = $('#map_id option:selected').toArray().map(item => item.dataset.mapLightPreset);
 
         if (styleV.length <= 0) {
-          styleV = ['mapbox://styles/mapbox/streets-v12'];
+          styleV = ['mapbox://styles/mapbox/standard-beta'];
         }
 
         if (mapProjection.length <= 0) {
@@ -1070,13 +1096,21 @@ function toggleNotEditableFieldsNotice() {
         map.setStyle(styleV[0]);
         defaultMapProjection = mapProjection[0];
         map.setProjection(mapProjection[0]);
+
+        if (styleV[0] === 'mapbox://styles/mapbox/standard-beta') {
+          map.on('style.load', () => {
+            let mapLightPresetString = mapLightPreset[0] ? mapLightPreset[0] : 'day';
+            map.setConfigProperty('basemap', 'lightPreset', mapLightPresetString);
+          });
+        }
       });
       $('.js-twer-select-2').on('change', function () {
         let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
         let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
+        let mapLightPreset = $('#map_id option:selected').toArray().map(item => item.dataset.mapLightPreset);
 
         if (styleV.length <= 0) {
-          styleV = ['mapbox://styles/mapbox/streets-v12'];
+          styleV = ['mapbox://styles/mapbox/standard-beta'];
           map.setStyle(styleV[0]);
         }
 
@@ -1093,6 +1127,13 @@ function toggleNotEditableFieldsNotice() {
         if (mapProjection.length > 0 && !mapProjection.includes(defaultMapProjection)) {
           defaultMapProjection = mapProjection[0];
           map.setProjection(defaultMapProjection);
+        }
+
+        if (styleV[0] === 'mapbox://styles/mapbox/standard-beta') {
+          map.on('style.load', () => {
+            let mapLightPresetString = mapLightPreset[0] ? mapLightPreset[0] : 'day';
+            map.setConfigProperty('basemap', 'lightPreset', mapLightPresetString);
+          });
         }
       });
       /**
@@ -1165,7 +1206,7 @@ function toggleNotEditableFieldsNotice() {
           defaultAnchor = 'center';
         }
 
-        marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+        marker = new mapboxgl.Marker(markerEle, {
           draggable: true,
           anchor: defaultAnchor
         }).setLngLat([lng, lat]).addTo(map);
@@ -1210,7 +1251,7 @@ function toggleNotEditableFieldsNotice() {
             markerEle.style.backgroundPosition = 'center center';
             markerEle.style.width = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : iWidth + 'px';
             markerEle.style.height = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : iHeight + 'px';
-            marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+            marker = new mapboxgl.Marker(markerEle, {
               draggable: true,
               anchor: anchorV
             }).setLngLat([lng, lat]).addTo(map);
@@ -1306,7 +1347,7 @@ function toggleNotEditableFieldsNotice() {
                   markerEle.style.backgroundPosition = 'center center';
                   markerEle.style.width = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : iWidth + 'px';
                   markerEle.style.height = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : iHeight + 'px';
-                  marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+                  marker = new mapboxgl.Marker(markerEle, {
                     draggable: true,
                     anchor: anchorV
                   }).setLngLat([lng, lat]).addTo(map);
@@ -1339,7 +1380,7 @@ function toggleNotEditableFieldsNotice() {
               markerEle.style.backgroundPosition = 'center center';
               markerEle.style.width = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : iWidth + 'px';
               markerEle.style.height = parseInt(markerSizeR) > 1 ? parseInt(markerSizeR) + 'px' : iHeight + 'px';
-              marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+              marker = new mapboxgl.Marker(markerEle, {
                 draggable: true,
                 anchor: anchorV
               }).setLngLat([lng, lat]).addTo(map);
@@ -1710,7 +1751,7 @@ function toggleNotEditableFieldsNotice() {
         markerEle.style.height = parseInt(markerImgSize) > 1 ? parseInt(markerImgSize) + 'px' : parseInt(iHeight) + 'px';
         /*	markerEle.style.imageRendering = '-webkit-optimize-contrast'; */
 
-        marker = new TWER_MAPBOX.mapboxgl.Marker(markerEle, {
+        marker = new mapboxgl.Marker(markerEle, {
           draggable: true,
           anchor: anchorV
         }).setLngLat([lng, lat]).addTo(map);
@@ -2406,6 +2447,35 @@ function toggleNotEditableFieldsNotice() {
               template_apply('#treweler-popup-image-width', 'number', value, event);
               break;
 
+            case 'popup_heading':
+              template_apply('[name="_treweler_popup_heading"]', 'text', value.text, event);
+              template_apply('[name="_treweler_popup_heading_size"]', 'number', value.size, event);
+              template_apply('[name="_treweler_popup_heading_font_weight"]', 'select', value.weight, event);
+              break;
+
+            case 'popup_description':
+              template_apply('[name="_treweler_popup_description"]', 'text', value.text, event);
+              template_apply('[name="_treweler_popup_description_size"]', 'number', value.size, event);
+              template_apply('[name="_treweler_popup_description_font_weight"]', 'select', value.weight, event);
+              break;
+
+            case 'popup_subheading':
+              template_apply('[name="_treweler_popup_subheading"]', 'text', value.text, event);
+              template_apply('[name="_treweler_popup_subheading_size"]', 'number', value.size, event);
+              template_apply('[name="_treweler_popup_subheading_font_weight"]', 'select', value.weight, event);
+              break;
+
+            case 'popup_button':
+              template_apply('#treweler-popup-button-text', 'text', value.text, event);
+              template_apply('#treweler-popup-button-url', 'url', value.url, event);
+              template_apply('[name="_treweler_popup_button[color]"]', 'colorpicker', value.color, event);
+              template_apply('#treweler-popup-button-target', 'checkbox', value.target, event);
+              break;
+
+            case 'popup_content_align':
+              template_apply('#treweler-popup-content-align', 'select', value, event);
+              break;
+
             case 'popup_open_on':
               template_apply('#treweler-popup-open-group-open-on', 'select', value.action, event);
               template_apply('#treweler-popup-open-group-open-default', 'checkbox', value.default, event);
@@ -2729,4 +2799,3 @@ function toggleNotEditableFieldsNotice() {
 }();
 /******/ })()
 ;
-//# sourceMappingURL=treweler-marker.js.map

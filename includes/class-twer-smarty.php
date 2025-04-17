@@ -25,15 +25,16 @@ class TWER_Smarty extends Smarty {
     $views_folder = TWER()->admin_views_path();
 
     // Set plugins dirs
-    $plugins_dir   = $this->getPluginsDir();
-    $plugins_dir[] = $views_folder . 'plugins';
+    //$plugins_dir   = $this->getPluginsDir();
+    //$plugins_dir[] = $views_folder . 'plugins';
 
     // Set all required directories
     $this->setTemplateDir( $views_folder . 'templates' );
     $this->setCompileDir( $views_folder . 'templates_c' );
     $this->setCacheDir( $views_folder . 'cache' );
     $this->setConfigDir( $views_folder . 'configs' );
-    $this->setPluginsDir( $plugins_dir );
+    $this->setPluginsDir( $views_folder . 'plugins' );
+
 
 
 //    // Enable Smarty Cache

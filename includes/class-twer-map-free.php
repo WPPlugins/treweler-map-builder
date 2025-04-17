@@ -182,6 +182,8 @@ class TWER_Screen_Map {
 
     $meta = get_post_meta( $map_id );
     $markers = self::getMarkersOfMap( $map_id );
+
+
     /***
      * $str = '';
      * foreach($markers as $m) {
@@ -222,6 +224,14 @@ class TWER_Screen_Map {
     $customStyle = $meta['_treweler_map_custom_style'][0];
 
 
+	  $mapLightPresetMeta = get_post_meta( $map_id, '_treweler_map_light_preset', true );
+
+	  $map_light_preset = false;
+	  if ( $style === twerGetDefaultMapStyle() && trim( $customStyle ) === '' ) {
+		  $map_light_preset = empty( $mapLightPresetMeta ) ? 'day' : $mapLightPresetMeta;
+	  }
+
+
     if ( ! $nonce ) {
       $maxZoom = trim( $meta['_treweler_map_max_zoom'][0] ) != "" ? $meta['_treweler_map_max_zoom'][0] : 24;
       $minZoom = trim( $meta['_treweler_map_min_zoom'][0] ) != "" ? $meta['_treweler_map_min_zoom'][0] : 0;
@@ -256,7 +266,7 @@ class TWER_Screen_Map {
 
     $meta_data = twer_get_data( $map_id );
 
-    $clusterColor = $meta['_treweler_map_cluster_color'][0];
+    $clusterColor = isset($meta['_treweler_map_cluster_color'][0]) ? $meta['_treweler_map_cluster_color'][0] : '#ac2929';
     $cluster_max_zoom = isset( $meta['_treweler_map_cluster_max_zoom'][0] ) ? $meta['_treweler_map_cluster_max_zoom'][0] : '14';
     if ( ! is_numeric( $cluster_max_zoom ) && empty( $cluster_max_zoom ) ) {
       $cluster_max_zoom = '14';
@@ -319,7 +329,7 @@ class TWER_Screen_Map {
 
     // Fill cluster data
     if ( is_array( $markers ) && ! empty( $markers ) ) {
-      foreach ( $markers as $marker ) {
+      foreach ( twerYieldLoop($markers) as $marker ) {
 
         $marker_meta_data = twer_get_data( $marker['id'] );
 
@@ -542,6 +552,7 @@ class TWER_Screen_Map {
           }
           $popup_head = isset( $marker_meta_data->popup_heading ) ? trim( $marker_meta_data->popup_heading ) : '';
           $popup_subhead = isset( $marker_meta_data->popup_subheading ) ? trim( $marker_meta_data->popup_subheading ) : '';
+
           if ( $marker_meta_data->popup_image ) {
 
             $image_width = '';
@@ -711,6 +722,19 @@ class TWER_Screen_Map {
             $popup_border_radius = '0';
           }
 
+
+
+          $showCloseIcon = isset( $marker_meta_data->popup_close_button['show'] ) ? twerGetNormalMetaCheckboxValue($marker_meta_data->popup_close_button['show']) : 'no';
+          $closeIconStyle = isset( $marker_meta_data->popup_close_button['style'] ) ? $marker_meta_data->popup_close_button['style'] : 'dark';
+
+
+          $closeIconHTML = '';
+
+          if('yes' === $showCloseIcon && $openby !== 'always_open' ) {
+            $closeIconHTML = '<button type="button" class="btn js-twer-close-popup-btn twer-close-popup-btn twer-close-popup-btn--'.$closeIconStyle.'"><svg class="twer-svg-icon" width="10" height="10"><use xlink:href="#close"></use></svg></button>';
+          }
+
+
           /*  Style settings for popup heading */
           $popup_heading_size = isset( $marker_meta_data->popup_heading_size ) ? $marker_meta_data->popup_heading_size : '16';
           if ( ! is_numeric( $popup_heading_size ) && empty( $popup_heading_size ) ) {
@@ -730,18 +754,6 @@ class TWER_Screen_Map {
           if ( ! is_numeric( $popup_subheading_size ) && empty( $popup_subheading_size ) ) {
             $popup_subheading_size = '13';
           }
-
-
-          $showCloseIcon = isset( $marker_meta_data->popup_close_button['show'] ) ? twerGetNormalMetaCheckboxValue($marker_meta_data->popup_close_button['show']) : 'no';
-          $closeIconStyle = isset( $marker_meta_data->popup_close_button['style'] ) ? $marker_meta_data->popup_close_button['style'] : 'dark';
-
-
-          $closeIconHTML = '';
-
-          if('yes' === $showCloseIcon && $openby !== 'always_open' ) {
-            $closeIconHTML = '<button type="button" class="btn js-twer-close-popup-btn twer-close-popup-btn twer-close-popup-btn--'.$closeIconStyle.'"><svg class="twer-svg-icon" width="10" height="10"><use xlink:href="#close"></use></svg></button>';
-          }
-
 
           $popup_subheading_font_weight = isset( $marker_meta_data->popup_subheading_font_weight ) ? $marker_meta_data->popup_subheading_font_weight : '600';
           if ( ! is_numeric( $popup_subheading_font_weight ) && empty( $popup_subheading_font_weight ) ) {
@@ -764,6 +776,9 @@ class TWER_Screen_Map {
 
           $style_description = 'style="font-size:' . $popup_description_size . 'px;font-weight:' . $popup_description_font_weight . ';"';
 
+
+
+
           ?>
             <div class="twer-popup__wrap js-twer-popup__wrap"
                  data-idpopup="<?php echo esc_attr( $marker['id'] ); ?>"
@@ -771,6 +786,7 @@ class TWER_Screen_Map {
                  data-borderradius="<?php echo esc_attr( $popup_border_radius ); ?>"
                  data-minwidthalternate="<?php echo esc_attr( $popup_size_alternate ); ?>"
             >
+                <?php echo $closeIconHTML; ?>
                 <div class="twer-popup__body">
                     <div class="twer-popup__row">
                       <?php echo $popup_image && 'top' === $marker_meta_data->popup_image_position ? $popup_image : ''; ?>
@@ -954,7 +970,7 @@ class TWER_Screen_Map {
 
     // Fill route data
     if ( is_array( $routes ) && ! empty( $routes ) ) {
-      foreach ( $routes as $route ) {
+      foreach ( twerYieldLoop($routes) as $route ) {
 
         $route_id = isset( $route['id'] ) ? $route['id'] : 0;
         $route_line_dash = isset( $route['routeLineDash'] ) && is_numeric( $route['routeLineDash'] ) ? (float) $route['routeLineDash'] : 1;
@@ -1074,6 +1090,7 @@ class TWER_Screen_Map {
     }
 
     // Declare cluster JS data
+    $cluster_features = apply_filters('twer_markers_data_output', $cluster_features);
     if ( $cluster_features ) {
       $script .= 'TWER.clusterData = ' . wp_json_encode( [
           'type'     => 'FeatureCollection',
@@ -1082,6 +1099,7 @@ class TWER_Screen_Map {
     }
 
     // Declare route JS data
+	  $route_features = apply_filters('twer_routes_data_output', $route_features);
     if ( $route_features ) {
       $script .= 'TWER.routeData = ' . wp_json_encode( [
           'type'     => 'FeatureCollection',
@@ -1091,12 +1109,56 @@ class TWER_Screen_Map {
 
     $distance_scale = false;
     $distance_scale_position = 'bottom-right';
+    $distance_scale_unit = 'imperial';
     if ( isset( $meta_data->map_controls['distance_scale'] ) ) {
       $distance_scale = in_array( 'distance_scale', (array) $meta_data->map_controls['distance_scale'] ) ? true : false;
     }
     if ( isset( $meta_data->map_controls['distance_position'] ) ) {
       $distance_scale_position = $meta_data->map_controls['distance_position'];
     }
+    if ( isset( $meta_data->map_controls['distance_unit'] ) ) {
+      $distance_scale_unit = $meta_data->map_controls['distance_unit'];
+    }
+
+
+    $allLayers = [ 'boundaries', 'showPlaceLabels', 'showPointOfInterestLabels', 'natural_features', 'showTransitLabels', 'transit', 'building_labels', 'buildings', 'pedestrian_labels', 'pedestrian_roads', 'showRoadLabels', 'roads', 'contour_lines', 'hillshade', 'land_structure', 'water_depth' ];
+    $layers = isset( $meta_data->map_layers ) ? $meta_data->map_layers : [
+      'boundaries' => 'boundaries',
+      'place_labels' => 'place_labels',
+      'points_of_interest' => 'points_of_interest',
+      'natural_features' => 'natural_features',
+      'transit_labels' => 'transit_labels',
+      'transit' => 'transit',
+      'building_labels' => 'building_labels',
+      'buildings' => 'buildings',
+      'pedestrian_labels' => 'pedestrian_labels',
+      'pedestrian_roads' => 'pedestrian_roads',
+      'road_labels' => 'road_labels',
+      'roads' => 'roads',
+      'contour_lines' => 'contour_lines',
+      'hillshade' => 'hillshade',
+      'land_structure' => 'land_structure',
+      'water_depth' => 'water_depth'
+    ];
+
+
+    $filteredLayers = array_keys(array_filter($layers, static function($value) {
+      return is_array($value) ? !empty($value) : !empty(trim($value));
+    }));
+    $mapLayers = array_map( static function($key) {
+      switch ($key) {
+        case 'place_labels':
+          return 'showPlaceLabels';
+        case 'road_labels':
+          return 'showRoadLabels';
+        case 'points_of_interest':
+          return 'showPointOfInterestLabels';
+        case 'transit_labels':
+          return 'showTransitLabels';
+        default:
+          return $key;
+      }
+    }, $filteredLayers);
 
 
     $fullscreen = false;
@@ -1131,12 +1193,17 @@ class TWER_Screen_Map {
 
     $geolocate = false;
     $geolocate_position = 'top-right';
+	  $geolocate_style = 'mapbox-style';
     if ( isset( $meta_data->map_controls['geolocate'] ) ) {
       $geolocate = in_array( 'geolocate', (array) $meta_data->map_controls['geolocate'] ) ? true : false;
     }
     if ( isset( $meta_data->map_controls['geolocate_position'] ) ) {
       $geolocate_position = $meta_data->map_controls['geolocate_position'];
     }
+
+	  if ( isset( $meta_data->map_controls['geolocate_style'] ) ) {
+		  $geolocate_style = $meta_data->map_controls['geolocate_style'];
+	  }
 
 
     if ( ! $nonce ) {
@@ -1166,7 +1233,15 @@ class TWER_Screen_Map {
     }
 
     $store_locator = isset( $meta_data->store_locator ) ? (bool) $meta_data->store_locator : false;
+
+	  $store_locator_close = isset( $meta_data->store_locator_close ) ? (bool) $meta_data->store_locator_close : false;
+
     $store_locator_type = isset( $meta_data->store_locator_type ) ? $meta_data->store_locator_type : 'extended';
+    $store_locator_sidebar_open_button_position = isset( $meta_data->store_locator_sidebar_open_button_position ) ? $meta_data->store_locator_sidebar_open_button_position : 'middle';
+
+	  $store_locator_sidebar_position = isset( $meta_data->store_locator_sidebar_position ) ? $meta_data->store_locator_sidebar_position : 'left';
+
+
     $store_locator_card_fields_main_value = '';
     $store_locator_marker_fields_main_value = '';
 
@@ -1370,12 +1445,15 @@ class TWER_Screen_Map {
       ];
     }
 
+    $map_id = (int) $map_id;
+
     // Fill init map data
-    $script .= 'TWER.initMap(' . wp_json_encode( [
+    $script .= 'TWER.initMap(' . wp_json_encode( apply_filters('twerResultMapSettings', [
         'mapPageId'                         => (int) $map_id,
         'accessToken'                       => esc_js( $api_key ),
         'container'                         => 'twer-map',
         'style'                             => trim( $customStyle ) != '' ? $customStyle : $style,
+        'mapLightPreset' => $map_light_preset,
         'center'                            => [ esc_js( $ll1 ), esc_js( $ll0 ) ],
         'minZoom'                           => esc_js( $minZoom ),
         'projection'                        => esc_js( $projection ),
@@ -1412,6 +1490,9 @@ class TWER_Screen_Map {
         'storeLocatorSearch'                => $store_locator_search,
         'storeLocatorGeolocation'           => $store_locator_geolocation,
         'storeLocatorType'                  => $store_locator_type,
+        'storeLocatorSidebarOpenButtonPosition' => $store_locator_sidebar_open_button_position,
+        'storeLocatorSidebarClose' => $store_locator_close,
+        'storeLocatorSidebarPosition' => $store_locator_sidebar_position,
         'storeLocatorCardFieldsMainValue'   => $store_locator_card_fields_main_value,
         'storeLocatorMarkerFieldsMainValue' => $store_locator_marker_fields_main_value,
         'storeLocatorSearchAndGeolocation'  => $store_locator_search_and_geolocation,
@@ -1465,6 +1546,8 @@ class TWER_Screen_Map {
         'compactAttribution'        => twer_isset( $meta_data->compact_attribution ),
         'scaleControl'              => $distance_scale,
         'scaleControlPosition'      => esc_js( $distance_scale_position ),
+        'scaleControlUnit' => esc_js($distance_scale_unit),
+        'layers' => $mapLayers,
         'fullscreenControl'         => $fullscreen,
         'fullscreenControlPosition' => esc_js( $fullscreen_position ),
         'searchControl'             => $search,
@@ -1474,6 +1557,7 @@ class TWER_Screen_Map {
         'zoomControlPosition'       => esc_js( $zoom_pan_position ),
         'geolocateControl'          => $geolocate,
         'geolocateControlPosition'  => esc_js( $geolocate_position ),
+        'geolocateControlStyle' => esc_js($geolocate_style),
         'scrollZoom'                => ( $scrollzoom !== 'no' ) ? true : false,
         'gpxRoutes'                 => ! empty( $gpx_data ) ? $gpx_data : false,
         'fitBounds'                 => twer_isset( twer_get_meta( 'fitbounds', $map_id ) ),
@@ -1481,7 +1565,7 @@ class TWER_Screen_Map {
         'userGeolocationCenteredMapOnLoad'           => $centeredMapOnLoadUserGeolocation,
         'userGeolocationMarkerTemplate'           => $userLocationMarkerTemplate,
         'directions' => $directions
-      ], JSON_NUMERIC_CHECK ) . ');';
+      ], $map_id, $cluster_features, $route_features ), JSON_NUMERIC_CHECK ) . ');';
 
     $script .= "});})();";
 
@@ -1630,36 +1714,39 @@ class TWER_Screen_Map {
    * @return array
    */
   public static function getMarkersOfMap( $mapId = '' ) {
-    global $post;
-    $prefix = '_treweler_';
-
-    $args = [
-      // basics
-      'post_type'      => 'marker',
-      'post_status'    => 'publish',
-      'posts_per_page' => '-1',
-      // meta query
-      'meta_query'     => [
-        'relation' => 'OR',
-        [
-          'key'     => $prefix . 'marker_map_id',
-          'value'   => $mapId,
-          'compare' => '='
-        ],
-        [
-          'key'     => $prefix . 'marker_map_id',
-          'value'   => serialize( strval( $mapId ) ),
-          'compare' => 'LIKE'
-        ]
-      ]
-    ];
-    $getMarkers = get_posts( $args );
+    global $post, $wp_filter;
+	  $prefix       = '_treweler_';
+	  $lagacyFilter = 'twerGetMarkersOfMapArgs';
+	  if ( isset( $wp_filter[ $lagacyFilter ] ) ) {
+		  $args       = apply_filters( 'twerGetMarkersOfMapArgs', [
+			  // basics
+			  'post_type'      => 'marker',
+			  'post_status'    => 'publish',
+			  'posts_per_page' => '-1',
+			  // meta query
+			  'meta_query'     => [
+				  'relation' => 'OR',
+				  [
+					  'key'     => $prefix . 'marker_map_id',
+					  'value'   => $mapId,
+					  'compare' => '='
+				  ],
+				  [
+					  'key'     => $prefix . 'marker_map_id',
+					  'value'   => serialize( strval( $mapId ) ),
+					  'compare' => 'LIKE'
+				  ]
+			  ]
+		  ], $mapId );
+		  $getMarkers = get_posts( $args );
+	  } else {
+		  $mapId = intval($mapId);
+		  $getMarkers = twerGetMarkersMap($mapId);
+	  }
 
     if ( ! empty( $getMarkers ) ) {
       $c = 0;
-      foreach ( $getMarkers as $v ) {
-        setup_postdata( $v );
-
+      foreach ( twerYieldLoop( $getMarkers ) as $v ) {
         $template_data = [];
         $current_template = get_post_meta( $v->ID, $prefix . 'templates', true );
 
@@ -1754,16 +1841,43 @@ class TWER_Screen_Map {
           }
           $markers[ $c ]['height_triangle'] = $height_triangle;
 
+          if(isset( $marker_data->picker_lock ) && $marker_data->picker_lock === 'close') {
+	          $picker_show = $template_data->picker ?? false;
+          } else {
+	          $picker_show = $marker_data->picker ?? false;
+          }
 
-          $picker_show = isset( $marker_data->picker_lock ) && $marker_data->picker_lock === 'close' ? $template_data->picker : $marker_data->picker;
           $markers[ $c ]['balloon_icon_show'] = (bool) twer_isset( $picker_show );
-          $balloon_icon_size = isset( $marker_data->balloon_icon_size_lock ) && $marker_data->balloon_icon_size_lock === 'close' ? $template_data->balloon_icon_size : $marker_data->balloon_icon_size;
+
+          if(isset( $marker_data->balloon_icon_size_lock ) && $marker_data->balloon_icon_size_lock === 'close') {
+	          $balloon_icon_size = $template_data->balloon_icon_size ?? 15;
+          } else {
+	          $balloon_icon_size = $marker_data->balloon_icon_size ?? 15;
+          }
+
           if ( ! is_numeric( $balloon_icon_size ) && empty( $balloon_icon_size ) ) {
             $balloon_icon_size = 15;
           }
           $markers[ $c ]['balloon_icon_size'] = $balloon_icon_size;
-          $markers[ $c ]['balloon_icon_color'] = isset( $marker_data->balloon_icon_color_lock ) && $marker_data->balloon_icon_color_lock === 'close' ? $template_data->balloon_icon_color : $marker_data->balloon_icon_color;
-          $markers[ $c ]['balloon_icon'] = isset( $marker_data->balloon_icon_picker_lock ) && $marker_data->balloon_icon_picker_lock === 'close' ? $template_data->balloon_icon_picker : $marker_data->balloon_icon_picker;
+
+
+          if(isset( $marker_data->balloon_icon_color_lock ) && $marker_data->balloon_icon_color_lock === 'close') {
+              $balloon_icon_color = $template_data->balloon_icon_color ?? '#ffffff';
+          } else {
+	          $balloon_icon_color = $marker_data->balloon_icon_color ?? '#ffffff';
+          }
+
+          $markers[ $c ]['balloon_icon_color'] = $balloon_icon_color;
+
+          if(isset( $marker_data->balloon_icon_picker_lock ) && $marker_data->balloon_icon_picker_lock === 'close' ) {
+              $balloon_icon = $template_data->balloon_icon_picker ?? '';
+          } else {
+	          $balloon_icon = $marker_data->balloon_icon_picker ?? '';
+          }
+
+          $markers[ $c ]['balloon_icon'] = $balloon_icon;
+
+
 
 
           $markers[ $c ]['color'] = isset( $marker_data->marker_color_lock ) && $marker_data->marker_color_lock === 'close' ? $template_data->marker_color : $marker_data->marker_color;
@@ -1771,9 +1885,9 @@ class TWER_Screen_Map {
 
 
           if ( isset( $marker_data->thumbnail_id_lock ) && $marker_data->thumbnail_id_lock === 'close' ) {
-            $thumbnail_id = $template_data->thumbnail_id;
+            $thumbnail_id = $template_data->thumbnail_id ?? '';
           } else {
-            $thumbnail_id = $marker_data->thumbnail_id;
+            $thumbnail_id = $marker_data->thumbnail_id ?? '';
           }
 
           if ( is_numeric( $thumbnail_id ) ) {
@@ -1782,10 +1896,44 @@ class TWER_Screen_Map {
           }
 
           $markers[ $c ]['icon'] = $thumbnail_id;
-          $markers[ $c ]['cursor'] = isset( $marker_data->marker_cursor_lock ) && $marker_data->marker_cursor_lock === 'close' ? $template_data->marker_cursor : $marker_data->marker_cursor;
-          $markers[ $c ]['anchor'] = isset( $marker_data->marker_position_lock ) && $marker_data->marker_position_lock === 'close' ? $template_data->marker_position : $marker_data->marker_position;
-          $markers[ $c ]['size'] = isset( $marker_data->marker_icon_size_lock ) && $marker_data->marker_icon_size_lock === 'close' ? $template_data->marker_icon_size : $marker_data->marker_icon_size;
-          $markers[ $c ]['markerSize'] = isset( $marker_data->marker_img_size_lock ) && $marker_data->marker_img_size_lock === 'close' ? $template_data->marker_img_size : $marker_data->marker_img_size;
+
+          if(isset( $marker_data->marker_cursor_lock ) && $marker_data->marker_cursor_lock === 'close') {
+              $cursor = $template_data->marker_cursor ?? 'pointer';
+          } else {
+              $cursor = $marker_data->marker_cursor ?? 'pointer';
+          }
+
+
+          $markers[ $c ]['cursor'] =  $cursor;
+
+
+          if(isset( $marker_data->marker_position_lock ) && $marker_data->marker_position_lock === 'close') {
+              $anchor = $template_data->marker_position ?? 'center';
+          } else {
+	          $anchor = $marker_data->marker_position ?? 'center';
+          }
+
+
+          $markers[ $c ]['anchor'] = $anchor;
+
+
+          if(isset( $marker_data->marker_icon_size_lock ) && $marker_data->marker_icon_size_lock === 'close') {
+              $marker_icon_size =  $template_data->marker_icon_size ?? 0;
+          } else {
+	          $marker_icon_size = $marker_data->marker_icon_size ?? 0;
+          }
+
+          $markers[ $c ]['size'] =  $marker_icon_size;
+
+
+          if(isset( $marker_data->marker_img_size_lock ) && $marker_data->marker_img_size_lock === 'close') {
+              $markerSize = $template_data->marker_img_size ?? 42;
+          } else {
+	          $markerSize = $marker_data->marker_img_size ?? 42;
+          }
+
+
+          $markers[ $c ]['markerSize'] = $markerSize;
           $markers[ $c ]['category'] = twer_build_category_classes( $v->ID ?? 0 );
 
         } else {
@@ -1900,7 +2048,6 @@ class TWER_Screen_Map {
 
         $c ++;
       }
-      wp_reset_postdata();
 
       return $markers;
     }
@@ -1918,7 +2065,7 @@ class TWER_Screen_Map {
   public static function getRoutesOfMap( $mapId = '' ) {
 
     $prefix = '_treweler_';
-    $args = [
+    $args = apply_filters('twerGetRoutesOfMapArgs', [
       // basics
       'post_type'      => 'route',
       'post_status'    => 'publish',
@@ -1937,7 +2084,7 @@ class TWER_Screen_Map {
           'compare' => 'LIKE'
         ]
       ]
-    ];
+    ], $mapId );
 
     $getRoutes = new WP_Query( $args );
     if ( $getRoutes->post_count > 0 ) {

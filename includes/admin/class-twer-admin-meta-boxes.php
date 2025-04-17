@@ -19,7 +19,7 @@ class TWER_Admin_Meta_Boxes {
    *
    * @var boolean
    */
-  private static $saved_meta_boxes = false;
+  private static bool $saved_meta_boxes = false;
 
 
   /**
@@ -29,13 +29,14 @@ class TWER_Admin_Meta_Boxes {
 
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/categories.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/controls.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/layers.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/geolocation.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/attribution.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/clustering.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/language.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/restrict-panning.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/store-locator.php';
-    if(TWER_HAS_DIRECTIONS_FEATURE) {
+    if(twerIsHasDirectionsFeature()) {
       include_once dirname( __FILE__ ) . '/meta-boxes/map/details/directions.php';
     }
 
@@ -60,57 +61,43 @@ class TWER_Admin_Meta_Boxes {
     $screen_id = $screen ? $screen->id : '';
 
     if ( twer_is_valid_apikey() ) {
-      // Map CPT metaboxes
-      $mapSettings = new TWER_Meta_Box_Map_Settings();
-      $mapSettings->meta_box_id = 'treweler-map-settings';
-      $mapSettings->add_meta_box( $mapSettings->meta_box_id, esc_html__( 'Map Settings', 'treweler' ), 'output', 'map', 'side', 'core' );
-      add_meta_box( 'treweler_map_description_settings_controls-meta', esc_html__( 'Map Details', 'treweler' ),
-        'TWER_Meta_Box_Map_Details::output', 'map', 'normal', 'default' );
 
-      $shortcode_settings = new TWER_Meta_Box_Map_Shortcode();
-      $shortcode_settings->meta_box_id = 'treweler-map-shortcode';
-      $shortcode_settings->add_meta_box( $shortcode_settings->meta_box_id, esc_html__( 'Map Shortcode', 'treweler' ), 'output', 'map', 'side', 'core' );
+      if($screen_id === 'map') {
+        // Map CPT metaboxes
+        $mapSettings = new TWER_Meta_Box_Map_Settings();
+        $mapSettings->meta_box_id = 'treweler-map-settings';
+        $mapSettings->add_meta_box( $mapSettings->meta_box_id, esc_html__( 'Map Settings', 'treweler' ), 'output', 'map', 'side', 'core' );
+        add_meta_box( 'treweler_map_description_settings_controls-meta', esc_html__( 'Map Details', 'treweler' ),
+          'TWER_Meta_Box_Map_Details::output', 'map', 'normal', 'default' );
 
-      // Page map metaboxes
-      $page_map_settings = new TWER_Meta_Box_Page_Map();
-      $page_map_settings->meta_box_id = 'treweler-page-map';
-      $page_map_settings->add_meta_box( $page_map_settings->meta_box_id, esc_html__( 'Treweler Fullscreen Map', 'treweler' ), 'output', 'page', 'side', 'core' );
+        $shortcode_settings = new TWER_Meta_Box_Map_Shortcode();
+        $shortcode_settings->meta_box_id = 'treweler-map-shortcode';
+        $shortcode_settings->add_meta_box( $shortcode_settings->meta_box_id, esc_html__( 'Map Shortcode', 'treweler' ), 'output', 'map', 'side', 'core' );
+      }
 
-      // Marker CPT metaboxes
-      add_meta_box( 'treweler_map_marker_settings_controls-meta', esc_html__( 'Marker Settings', 'treweler' ),
-        'TWER_Meta_Box_Marker_Settings::output', 'marker', 'side', 'core' );
-      add_meta_box( 'treweler_marker_details', esc_html__( 'Marker Details', 'treweler' ),
-        'TWER_Meta_Box_Marker_Details::output', 'marker', 'normal', 'default' );
+	  if('page' === $screen_id) {
+		  // Page map metaboxes
+		  $page_map_settings              = new TWER_Meta_Box_Page_Map();
+		  $page_map_settings->meta_box_id = 'treweler-page-map';
+		  $page_map_settings->add_meta_box( $page_map_settings->meta_box_id, esc_html__( 'Treweler Fullscreen Map', 'treweler' ), 'output', 'page', 'side', 'core' );
+	  }
 
-      // Route CPT metaboxes
-      add_meta_box( 'treweler-route-settings', esc_html__( 'Route Settings', 'treweler' ),
-        'TWER_Meta_Box_Route_Settings::output', 'route', 'side', 'low' );
+      if($screen_id === 'marker') {
+        // Marker CPT metaboxes
+        add_meta_box( 'treweler_map_marker_settings_controls-meta', esc_html__( 'Marker Settings', 'treweler' ),
+          'TWER_Meta_Box_Marker_Settings::output', 'marker', 'side', 'core' );
+        add_meta_box( 'treweler_marker_details', esc_html__( 'Marker Details', 'treweler' ),
+          'TWER_Meta_Box_Marker_Details::output', 'marker', 'normal', 'default' );
+      }
 
-      add_meta_box( 'treweler-route-details', esc_html__( 'Route Details', 'treweler' ),
-        'TWER_Meta_Box_Route_Details::output', 'route', 'normal', 'default' );
+      if($screen_id === 'route') {
+        // Route CPT metaboxes
+        add_meta_box( 'treweler-route-settings', esc_html__( 'Route Settings', 'treweler' ),
+          'TWER_Meta_Box_Route_Settings::output', 'route', 'side', 'low' );
 
-
-      // Custom fields metaboxes
-      add_meta_box( 'treweler-custom-fields', esc_html__( 'Custom Fields', 'treweler' ),
-        [ new TWER_Meta_Box_Custom_Fields_Details(), 'output' ], 'twer-custom-fields', 'normal', 'high' );
-
-
-      // Templates fields metaboxes
-      add_meta_box( 'treweler_map_marker_settings_controls-meta', esc_html__( 'Preview Settings', 'treweler' ),
-        'TWER_Meta_Box_Marker_Settings::output_template', 'twer-templates', 'side', 'core' );
-      add_meta_box( 'treweler-templates', esc_html__( 'Template Details', 'treweler' ),
-        [ new TWER_Meta_Box_Templates_Details(), 'output' ], 'twer-templates', 'normal', 'high' );
-
-
-      // Shapes fields metaboxes
-      $shape_settings = new TWER_Meta_Box_Shape_Settings();
-      $shape_settings->meta_box_id = 'treweler-shapes-settings';
-      $shape_settings->add_meta_box( $shape_settings->meta_box_id, esc_html__( 'Shape Settings', 'treweler' ), 'output', 'twer-shapes', 'side', 'core' );
-
-      $shape_details = new TWER_Meta_Box_Shape_Details();
-      $shape_details->meta_box_id = 'treweler-shapes-details';
-      $shape_details->add_meta_box( $shape_details->meta_box_id, esc_html__( 'Shape Details', 'treweler' ), 'output', 'twer-shapes', 'normal', 'high' );
-
+        add_meta_box( 'treweler-route-details', esc_html__( 'Route Details', 'treweler' ),
+          'TWER_Meta_Box_Route_Details::output', 'route', 'normal', 'default' );
+      }
     }
   }
 

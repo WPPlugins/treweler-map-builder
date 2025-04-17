@@ -25,6 +25,7 @@ if ( ! function_exists( 'twer_get_screen_ids' ) ) {
       'map',
       'twer-custom-fields',
       'twer-templates',
+      'treweler-import',
       'twer-shapes',
       'edit-map-category',
       'treweler_page_treweler-settings'
@@ -32,6 +33,21 @@ if ( ! function_exists( 'twer_get_screen_ids' ) ) {
 
     return apply_filters( 'treweler_screen_ids', $screen_ids );
   }
+}
+
+
+function twerGetScreenIdsUsedMapbox() {
+  return apply_filters( 'twerSetScreenIdsUsedMapbox', [
+    'route',
+    'marker',
+    'map'
+  ] );
+}
+
+function twerGetScreenIdsUsedMaterialIcons() {
+  return apply_filters( 'twerSetScreenIdsUsedMaterialIcons', [
+    'marker'
+  ] );
 }
 
 if ( ! function_exists( 'twer_get_free_screen_ids' ) ) {
@@ -48,7 +64,9 @@ if ( ! function_exists( 'twer_get_free_screen_ids' ) ) {
       'treweler_page_treweler-shapes',
       'treweler_page_treweler-categories',
       'treweler_page_treweler-custom-fields',
+      'treweler_page_treweler-import',
       'treweler_page_treweler-templates',
+      'treweler_page_treweler-settings'
     ];
 
     return apply_filters( 'treweler_free_screen_ids', $screen_ids );
@@ -83,12 +101,51 @@ if ( ! function_exists( 'twer_do_settings_sections' ) ) {
       if ( ! isset( $wp_settings_fields ) || ! isset( $wp_settings_fields[ $page ] ) || ! isset( $wp_settings_fields[ $page ][ $section['id'] ] ) ) {
         continue;
       }
-      echo '<table class="form-table table twer-table twer-table--cells-2" role="presentation">';
-      do_settings_fields( $page, $section['id'] );
+      echo '<table class="table" role="presentation">';
+      twer_do_settings_fields( $page, $section['id'] );
       echo '</table>';
     }
   }
 }
+
+function twer_do_settings_fields( $page, $section ) {
+	global $wp_settings_fields;
+
+	if ( ! isset( $wp_settings_fields[ $page ][ $section ] ) ) {
+		return;
+	}
+
+	foreach ( (array) $wp_settings_fields[ $page ][ $section ] as $field ) {
+    $classes  = ['twer-row js-twer-row'];
+
+    $styleLabel = '';
+    if(TWER_IS_FREE) {
+      if($field['id'] === 'google_sheets_api_json') {
+        $classes[] = 'twer-default-row twer-is-pro-field twer-is-pro-field--partially';
+        $styleLabel = 'display: inline;width: auto; max-width: none;';
+      }
+    }
+
+			$class = ' class="'.implode(' ', $classes ).'" ';
+
+
+
+
+		echo "<tr{$class}>";
+
+		if ( ! empty( $field['args']['label_for'] ) ) {
+			echo '<th class="col-260 d-flex align-items-center twer-cell twer-cell--th" scope="row"><div style="'.$styleLabel.'" class="twer-cell__label"><label for="' . esc_attr( $field['args']['label_for'] ) . '">' . $field['title'] . '</label></div></th>';
+		} else {
+			echo '<th class="col-260 d-flex align-items-center twer-cell twer-cell--th" scope="row"><div style="'.$styleLabel.'" class="twer-cell__label"><label>' . $field['title'] . '</label></div></th>';
+		}
+
+		echo '<td class="col twer-cell twer-cell--td">';
+		call_user_func( $field['callback'], $field['args'] );
+		echo '</td>';
+		echo '</tr>';
+	}
+}
+
 
 
 function twerSetFieldsProperties( array $fields ) {
@@ -337,6 +394,11 @@ function twerSetNamesForFields( array $fields ) {
   unset( $singleField );
 
   return $fields;
+}
+
+function twerGetOption($optionName) {
+  $option = get_option('treweler');
+  return $option[ $optionName ] ?? null;
 }
 
 function twerOutputTemplateElements( array $elements, array $settings = [] ) {

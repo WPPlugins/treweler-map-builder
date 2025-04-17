@@ -1185,6 +1185,11 @@ $fields_boundaries = [
   ],
 
 ];
+
+
+$customStyle = get_post_meta( $post_id, '_treweler_map_custom_style', true );
+$hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
+
 ?>
 
 <div class="twer-root">
@@ -1204,6 +1209,9 @@ $fields_boundaries = [
                                 <a class="nav-item nav-link" id="twer-nav-controls-tab" data-toggle="tab"
                                    href="#twer-nav-controls" role="tab" aria-controls="twer-nav-controls"
                                    aria-selected="true"><?php echo esc_html__( 'Controls', 'treweler' ); ?></a>
+                                <a class="nav-item nav-link <?php echo 'yes' === $hasCustomStyle ? 'd-none' : ''; ?>" id="twer-nav-layers-tab" data-toggle="tab"
+                                   href="#twer-nav-layers" role="tab" aria-controls="twer-nav-layers"
+                                   aria-selected="true"><?php echo esc_html__( 'Layers', 'treweler' ); ?></a>
                                 <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-geolocation-tab" data-toggle="tab"
                                    href="#twer-nav-geolocation" role="tab" aria-controls="twer-nav-geolocation"
                                    aria-selected="true"><?php echo esc_html__( 'Geolocation', 'treweler' ); ?></a>
@@ -1241,7 +1249,7 @@ $fields_boundaries = [
                                 <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-boundaries-tab" data-toggle="tab"
                                    href="#twer-nav-boundaries" role="tab" aria-controls="twer-nav-boundaries"
                                    aria-selected="false"><?php echo esc_html__( 'Boundaries', 'treweler' ); ?></a>
-                                <?php if(TWER_HAS_DIRECTIONS_FEATURE) { ?>
+                                <?php if(twerIsHasDirectionsFeature()) { ?>
                                 <a class="nav-item nav-link" id="twer-nav-directions-tab" data-toggle="tab"
                                    href="#twer-nav-directions" role="tab" aria-controls="twer-nav-directions"
                                    aria-selected="false"><?php echo esc_html__( 'Directions', 'treweler' ); ?></a>
@@ -1824,6 +1832,13 @@ $fields_boundaries = [
                                 theStoreLocatorFields($fields_controls);
                                 ?>
                             </div>
+                            <div class="tab-pane fade" id="twer-nav-layers" role="tabpanel" aria-labelledby="twer-nav-layers-tab">
+                              <?php
+
+                              $fields_layers = getLayerSettings();
+                              theStoreLocatorFields($fields_layers);
+                              ?>
+                            </div>
                             <div class="tab-pane fade" id="twer-nav-geolocation" role="tabpanel" aria-labelledby="twer-nav-geolocation-tab">
                               <?php twerGoToProNotice(); ?>
                             </div>
@@ -2290,7 +2305,7 @@ $fields_boundaries = [
                             </div>
                             <!-- End of Boundaries -->
 
-                            <?php if(TWER_HAS_DIRECTIONS_FEATURE) {  ?>
+                            <?php if(twerIsHasDirectionsFeature()) {  ?>
                             <div class="tab-pane fade" id="twer-nav-directions" role="tabpanel" aria-labelledby="twer-nav-directions-tab">
                               <?php
                               $fieldsDirections = getDirectionsSettings();

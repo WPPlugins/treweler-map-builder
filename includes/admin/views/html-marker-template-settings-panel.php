@@ -69,8 +69,13 @@ $markerIconSize = isset( $cust["_treweler_marker_icon_size"] ) ? $cust["_trewele
 
                     $mapProjection = get_post_meta($p->ID, '_treweler_map_projection', true);
                     $mapProjection = !empty($mapProjection) ? $mapProjection : 'mercator';
+
+					$mapLightPreset = get_post_meta($p->ID, '_treweler_map_light_preset', true);
+					$mapLightPreset = !empty($mapLightPreset) ? $mapLightPreset : 'day';
+					$mapLightPreset = $map_style === twerGetDefaultMapStyle() ? $mapLightPreset : ''
 					?>
                     <option value="<?php echo esc_attr( $p->ID ); ?>"
+                            data-map-light-preset="<?php echo esc_attr($mapLightPreset); ?>"
                             data-map-projection="<?php echo esc_attr($mapProjection); ?>"
                             data-map_style="<?php echo esc_attr( $map_style ); ?>" <?php echo( $setMap == $p->ID ? 'selected' : '' ); ?>><?php echo esc_html( $p->post_title ); ?></option>
 				<?php }

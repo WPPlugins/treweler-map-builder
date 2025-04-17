@@ -90,18 +90,19 @@ const nextSiblings = elem => {
             lng = latlng[0],
             zoom = jQuery("#setZoom").val().trim() != "" ? parseFloat(jQuery("#setZoom").val()).toFixed(2) : 0,
             map_style = $('#map_id option:selected').toArray().map(item => item.dataset.map_style),
-            mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
+            mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection),
+            mapLightPreset = $('#map_id option:selected').toArray().map(item => item.dataset.mapLightPreset);
 
         if (map_style.length <= 0) {
-          map_style = ['mapbox://styles/mapbox/streets-v12'];
+          map_style = ['mapbox://styles/mapbox/standard-beta'];
         }
 
         if (mapProjection.length <= 0) {
           mapProjection = ['mercator'];
         }
 
-        TWER_MAPBOX.mapboxgl.accessToken = tp;
-        draw = new TWER_MAPBOX_DRAW({
+        mapboxgl.accessToken = tp;
+        draw = new MapboxDraw({
           displayControlsDefault: false,
           controls: {
             line_string: true,
@@ -113,14 +114,19 @@ const nextSiblings = elem => {
           lineDrawnMidPointStyle, // Mid point active
           lineDrawnVertaxPointActiveStyle]
         });
-        console.log([lng, lat], zoom);
-        map = new TWER_MAPBOX.mapboxgl.Map({
+        map = new mapboxgl.Map({
           container: 'js-twer-route-map',
           style: map_style[0],
           center: [lng, lat],
           zoom: zoom,
           projection: {
             name: mapProjection[0]
+          }
+        });
+        map.on('style.load', () => {
+          if (map_style[0] === 'mapbox://styles/mapbox/standard-beta') {
+            let mapLightPresetString = mapLightPreset[0] ? mapLightPreset[0] : 'day';
+            map.setConfigProperty('basemap', 'lightPreset', mapLightPresetString);
           }
         });
         map.on("zoom", function () {
@@ -295,7 +301,7 @@ const nextSiblings = elem => {
     function getMatchDistance(coordinates, radius, _treweler_route_profile) {
       /* Separate the radiuses with semicolons */
       var radiuses = radius.join(';');
-      var query = 'https://api.mapbox.com/directions/v5/mapbox/' + _treweler_route_profile + '/' + coordinates + '?' + 'geometries=geojson&steps=true' + '&overview=full&access_token=' + TWER_MAPBOX.mapboxgl.accessToken;
+      var query = 'https://api.mapbox.com/directions/v5/mapbox/' + _treweler_route_profile + '/' + coordinates + '?' + 'geometries=geojson&steps=true' + '&overview=full&access_token=' + mapboxgl.accessToken;
       jQuery.ajax({
         method: 'GET',
         url: query
@@ -318,7 +324,7 @@ const nextSiblings = elem => {
     function getMatch(coordinates, radius, _treweler_route_profile) {
       /* Separate the radiuses with semicolons */
       var radiuses = radius.join(';');
-      var query = 'https://api.mapbox.com/matching/v5/mapbox/' + _treweler_route_profile + '/' + coordinates + '?' + 'geometries=geojson' + '&radiuses=' + radiuses + '&overview=full&access_token=' + TWER_MAPBOX.mapboxgl.accessToken;
+      var query = 'https://api.mapbox.com/matching/v5/mapbox/' + _treweler_route_profile + '/' + coordinates + '?' + 'geometries=geojson' + '&radiuses=' + radiuses + '&overview=full&access_token=' + mapboxgl.accessToken;
       jQuery.ajax({
         method: 'GET',
         url: query
@@ -474,7 +480,7 @@ const nextSiblings = elem => {
 
     function removeAddDrawControl() {
       map.removeControl(draw);
-      draw = new TWER_MAPBOX_DRAW({
+      draw = new MapboxDraw({
         displayControlsDefault: false,
         controls: {
           line_string: true,
@@ -644,7 +650,7 @@ const nextSiblings = elem => {
             if (localStorage.getItem("gpxUploadHadRun") !== 'yes') {
               let bounds = points.reduce(function (bounds, coord) {
                 return bounds.extend(coord);
-              }, new TWER_MAPBOX.mapboxgl.LngLatBounds(points[0], points[0]));
+              }, new mapboxgl.LngLatBounds(points[0], points[0]));
               map.fitBounds(bounds, {
                 padding: 20
               });
@@ -759,6 +765,7 @@ const nextSiblings = elem => {
 
     let defaultMapStyle = '';
     let defaultMapProjection = '';
+    let defaultMapLightPreset = '';
     $(".js-twer-select-2").on("select2:select.bsnselect", function (evt) {
       var element = evt.params.data.element;
       var $element = $(element);
@@ -767,9 +774,10 @@ const nextSiblings = elem => {
       $(this).trigger("change");
       let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
       let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
+      let mapLightPreset = $('#map_id option:selected').toArray().map(item => item.dataset.mapLightPreset);
 
       if (styleV.length <= 0) {
-        styleV = ['mapbox://styles/mapbox/streets-v12'];
+        styleV = ['mapbox://styles/mapbox/standard-beta'];
       }
 
       if (mapProjection.length <= 0) {
@@ -781,7 +789,15 @@ const nextSiblings = elem => {
       map.setStyle(styleV[0]);
       defaultMapProjection = mapProjection[0];
       map.setProjection(mapProjection[0]);
+
+      if (styleV[0] === 'mapbox://styles/mapbox/standard-beta') {
+        map.on('style.load', () => {
+          let mapLightPresetString = mapLightPreset[0] ? mapLightPreset[0] : 'day';
+          map.setConfigProperty('basemap', 'lightPreset', mapLightPresetString);
+        });
+      }
       /* Place a route on change of map style */
+
 
       addRouteOnChange();
       routeReload();
@@ -789,9 +805,10 @@ const nextSiblings = elem => {
     $(".js-twer-select-2").on('change', function () {
       let styleV = $('#map_id option:selected').toArray().map(item => item.dataset.map_style);
       let mapProjection = $('#map_id option:selected').toArray().map(item => item.dataset.mapProjection);
+      let mapLightPreset = $('#map_id option:selected').toArray().map(item => item.dataset.mapLightPreset);
 
       if (styleV.length <= 0) {
-        styleV = ['mapbox://styles/mapbox/streets-v12'];
+        styleV = ['mapbox://styles/mapbox/standard-beta'];
         map.setStyle(styleV[0]);
       }
 
@@ -808,6 +825,13 @@ const nextSiblings = elem => {
       if (mapProjection.length > 0 && !mapProjection.includes(defaultMapProjection)) {
         defaultMapProjection = mapProjection[0];
         map.setProjection(defaultMapProjection);
+      }
+
+      if (styleV[0] === 'mapbox://styles/mapbox/standard-beta') {
+        map.on('style.load', () => {
+          let mapLightPresetString = mapLightPreset[0] ? mapLightPreset[0] : 'day';
+          map.setConfigProperty('basemap', 'lightPreset', mapLightPresetString);
+        });
       }
       /* Place a route on change of map style */
 

@@ -31,7 +31,7 @@ function getMarkerPopupStylesSettings() {
     ],
   ];
 
-  if(TWER_IS_FREE) {
+  if(TWER_IS_FREE || TWER_OLD_POPUP_FIELDS) {
     $options[] = [
       'type'  => 'group_simple',
       'name'  => $prefix . 'popup_heading_settings',
@@ -324,7 +324,7 @@ function getMarkerPopupStylesSettings() {
       'placeholder' => '160'
     ];
 
-  if(TWER_IS_FREE) {
+  if(TWER_IS_FREE || TWER_OLD_POPUP_FIELDS) {
     $options[] = [
       'type'  => 'group',
       'name'  => $prefix . 'popup_button',

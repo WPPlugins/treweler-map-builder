@@ -9,6 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+use \Symfony\Component\DomCrawler\Crawler;
 
 function twerGetFiltersShowType($mapId = null) : string {
   if ( empty( $mapId ) ) {
@@ -237,16 +238,19 @@ function twerOutputPopupCustomFields( $markerMetaData, $marker ) {
             }
           }
           if (twer_is_map_iframe()) {
-            $dom = new DOMDocument();
-            $dom->loadHTML( $value );
+            $crawler = new Crawler($value);
 
-            foreach ( $dom->getElementsByTagName( 'a' ) as $item ) {
-                if(!$item->hasAttribute('target')) {
-                  $item->setAttribute( 'target', '_parent' );
-                }
-            }
+	          $linksWithoutTarget = $crawler->filter('a:not([target])');
 
-            $value = $dom->saveHTML();
+	          $linksWithoutTarget->each(function (Crawler $node, $i) {
+		          $domNode = $node->getNode(0);
+		          if ($domNode) {
+			          $domNode->setAttribute('target', '_parent');
+		          }
+	          });
+
+
+	          $value = $crawler->html();
           }
           ?>
             <div class="twer-custom-field <?php echo 'no' === $showName ? 'twer-custom-field--one-col' : ''; ?>">
@@ -523,16 +527,6 @@ function twerGetStoreLocatorRadiusForSelect( $mapId = null, $showWithDistance = 
   return $radiusSizes;
 }
 
-function twerIsMarkerHasCustomFieldId( int $markerId, int $fieldId ): string {
-  if ( 'yes' === twerIsPostTemplateApplied( $markerId ) ) {
-    $templateId = twerGetTemplateIdForPost( $markerId );
-    $customFieldsIds = twerGetUniqueCustomFieldsIds( $templateId );
-  } else {
-    $customFieldsIds = twerGetUniqueCustomFieldsIds( $markerId );
-  }
-
-  return in_array( $fieldId, $customFieldsIds, true ) ? 'yes' : 'no';
-}
 
 
 function twerGetFilteredCustomFieldsForMarker( int $markerId ) {
@@ -568,6 +562,8 @@ function twerGetFilteredCustomFieldsForMarker( int $markerId ) {
 function twerIsCustomFieldLocked( int $fieldId, int $markerId ): string {
   $field = twerGetCustomFieldPost( $fieldId );
   $lockStatus = get_post_meta( $markerId, '_treweler_' . $field['key'] . '_lock', true );
+
+  if(empty($lockStatus)) return 'yes';
 
   switch ( $field['type'] ) {
     case 'number' :

@@ -37,9 +37,9 @@ final class Treweler {
 	 * Define TWER Constants.
 	 */
 	private function define_constants() {
-    $this->define( 'TWER_HAS_DIRECTIONS_FEATURE', apply_filters('twerHasDirectionsFeature', false) );
-    $this->define( 'TWER_MAPBOX_LIB_DIRECTIONS_VERSION', '4.1.1' );
 
+    $this->define( 'TWER_MAPBOX_LIB_DIRECTIONS_VERSION', '4.1.1' );
+    $this->define('TWER_OLD_POPUP_FIELDS', false);
     $this->define( 'TWER_OUTPUT_OLD_VIEWS_FOR_METABOXES', true );
 		$this->define( 'TWER_ABSPATH', dirname( TWER_PLUGIN_FILE ) . '/' );
 		$this->define( 'TWER_PLUGIN_BASENAME', plugin_basename( TWER_PLUGIN_FILE ) );
@@ -75,20 +75,11 @@ final class Treweler {
 		include_once TWER_ABSPATH . 'includes/class-twer-autoloader.php';
 
 
-    /**
-     * Autoload Composer Packages
-     */
-    include_once TWER_ABSPATH . 'libs/autoload.php';
-
 		/**
 		 * Core classes.
 		 */
 		include_once TWER_ABSPATH . 'includes/twer-core-functions.php';
 		include_once TWER_ABSPATH . 'includes/class-twer-post-types.php';
-
-    if(!TWER_IS_FREE) {
-      include_once TWER_ABSPATH . 'includes/class-twer-taxonomy.php';
-    }
 		include_once TWER_ABSPATH . 'includes/class-twer-shortcodes.php';
     include_once TWER_ABSPATH . 'includes/class-twer-ajax.php';
     include_once TWER_ABSPATH . 'includes/class-twer-cache-helper.php';
@@ -256,10 +247,6 @@ final class Treweler {
 
 		// Init action.
 		do_action( 'treweler_init' );
-
-
-
-
 	}
 
 	/**
