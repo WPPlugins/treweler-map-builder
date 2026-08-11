@@ -21,12 +21,24 @@ class TWER_Shortcodes {
 			'treweler' => __CLASS__ . '::treweler'
 		];
 
+
+
+
 		foreach ( $shortcodes as $shortcode => $function ) {
 			add_shortcode( apply_filters( "{$shortcode}_shortcode_tag", $shortcode ), $function );
 		}
 
 		add_filter( 'the_content', [ __CLASS__, 'shortcode_filter' ] );
+
+    add_filter('strip_shortcodes_tagnames', [ __CLASS__, 'add_strip_shortcodes_tagnames' ], 10, 2);
 	}
+
+
+  public static function add_strip_shortcodes_tagnames($tags_to_remove, $content) {
+    $tags_to_remove[] = 'treweler-img';
+    return $tags_to_remove;
+  }
+
 
 	/**
 	 * Add unique shortcode indexes
@@ -77,6 +89,7 @@ class TWER_Shortcodes {
 			'height'     => '500px',
 			'type'       => 'default',
 			'scrollzoom' => 'yes',
+      'zoombygesture' => 'no',
 			'width'      => '',
       'lat' => '',
       'lon' => '',

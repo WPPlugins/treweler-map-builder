@@ -506,24 +506,24 @@ $fields_clusters = [
                     <div class="col-md-3 col-lg-3 col-xl-2 pr-md-0">
                         <nav class="twer-tabs">
                             <div class="nav nav-tabs" id="twer-nav-tab" role="tablist">
-                                <a class="nav-item nav-link active twer-is-pro-field" id="twer-nav-template-tab" data-toggle="tab"
+                                <a class="nav-item nav-link active twer-is-pro-field" id="twer-nav-template-tab" data-bs-toggle="tab"
                                    href="#twer-nav-template" role="tab" aria-controls="twer-nav-template"
                                    aria-selected="true"><?php echo esc_html__( 'Template', 'treweler' ); ?>
                                 </a>
-                                <a class="nav-item nav-link" id="twer-nav-general-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-general-tab" data-bs-toggle="tab"
                                    href="#twer-nav-general" role="tab" aria-controls="twer-nav-general"
                                    aria-selected="false"><?php echo esc_html__( 'General', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link" id="twer-nav-marker-styles-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-marker-styles-tab" data-bs-toggle="tab"
                                    href="#twer-nav-marker-styles" role="tab" aria-controls="twer-nav-marker-styles"
                                    aria-selected="false"><?php echo esc_html__( 'Marker Styles', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link" id="twer-nav-popup-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-popup-tab" data-bs-toggle="tab"
                                    href="#twer-nav-popup" role="tab" aria-controls="twer-nav-popup"
                                    aria-selected="true"><?php echo esc_html__( 'Popup Styles', 'treweler' ); ?></a>
 
-                                  <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-custom-fields-tab" data-toggle="tab"
+                                  <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-custom-fields-tab" data-bs-toggle="tab"
                                      href="#twer-nav-custom-fields" role="tab" aria-controls="twer-nav-custom-fields"
                                      aria-selected="false"><?php echo esc_html__( 'Custom Fields', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-labels-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-labels-tab" data-bs-toggle="tab"
                                    href="#twer-nav-labels" role="tab" aria-controls="twer-nav-labels"
                                    aria-selected="false"><?php echo esc_html__( 'Text Label', 'treweler' ); ?></a>
 
@@ -756,7 +756,7 @@ $fields_clusters = [
                                                                         class="button js-twer-attach-remove-custom"><?php echo esc_html__( 'Remove',
                                                                     'treweler' ); ?></button>
                                                                 <button type="button"
-                                                                        class="button js-twer-attach-add-custom"><?php echo esc_html__( 'Change file',
+                                                                        class="button js-twer-attach-add-custom"><?php echo esc_html__( 'Change File',
                                                                     'treweler' ); ?></button>
                                                             </div>
                                                         </div>
@@ -786,7 +786,7 @@ $fields_clusters = [
                                                                         class="button js-twer-attach-remove"><?php echo esc_html__( 'Remove',
                                                                     'treweler' ); ?></button>
                                                                 <button type="button"
-                                                                        class="button js-twer-attach-add"><?php echo esc_html__( 'Change image',
+                                                                        class="button js-twer-attach-add"><?php echo esc_html__( 'Change Image',
                                                                     'treweler' ); ?></button>
                                                             </div>
                                                         </div>

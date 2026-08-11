@@ -1,6 +1,53 @@
 {
     "packages": [
         {
+            "name": "doiftrue/wp-kama-cron",
+            "version": "v1.3",
+            "version_normalized": "1.3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/doiftrue/Kama_Cron.git",
+                "reference": "7bc65183eb850c991c2b78b273c140886e3d40ef"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/doiftrue/Kama_Cron/zipball/7bc65183eb850c991c2b78b273c140886e3d40ef",
+                "reference": "7bc65183eb850c991c2b78b273c140886e3d40ef",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.1.0"
+            },
+            "time": "2022-05-11T05:38:07+00:00",
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "Kama\\WP\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kamaev Timur",
+                    "homepage": "https://wp-kama.com"
+                }
+            ],
+            "description": "A small class for easily adding WP Cron tasks (jobs).",
+            "homepage": "https://wp-kama.com/1353/kama_cron",
+            "keywords": [
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/doiftrue/Kama_Cron/issues",
+                "source": "https://github.com/doiftrue/Kama_Cron/tree/v1.3"
+            },
+            "install-path": "../doiftrue/wp-kama-cron"
+        },
+        {
             "name": "firebase/php-jwt",
             "version": "v6.8.1",
             "version_normalized": "6.8.1.0",

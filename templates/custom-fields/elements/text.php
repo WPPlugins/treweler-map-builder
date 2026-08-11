@@ -16,6 +16,7 @@
   <template id="js-twer-custom-field-text">
       <div class="twer-custom-field js-twer-custom-field">
           <div class="twer-custom-field-text js-twer-custom-field-text">
+              <div class="twer-custom-field-text__image js-twer-custom-field-image"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="img-fluid" alt=""></div>
               <div class="twer-custom-field-text__name js-twer-custom-field-name"></div>
               <div class="twer-custom-field-text__value js-twer-custom-field-text-value"></div>
           </div>

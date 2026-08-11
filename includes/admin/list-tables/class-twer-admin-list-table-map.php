@@ -52,6 +52,23 @@ class TWER_Admin_List_Table_Map extends TWER_Admin_List_Table {
 		return wp_parse_args( $custom, $columns );
 	}
 
+  /**
+   * Get row actions to show in the list table.
+   *
+   * @param array   $actions Array of actions.
+   * @param WP_Post $post Current post object.
+   * @return array
+   */
+  protected function get_row_actions( $actions, $post ) {
+    unset( $actions['view'] );
+    /* translators: %d: post ID. */
+    return array_merge( [ 'id' => sprintf( esc_html__( 'ID: %d', 'treweler' ), $post->ID ) ], $actions );
+  }
+
+  protected function get_ui_cleanup_spec(): array {
+    return [ 'slug', 'password', 'categories', 'order', 'status' ];
+  }
+
 	/**
 	 * Define which columns to show on this screen.
 	 *
@@ -69,7 +86,6 @@ class TWER_Admin_List_Table_Map extends TWER_Admin_List_Table {
 		$show_columns          = [];
 		$show_columns['cb']    = '<input type="checkbox" />';
 		$show_columns['title'] = esc_html__( 'Name', 'treweler' );
-		//$show_columns['categories'] = esc_html__( 'Categories', 'treweler' );
 		$show_columns['map_id'] = esc_html__( 'Map ID', 'treweler' );
 		$show_columns['date']   = esc_html__( 'Date', 'treweler' );
 

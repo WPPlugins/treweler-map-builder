@@ -19,10 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 
 <template id="js-twer-store-locator-simple-card">
-  <figure class="twer-store-locator-card hide js-twer-store-locator-card">
-    <button type="button" class="twer-btn-close js-twer-store-locator-card-close"></button>
-    <figcaption>
-        <div class="twer-custom-fields js-twer-store-locator-custom-fields"></div>
-    </figcaption>
+  <figure <?php twer_card_class(); ?>>
+      <div class="twer-store-locator-card__body">
+        <?php do_action( 'twer_extended_store_locator_card_header' ); ?>
+        <figcaption class="twer-wrap-custom-fields">
+            <div class="twer-custom-fields js-twer-store-locator-custom-fields clearfix"></div>
+        </figcaption>
+      </div>
   </figure>
 </template>

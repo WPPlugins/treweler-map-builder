@@ -16,6 +16,5 @@
   <template id="js-twer-filter-categories">
       <div class="twer-filter-multiselect form-group js-twer-filter-form-categories">
           <label class="twer-filter-label js-twer-filter-label"></label>
-          <select multiple class="form-control form-control-sm js-twer-filter-categories"></select>
       </div>
   </template>

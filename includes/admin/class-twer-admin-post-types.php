@@ -41,7 +41,11 @@ class TWER_Admin_Post_Types {
 		// Admin notices.
 		add_filter( 'post_updated_messages', [ $this, 'post_updated_messages' ] );
 		add_filter( 'bulk_post_updated_messages', [ $this, 'bulk_post_updated_messages' ], 10, 2 );
+
+
 	}
+
+
 
 
 	/**
@@ -258,11 +262,11 @@ class TWER_Admin_Post_Types {
 	 */
 	public function edit_form_after_title( $post ) {
 		$post_type = isset( $post->post_type ) ? $post->post_type : '';
-		if ( twer_is_valid_apikey() ) {
+		if ( twer_is_valid_apikey() && in_array($post_type, twer_get_free_screen_ids()) ) {
 			echo '<div id="js-twer-body" class="twer-body">';
 			if ( 'map' === $post_type ) {
 				echo '<div id="map" class="treweler-mapbox"></div>';
-			} elseif ( 'marker' === $post_type || 'twer-templates' === $post_type ) {
+			} elseif ( 'marker' === $post_type ) {
 				echo '<div id="marker_map" class="treweler-mapbox"></div>';
 			} elseif ( 'route' === $post_type ) {
 				$routeProfile = get_post_meta( $post->ID, '_treweler_route_profile', true );

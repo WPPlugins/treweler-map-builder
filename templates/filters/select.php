@@ -13,12 +13,20 @@
  * @version     1.13
  */
 ?>
-  <template id="js-twer-filter-select">
-      <div class="twer-filter-select form-group js-twer-filter-form-select">
-          <label class="twer-filter-label js-twer-filter-label"></label>
+<template id="js-twer-filter-select">
+    <div class="twer-filter-select form-group js-twer-filter-form-select">
 
-          <select class="form-control form-control-sm js-twer-filter-select">
-              <option value="-1"></option>
-          </select>
-      </div>
-  </template>
+        <label class="twer-filter-label js-twer-filter-label"></label>
+
+        <div class="position-relative d-flex align-items-center">
+            <button type="button" class="btn twer-reset-select-btn js-twer-reset-select-btn d-none">
+                <svg width="9" height="9">
+                    <use xlink:href="#reset-icon"></use>
+                </svg>
+            </button>
+            <select class="form-control form-control-sm js-twer-filter-select">
+                <option></option>
+            </select>
+        </div>
+    </div>
+</template>

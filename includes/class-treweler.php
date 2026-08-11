@@ -36,21 +36,19 @@ final class Treweler {
 	/**
 	 * Define TWER Constants.
 	 */
-	private function define_constants() {
-
-    $this->define( 'TWER_MAPBOX_LIB_DIRECTIONS_VERSION', '4.1.1' );
-    $this->define('TWER_OLD_POPUP_FIELDS', false);
+  private function define_constants() {
+    $this->define( 'TWER_OLD_POPUP_FIELDS', false );
     $this->define( 'TWER_OUTPUT_OLD_VIEWS_FOR_METABOXES', true );
-		$this->define( 'TWER_ABSPATH', dirname( TWER_PLUGIN_FILE ) . '/' );
-		$this->define( 'TWER_PLUGIN_BASENAME', plugin_basename( TWER_PLUGIN_FILE ) );
-    $this->define( 'TWER_IS_FREE', file_exists(TWER_ABSPATH . 'treweler-free.php') );
+    $this->define( 'TWER_ABSPATH', dirname( TWER_PLUGIN_FILE ) . '/' );
+    $this->define( 'TWER_PLUGIN_BASENAME', plugin_basename( TWER_PLUGIN_FILE ) );
+    $this->define( 'TWER_IS_FREE', file_exists( TWER_ABSPATH . 'treweler-free.php' ) );
     $this->define( 'TWER_FREE_FILE_SUFFIX', TWER_IS_FREE ? '-free' : '' );
     $this->define( 'TWER_TEMPLATE_DEBUG_MODE', false );
-		$this->define( 'TWER_NOTICE_MIN_PHP_VERSION', '7.0' );
-		$this->define( 'TREWELER_MINIMUM_WP_VERSION', '5.0' );
-		$this->define( 'TWER_PHP_MIN_REQUIREMENTS_NOTICE', 'wp_php_min_requirements_' . TWER_NOTICE_MIN_PHP_VERSION . '_' . TREWELER_MINIMUM_WP_VERSION );
+    $this->define( 'TWER_NOTICE_MIN_PHP_VERSION', '7.2' );
+    $this->define( 'TREWELER_MINIMUM_WP_VERSION', '5.7' );
+    $this->define( 'TWER_PHP_MIN_REQUIREMENTS_NOTICE', 'wp_php_min_requirements_' . TWER_NOTICE_MIN_PHP_VERSION . '_' . TREWELER_MINIMUM_WP_VERSION );
     $this->define( 'TWER_META_PREFIX', '_treweler_' );
-	}
+  }
 
 
 	/**
@@ -79,12 +77,14 @@ final class Treweler {
 		 * Core classes.
 		 */
 		include_once TWER_ABSPATH . 'includes/twer-core-functions.php';
+    include_once TWER_ABSPATH . 'includes/twer-map-functions.php';
 		include_once TWER_ABSPATH . 'includes/class-twer-post-types.php';
 		include_once TWER_ABSPATH . 'includes/class-twer-shortcodes.php';
     include_once TWER_ABSPATH . 'includes/class-twer-ajax.php';
     include_once TWER_ABSPATH . 'includes/class-twer-cache-helper.php';
     include_once TWER_ABSPATH . 'includes/admin/tax-order/twer-custom-taxonomy-order.php';
     include_once TWER_ABSPATH . 'includes/class-twer-install.php';
+    include_once TWER_ABSPATH . 'includes/class-twer-marker.php';
 
 		if ( $this->is_request( 'admin' ) ) {
 			include_once TWER_ABSPATH . 'includes/admin/class-twer-admin.php';
@@ -141,9 +141,7 @@ final class Treweler {
 	 */
 	public function frontend_includes() {
     include_once TWER_ABSPATH . 'includes/twer-template-hooks.php';
-    include_once TWER_ABSPATH . 'includes/twer-map-functions.php';
     include_once TWER_ABSPATH . 'includes/class-twer-template-loader.php';
-		include_once TWER_ABSPATH . 'includes/class-twer-map'.TWER_FREE_FILE_SUFFIX.'.php';
 		include_once TWER_ABSPATH . 'includes/class-twer-frontend-scripts.php';
 	}
 
@@ -156,6 +154,7 @@ final class Treweler {
 		add_action( 'plugins_loaded', [ $this, 'on_plugins_loaded' ], - 1 );
     add_action( 'after_setup_theme', [ $this, 'setup_environment' ] );
 		add_action( 'after_setup_theme', [ $this, 'include_template_functions' ], 11 );
+    add_action( 'wp', [ $this, 'remove_gutenberg_features' ], 12 );
 		add_action( 'init', [ $this, 'init' ], 0 );
 		add_action( 'init', [ 'TWER_Shortcodes', 'init' ] );
 	}
@@ -177,6 +176,21 @@ final class Treweler {
 
 		return self::$_instance;
 	}
+
+  public function remove_gutenberg_features(): void {
+    if ( ! twer_is_map_in_page() ) {
+      return;
+    }
+
+    remove_action( 'wp_body_open', 'wp_global_styles_render_svg_filters' );
+    remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+    remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+    remove_action( 'in_admin_header', 'wp_global_styles_render_svg_filters' );
+    remove_filter( 'render_block', 'wp_render_duotone_support' );
+    remove_filter( 'render_block', 'wp_restore_group_inner_container' );
+    remove_filter( 'render_block', 'wp_render_layout_support_flag' );
+
+  }
 
   /**
    * Ensure theme and server variable compatibility.

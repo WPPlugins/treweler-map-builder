@@ -24,6 +24,7 @@ class TWER_Meta_Box_Map_Details {
 	 * @param  WP_Post  $post
 	 */
 	public static function output( $post ) {
+
 		wp_nonce_field( 'treweler_save_data', 'treweler_meta_nonce' );
 
 		include TWER()->admin_views_path() . 'html-map-details-panel'.TWER_FREE_FILE_SUFFIX.'.php';

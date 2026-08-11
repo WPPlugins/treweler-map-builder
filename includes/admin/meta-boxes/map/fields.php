@@ -8,26 +8,54 @@ function theStoreLocatorFields( $fields_store_locator ) {
         <table class="table twer-table twer-table--cells-2">
             <tbody>
 
-            <?php foreach (
-              $fields_store_locator
-
-              as $field
-            ) {
+            <?php foreach ( $fields_store_locator as $field ) {
+                if($field === null) continue;
               $element_id = trim( str_replace( '_', '-', $field['name'] ), '-' );
               if ( isset( $field['id'] ) ) {
                 $element_id = $field['id'];
               }
 
+              $th_style = $rowClass = isset( $field['th_style'] ) ? $field['th_style'] : '';
+
               $rowClass = isset( $field['row_class'] ) ? $field['row_class'] : '';
+
+              $field_type = $field['type'] ?? '';
               ?>
                 <tr class="section-<?php echo esc_attr( $element_id ); ?> <?php echo esc_attr( $rowClass ); ?>">
-                  <?php if ( 'table' !== $field['type'] ) { ?>
-                      <th class="th-<?php echo esc_attr( $element_id ); ?>">
+                  <?php if('message' === $field_type) { ?>
+                      <th class="twer-cell-message" <?php echo isset($field['colspan']) ? 'colspan="'.$field['colspan'].'"' : ''; ?>>
+                          <p <?php echo isset($field['style']) ? 'style="'.$field['style'].'"' : ''; ?> class="description"><?php echo $field['message']; ?></p>
+                      </th>
+                      <?php if(!isset($field['colspan'])) { ?>
+                    <td></td>
+        <?php } ?>
+                  <?php } else { ?>
+                  <?php if ( 'table' !== $field['type'] ) {
+
+                      if($field['type'] === 'html') {
+
+                          if(!empty($field['label'] )) {
+                      ?>
+                          <th class="th-<?php echo esc_attr( $element_id ); ?>" >
+                              <label for="<?php echo esc_attr( $element_id ) ?>"><?php echo esc_html( $field['label'] ); ?></label>
+                          </th>
+                              <?php
+                          } else {
+                              ?>
+                                  <th></th>
+                                  <?php
+
+                          }
+                      } else {
+                      ?>
+                      <th class="th-<?php echo esc_attr( $element_id ); ?>" <?php echo $th_style; ?>>
                           <label for="<?php echo esc_attr( $element_id ) ?>"><?php echo esc_html( $field['label'] ); ?></label>
                       </th>
-                  <?php } ?>
+                  <?php } } ?>
                     <td <?php echo 'table' === $field['type'] ? 'colspan="2"' : ''; ?>>
-                      <?php if ( 'select' === $field['type'] ) { ?>
+                      <?php if ( 'html' === $field['type'] ) {
+                          echo $field['value'];
+                      } elseif ( 'select' === $field['type'] ) { ?>
                           <div class="twer-form-group twer-form-group--select <?php echo ! empty( $field['help'] ) ? 'twer-form-group--select-group' : ''; ?>">
                               <select name="<?php echo esc_attr( $field['name'] ); ?>"
                                       class="large-select"
@@ -43,11 +71,45 @@ function theStoreLocatorFields( $fields_store_locator ) {
                                    title="<?php echo esc_attr( $field['help'] ); ?>"><span
                                             class="dashicons dashicons-editor-help"></span></a>
                             <?php } ?>
+
+                          </div>
+                      <?php } elseif ( 'gallery' === $field['type'] ) { ?>
+                          <div class="twer-attach-gallery js-twer-attach-gallery-wrap">
+
+                            <?php
+                            $gallery_value = [];
+                            if ( ! empty( $field['value'] ) ) {
+
+                              if ( filter_var( $field['value'], FILTER_VALIDATE_URL ) ) {
+                                $attachment_id = attachment_url_to_postid( $field['value'] );
+                                $field['value'] = $attachment_id;
+                                $thumbnail_img = wp_get_attachment_image( $attachment_id, 'full' );
+                                if ( $thumbnail_img ) {
+                                  $gallery_value[] = $attachment_id;
+                                  echo '<div class="twer-attach-gallery__thumb" data-id="' . esc_attr( $attachment_id ) . '"><a href="#" class="twer-attach-gallery__remove js-twer-attach-gallery-remove" title="' . __( 'Remove', 'treweler' ) . '"></a>' . $thumbnail_img . '</div>';
+                                }
+                              } else {
+                                $thumbnails_ids = explode( ',', $field['value'] );
+                                if ( ! empty( $thumbnails_ids ) && is_array( $thumbnails_ids ) ) {
+                                  foreach ( $thumbnails_ids as $thumbnail_id ) {
+                                    $thumbnail_img = wp_get_attachment_image( $thumbnail_id, 'full' );
+                                    if ( $thumbnail_img ) {
+                                      $gallery_value[] = $thumbnail_id;
+                                      echo '<div class="twer-attach-gallery__thumb" data-id="' . esc_attr( $thumbnail_id ) . '"><a href="#" class="twer-attach-gallery__remove js-twer-attach-gallery-remove" title="' . __( 'Remove', 'treweler' ) . '"></a>' . $thumbnail_img . '</div>';
+                                    }
+                                  }
+                                }
+                              }
+                            } ?>
+
+                              <button type="button" class="twer-attach-gallery__add-media js-twer-attach-gallery-add"></button>
+
+                              <input type="hidden" id="<?php echo esc_attr( $field['id'] ); ?>" name="<?php echo esc_attr( $field['name'] ); ?>" value="<?php echo esc_attr( implode( ',', $gallery_value ) ) ?>">
                           </div>
                       <?php } elseif ( 'table' === $field['type'] ) { ?>
                           <div class="twer-regions" style="margin: 0 -15px;">
                               <div class="container-fluid">
-                                  <div class="table-responsive">
+                                  
                                       <table id="js-twer-regions-datatable" class="table twer-table twer-table-mini table-hover" width="100%">
                                           <thead>
                                           <tr>
@@ -72,7 +134,7 @@ function theStoreLocatorFields( $fields_store_locator ) {
                                           </thead>
                                           <tbody></tbody>
                                       </table>
-                                  </div>
+                                  
                               </div>
                           </div>
                       <?php } elseif ( 'number-v2' === $field['type'] ) {
@@ -89,7 +151,7 @@ function theStoreLocatorFields( $fields_store_locator ) {
                                      step="<?php echo esc_attr( $num_step ); ?>"
                                      min="<?php echo esc_attr( $num_min ); ?>"
                                      max="<?php echo esc_attr( $num_max ); ?>"
-                                     class="large-text" style="width: 90px">
+                                     class="large-text" style="width: 130px">
                           </div>
 
                       <?php } elseif ( 'range' === $field['type'] ) {
@@ -138,6 +200,9 @@ function theStoreLocatorFields( $fields_store_locator ) {
                                     $field_class[] = 'twer-form-group--append';
                                   }
 
+                                  if(isset($field_group['custom_class'])) {
+                                    $field_class[] = $field_group['custom_class'];
+                                  }
 
                                   $field_group_placeholder = '';
                                   if ( isset( $field_group['placeholder'] ) ) {
@@ -202,6 +267,9 @@ function theStoreLocatorFields( $fields_store_locator ) {
                                           </div>
                                         <?php
                                       } elseif ( 'checkbox' === $field_group['type'] ) { ?>
+                                         <?php if(isset($field_group['label_inline'])) { ?>
+                                          <label class="d-inline-block mb-0 mr-1" for="<?php echo esc_attr( $element_id_group ); ?>"><?php echo esc_html($field_group['label_inline']); ?></label>
+                                        <?php } ?>
                                           <input type="hidden"
                                                  name="<?php echo esc_attr( $field_group['name'] ); ?>"
                                                  value="">
@@ -215,6 +283,51 @@ function theStoreLocatorFields( $fields_store_locator ) {
                                                   <div class="twer-switcher__slider"></div>
                                               </label>
                                         <?php } ?>
+
+                                        <?php
+
+                                        if(isset($field_group['help'])) {
+                                            ?>
+                                                <div>
+                                            <p style="font-size: 14px; margin-bottom: 0; margin-top: 8px; color: #6B7280; font-weight: 300;"><?php echo $field_group['help']; ?></p>
+                                                </div>
+
+                                            <?php
+                                        }
+                                        ?>
+                                      <?php } elseif ( 'gallery' === $field_group['type'] ) { ?>
+                                          <div class="twer-attach-gallery js-twer-attach-gallery-wrap">
+
+                                            <?php
+                                            $gallery_value = [];
+                                            if ( ! empty( $field_group['value'] ) ) {
+
+                                              if ( filter_var( $field_group['value'], FILTER_VALIDATE_URL ) ) {
+                                                $attachment_id = attachment_url_to_postid( $field_group['value'] );
+                                                $field_group['value'] = $attachment_id;
+                                                $thumbnail_img = wp_get_attachment_image( $attachment_id, 'full' );
+                                                if ( $thumbnail_img ) {
+                                                  $gallery_value[] = $attachment_id;
+                                                  echo '<div class="twer-attach-gallery__thumb" data-id="' . esc_attr( $attachment_id ) . '"><a href="#" class="twer-attach-gallery__remove js-twer-attach-gallery-remove" title="' . __( 'Remove', 'treweler' ) . '"></a>' . $thumbnail_img . '</div>';
+                                                }
+                                              } else {
+                                                $thumbnails_ids = explode( ',', $field_group['value'] );
+                                                if ( ! empty( $thumbnails_ids ) && is_array( $thumbnails_ids ) ) {
+                                                  foreach ( $thumbnails_ids as $thumbnail_id ) {
+                                                    $thumbnail_img = wp_get_attachment_image( $thumbnail_id, 'full' );
+                                                    if ( $thumbnail_img ) {
+                                                      $gallery_value[] = $thumbnail_id;
+                                                      echo '<div class="twer-attach-gallery__thumb" data-id="' . esc_attr( $thumbnail_id ) . '"><a href="#" class="twer-attach-gallery__remove js-twer-attach-gallery-remove" title="' . __( 'Remove', 'treweler' ) . '"></a>' . $thumbnail_img . '</div>';
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            } ?>
+
+                                              <button type="button" class="twer-attach-gallery__add-media js-twer-attach-gallery-add"></button>
+
+                                              <input type="hidden" id="<?php echo esc_attr( $field_group['id'] ); ?>" name="<?php echo esc_attr( $field_group['name'] ); ?>" value="<?php echo esc_attr( implode( ',', $gallery_value ) ) ?>">
+                                          </div>
                                       <?php } elseif ( 'text' === $field_group['type'] || 'url' === $field_group['type'] ) { ?>
                                           <div class="twer-form-group twer-form-group--text <?php echo esc_attr( implode( ' ', $field_class ) ); ?>">
                                               <input type="<?php echo esc_attr( $field_group['type'] ); ?>"
@@ -231,6 +344,24 @@ function theStoreLocatorFields( $fields_store_locator ) {
                                             <?php } ?>
                                           </div>
 
+
+                                      <?php } elseif ( 'textarea' === $field_group['type'] ) {  ?>
+
+                                          <div class="twer-form-group twer-form-group--text <?php echo esc_attr( implode( ' ', $field_class ) ); ?>">
+                                              <textarea type="<?php echo esc_attr( $field_group['type'] ); ?>"
+                                                     id="<?php echo esc_attr( $element_id_group ); ?>"
+                                                     name="<?php echo esc_attr( $field_group['name'] ); ?>"
+                                                     class="large-text"
+                                                        rows="8"
+                                                        cols="35"
+                                                     placeholder="<?php echo esc_attr( $field_group_placeholder ); ?>"
+                                              ><?php echo esc_attr( $field_group['value'] ) ?></textarea>
+                                            <?php if ( isset( $field_group['postfix'] ) ) { ?>
+                                                <div class="twer-form-group-append">
+                                                    <span class="twer-form-group-append__text"><?php echo esc_html( $field_group['postfix'] ); ?></span>
+                                                </div>
+                                            <?php } ?>
+                                          </div>
 
                                       <?php } ?>
                                     </div>
@@ -289,8 +420,12 @@ function theStoreLocatorFields( $fields_store_locator ) {
                           $field_class[] = 'twer-form-group--append';
                         }
 
+                        $style_inline = '';
+                        if(isset($field['style_inline'])) {
+                          $style_inline = 'style="' . $field['style_inline'] . '"';
+                        }
                         ?>
-                          <div class="<?php echo esc_attr( implode( ' ', $field_class ) ); ?>">
+                          <div <?php echo $style_inline; ?> class="<?php echo esc_attr( implode( ' ', $field_class ) ); ?>">
                               <input type="text"
                                      name="<?php echo esc_attr( $field['name'] ) ?>"
                                      id="<?php echo esc_attr( $element_id ); ?>"
@@ -311,7 +446,13 @@ function theStoreLocatorFields( $fields_store_locator ) {
                             <?php } ?>
                           </div>
                       <?php } ?>
+
+                      <?php if ( ! empty( $field['note'] ) ) { ?>
+                          <p class="description" style="font-size: 14px; margin-bottom: 0; margin-top: -13px;"><?php echo esc_html($field['note'] ); ?></p>
+                      <?php } ?>
                     </td>
+
+                  <?php } ?>
                 </tr>
             <?php } ?>
 
@@ -331,6 +472,10 @@ function getCustomFieldsMetaQuery() {
       [
         'key'   => '_treweler_custom_field_type',
         'value' => 'true_false',
+      ],
+      [
+        'key'   => '_treweler_custom_field_type',
+        'value' => 'rating',
       ],
       [
         'key'   => '_treweler_custom_field_type',
@@ -362,13 +507,14 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
     'post_type'      => 'twer-custom-fields',
     'numberposts'    => - 1,
     'posts_per_page' => - 1,
-    'order'          => 'ASC',
+    'orderby'          => 'title',
+      'order'            => 'ASC',
     'meta_query'     => getCustomFieldsMetaQuery()
   ] );
 
   $all_custom_fields[] = (object) [
     'ID' => -1,
-    'post_title' => __('Radius', 'treweler'),
+    'post_title' => __('Search Radius', 'treweler'),
     'post_status' => 'publish',
     'post_type' => 'twer-custom-fields'
   ];
@@ -388,52 +534,15 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
   $includes_custom_fields_posts = ! empty( $current_custom_fields_ids ) ? get_posts( [
     'post_status' => 'publish',
     'post_type'   => 'twer-custom-fields',
-    'orderby'     => 'post__in',
+    //'orderby'     => 'post__in',
+    'orderby'          => 'title',
+      'order'            => 'ASC',
     'include'     => $current_custom_fields_ids,
     'meta_query'     => getCustomFieldsMetaQuery()
   ] ) : [];
 
 
-//  if(!empty($current_custom_fields_ids)) {
-//    $current_custom_fields_idsExploded = explode(',', $current_custom_fields_ids);
-//
-//    if(in_array('-2', $current_custom_fields_idsExploded, true)) {
-//      $key1 = array_search ('-2', $current_custom_fields_idsExploded);
-//
-//
-//      $valie1 =  (object) [
-//        'ID' => -2,
-//        'post_title' => __('Categories', 'treweler'),
-//        'post_status' => 'publish',
-//        'post_type' => 'twer-custom-fields'
-//      ];
-//
-//      $includes_custom_fields_posts = array_slice($includes_custom_fields_posts, 0, $key1, true) +
-//                                      ['categories' => $valie1] +
-//                                      array_slice($includes_custom_fields_posts, $key1, count($includes_custom_fields_posts)-$key1, true);
-//
-//    }
-//
-//
-//    if(in_array('-1', $current_custom_fields_idsExploded, true)) {
-//      $key = array_search ('-1', $current_custom_fields_idsExploded);
-//
-//
-//        $valie =  (object) [
-//        'ID' => -1,
-//        'post_title' => __('Radius', 'treweler'),
-//        'post_status' => 'publish',
-//        'post_type' => 'twer-custom-fields'
-//      ];
-//
-//      $includes_custom_fields_posts = array_slice($includes_custom_fields_posts, 0, $key, true) +
-//             ['radius' => $valie] +
-//             array_slice($includes_custom_fields_posts, $key, count($includes_custom_fields_posts)-$key, true);
-//
-//    }
-//
-//
-//  }
+
 
   $current_custom_fields_idsExploded = explode( ',', $current_custom_fields_ids );
 
@@ -454,18 +563,21 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
     if ( in_array( '-1', $current_custom_fields_idsExploded, true ) ) {
       $includes_custom_fields_posts[] = (object) [
         'ID'          => -1,
-        'post_title'  => __( 'Radius', 'treweler' ),
+        'post_title'  => __( 'Search Radius', 'treweler' ),
         'post_status' => 'publish',
         'post_type'   => 'twer-custom-fields'
       ];
     }
   }
 
- //var_dump($includes_custom_fields_posts, $current_custom_fields_idsExploded);
-  uksort($includes_custom_fields_posts, function($key1, $key2) use ($current_custom_fields_idsExploded, $includes_custom_fields_posts) {
-    return (array_search($includes_custom_fields_posts[$key1]->ID, $current_custom_fields_idsExploded) > array_search($includes_custom_fields_posts[$key2]->ID, $current_custom_fields_idsExploded));
-  });
 
+
+
+  uksort($includes_custom_fields_posts, function($key1, $key2) use ($current_custom_fields_idsExploded, $includes_custom_fields_posts) {
+    $index1 = array_search($includes_custom_fields_posts[$key1]->ID, $current_custom_fields_idsExploded);
+    $index2 = array_search($includes_custom_fields_posts[$key2]->ID, $current_custom_fields_idsExploded);
+    return $index1 - $index2;
+  });
 
   $fieldNameShowCustomFields = 'custom_field_show' . $customFieldsListNamePostfix;
 
@@ -515,6 +627,8 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
   $excluded_custom_fields_posts = get_posts( [
     'post_status'    => 'publish',
     'post_type'      => 'twer-custom-fields',
+    'orderby'          => 'title',
+      'order'            => 'ASC',
     'posts_per_page' => - 1,
     'numberposts'    => - 1,
     'exclude'        => $current_custom_fields_ids,
@@ -524,7 +638,7 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
 
   $select_fields = [
     [
-      'label'    => __( 'Select a Field', 'treweler' ),
+      'label'    => __( 'Select Field', 'treweler' ),
       'selected' => false,
       'default'  => true,
       'value'    => 'none'
@@ -535,7 +649,7 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
     $current_custom_fields_idsExploded = explode(',', $current_custom_fields_ids);
     if(!in_array('-1', $current_custom_fields_idsExploded, true)) {
       $select_fields[] =     [
-        'label'    => __( 'Radius', 'treweler' ),
+        'label'    => __( 'Search Radius', 'treweler' ),
         'selected' => false,
         'default'  => false,
         'value'    => -1
@@ -552,7 +666,7 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
     }
   } else {
     $select_fields[] =     [
-      'label'    => __( 'Radius', 'treweler' ),
+      'label'    => __( 'Search Radius', 'treweler' ),
       'selected' => false,
       'default'  => false,
       'value'    => -1
@@ -591,11 +705,11 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
     'type'     => 'group_simple',
     'tr-class' => $cf_class,
     'name'     => $prefix . 'custom_field_add',
-    'label'    => esc_html__( 'Add fields', 'treweler' ),
+    'label'    => esc_html__( 'Add Fields', 'treweler' ),
     'value'    => [
       [
         'type'        => 'select',
-        'class_value' => 'col-fixed--200',
+        'class_value' => 'col-fixed--fw',
         'id'          => uniqid( 'all-custom-fields-' ),
         'name'        => $prefix . 'custom_fields_all',
         'class'       => 'js-custom-fields-list',
@@ -603,7 +717,8 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
       ],
       [
         'type'  => 'button',
-        'class' => 'js-add-custom-field',
+        'class_value' => 'col-fixed--90',
+        'class' => 'js-add-custom-field button-large',
         'id'    => uniqid( 'add-new-custom-field-' ),
         'label' => __( 'Add Field', 'treweler' )
       ],
@@ -977,8 +1092,11 @@ function theStoreLocatorFiltersFields( $customFieldsListNamePostfix = '' ) {
 
                                                     <?php echo $data_template; ?>
                                                     <?php echo 'id="' . esc_attr( $element_id_group ) . '"'; ?>>
-                                                    <?php foreach ( $field_group['value'] as $data ) { ?>
-                                                        <option value="<?php echo esc_attr( $data['value'] ) ?>" <?php selected( $data['selected'] ); ?>><?php echo esc_html( $data['label'] ); ?></option>
+                                                    <?php foreach ( $field_group['value'] as $data ) {
+
+                                                        $data_label = twer_remove_shortcodes_from_data($data['label']);
+                                                        ?>
+                                                        <option value="<?php echo esc_attr( $data['value'] ) ?>" <?php selected( $data['selected'] ); ?>><?php echo esc_html( $data_label ); ?></option>
                                                     <?php } ?>
                                                   </select>
                                               </div>

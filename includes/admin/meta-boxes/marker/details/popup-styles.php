@@ -19,7 +19,7 @@ function getMarkerPopupStylesSettings() {
     [
       'type'  => 'checkbox',
       'name'  => $prefix . 'popup_show',
-      'label' => esc_html__( 'Show popup', 'treweler' ),
+      'label' => esc_html__( 'Show Popup', 'treweler' ),
       'value' => [
         [
           'label'   => '',
@@ -295,10 +295,80 @@ function getMarkerPopupStylesSettings() {
         ]
       ]
     ];
+
+
+
+
+  $options[] = [
+    'type'  => 'select',
+    'name'  => $prefix . 'popup_position',
+    'label' => esc_html__( 'Popup Position', 'treweler' ),
+    'value' => [
+      [
+        'label'    => esc_html__( 'Above Marker', 'treweler' ),
+        'selected' => in_array( 'above',
+          isset( $meta_data->popup_position ) ? (array) $meta_data->popup_position : [ 'above' ] ),
+        'value'    => 'above'
+      ],
+      [
+        'label'    => esc_html__( 'Fixed', 'treweler' ),
+        'selected' => in_array( 'fixed',
+          isset( $meta_data->popup_position ) ? (array) $meta_data->popup_position : [] ),
+        'value'    => 'fixed'
+      ]
+    ]
+  ];
+
+  $positions = array_intersect_key(twer_get_positions(), array_flip(['top_left', 'top_right', 'bottom_left', 'bottom_right']));
+  $value_positions = [];
+  foreach ($positions as $value => $label) {
+    $selected = '';
+    if($value === 'top_left') {
+      $selected = $value;
+    }
+    $value_positions[] = [
+      'label'    => $label,
+      'selected' => in_array( $value, isset( $meta_data->popup_position_options ) ? (array) $meta_data->popup_position_options : [ $selected ] ),
+      'value'    => $value
+    ];
+  }
+  $options[] = [
+    'type'  => 'select',
+    'name'  => $prefix . 'popup_position_options',
+    'label' => esc_html__( 'Position Options', 'treweler' ),
+    'value' => $value_positions
+  ];
+  $options[] = [
+    'type'  => 'group',
+    'name'  => $prefix . 'popup_offset',
+    'label' => esc_html__( 'Popup Offset', 'treweler' ),
+    'value' => [
+      [
+        'type'    => 'text',
+        'postfix' => 'px',
+        'size'    => 'small',
+        'name'    => 'y',
+        'placeholder' => '0',
+        'label'   => esc_html__( 'Vertical', 'treweler' ),
+        'value'   => isset( $meta_data->popup_offset['y'] ) ? $meta_data->popup_offset['y'] : ''
+      ],
+      [
+        'type'    => 'text',
+        'postfix' => 'px',
+        'size'    => 'small',
+        'name'    => 'x',
+        'placeholder' => '0',
+        'label'   => esc_html__( 'Horizontal', 'treweler' ),
+        'value'   => isset( $meta_data->popup_offset['x'] ) ? $meta_data->popup_offset['x'] : ''
+      ],
+    ]
+  ];
+
+
   $options[] = [
       'type'  => 'select',
       'name'  => $prefix . 'popup_image_position',
-      'label' => esc_html__( 'Image position', 'treweler' ),
+      'label' => esc_html__( 'Image Position', 'treweler' ),
       'value' => [
         [
           'label'    => esc_html__( 'Right', 'treweler' ),
@@ -319,7 +389,7 @@ function getMarkerPopupStylesSettings() {
       'postfix'     => 'px',
       'size'        => 'small',
       'name'        => $prefix . 'popup_image_width',
-      'label'       => esc_html__( 'Image width', 'treweler' ),
+      'label'       => esc_html__( 'Image Width', 'treweler' ),
       'value'       => isset( $meta_data->popup_image_width ) ? $meta_data->popup_image_width : '',
       'placeholder' => '160'
     ];
@@ -368,7 +438,7 @@ function getMarkerPopupStylesSettings() {
     $options[] = [
       'type'  => 'select',
       'name'  => $prefix . 'popup_content_align',
-      'label' => esc_html__( 'Content align', 'treweler' ),
+      'label' => esc_html__( 'Content Align', 'treweler' ),
       'value' => [
         [
           'label'    => esc_html__( 'Left', 'treweler' ),
@@ -390,7 +460,7 @@ function getMarkerPopupStylesSettings() {
   $options[] = [
     'type'  => 'group',
     'name'  => $prefix . 'popup_size',
-    'label' => esc_html__( 'Min width and height', 'treweler' ),
+    'label' => esc_html__( 'Min Width & Height', 'treweler' ),
     'value' => [
       [
         'type'    => 'text',
@@ -443,12 +513,12 @@ function getMarkerPopupStylesSettings() {
   $options[] = [
       'type'  => 'group',
       'name'  => $prefix . 'popup_open_group',
-      'label' => esc_html__( 'Open popup on', 'treweler' ),
+      'label' => esc_html__( 'Open Popup On', 'treweler' ),
       'value' => [
         [
           'type'  => 'select',
           'name'  => 'open_on',
-          'label' => esc_html__( 'Open popup on', 'treweler' ),
+          'label' => esc_html__( 'Open Popup On', 'treweler' ),
           'value' => [
             [
               'label'    => esc_html__( 'Hover', 'treweler' ),
@@ -463,7 +533,7 @@ function getMarkerPopupStylesSettings() {
               'value'    => 'click'
             ],
             [
-              'label'    => esc_html__( 'Always open', 'treweler' ),
+              'label'    => esc_html__( 'Always Open', 'treweler' ),
               'selected' => in_array( 'always_open',
                 isset( $meta_data->popup_open_group['open_on'] ) ? (array) $meta_data->popup_open_group['open_on'] : [] ),
               'value'    => 'always_open'
@@ -473,7 +543,7 @@ function getMarkerPopupStylesSettings() {
         [
           'type'  => 'checkbox',
           'name'  => 'open_default',
-          'label' => esc_html__( 'Open by default', 'treweler' ),
+          'label' => esc_html__( 'Open by Default', 'treweler' ),
           'value' => [
             [
               'label'   => '',
@@ -485,6 +555,24 @@ function getMarkerPopupStylesSettings() {
         ],
       ]
     ];
+
+
+  $options[] = [
+    'type'  => 'group',
+    'name'  => $prefix . 'marker',
+    'label' => esc_html__( 'Visibility Breakpoint', 'treweler' ),
+    'value' => [
+      [
+        'type'        => 'text',
+        'postfix'     => 'px',
+        'size'        => 'small',
+        'name'        => 'popup_display_breakpoint',
+        'value'       => isset( $meta_data->marker['popup_display_breakpoint'] ) ? $meta_data->marker['popup_display_breakpoint'] : '',
+        'placeholder' => '0'
+      ]
+    ]
+  ];
+
   $options[] = [
       'type'  => 'group',
       'name'  => $prefix . 'popup_close_button',
@@ -507,7 +595,7 @@ function getMarkerPopupStylesSettings() {
         [
           'type'  => 'select',
           'name'  => 'style',
-          'group_class' => 'col-fixed col-fixed--153',
+          'group_class' => 'col-fixed col-fixed--180',
           'value' => [
             [
               'label'    => esc_html__( 'Dark', 'treweler' ),

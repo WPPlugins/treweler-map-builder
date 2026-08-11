@@ -43,6 +43,10 @@ class ComposerStaticInit7f37cbac700a05e5c85c76e200ef625e
         array (
             'Monolog\\' => 8,
         ),
+        'K' => 
+        array (
+            'Kama\\WP\\' => 8,
+        ),
         'G' => 
         array (
             'GuzzleHttp\\Psr7\\' => 16,
@@ -107,6 +111,10 @@ class ComposerStaticInit7f37cbac700a05e5c85c76e200ef625e
         'Monolog\\' => 
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
+        ),
+        'Kama\\WP\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/doiftrue/wp-kama-cron',
         ),
         'GuzzleHttp\\Psr7\\' => 
         array (

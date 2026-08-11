@@ -97,9 +97,14 @@ class TWER_Admin_List_Table_Route extends TWER_Admin_List_Table {
 	 * @return array
 	 */
 	protected function get_row_actions( $actions, $post ) {
+    unset( $actions['view'] );
 		/* translators: %d: post ID. */
 		return array_merge( [ 'id' => sprintf( esc_html__( 'ID: %d', 'treweler' ), $post->ID ) ], $actions );
 	}
+
+  protected function get_ui_cleanup_spec(): array {
+    return ['password', 'order', 'status' ];
+  }
 
 	/**
 	 * Render column: name.

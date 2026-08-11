@@ -33,15 +33,18 @@ class TWER_Admin_Meta_Boxes {
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/geolocation.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/attribution.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/clustering.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/permalinks.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/language.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/restrict-panning.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/map/details/store-locator.php';
+    include_once dirname( __FILE__ ) . '/meta-boxes/map/details/performance.php';
     if(twerIsHasDirectionsFeature()) {
       include_once dirname( __FILE__ ) . '/meta-boxes/map/details/directions.php';
     }
 
     include_once dirname( __FILE__ ) . '/meta-boxes/marker/details/popup-styles.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/marker/details/general.php';
+	  include_once dirname( __FILE__ ) . '/meta-boxes/marker/details/badge.php';
 
     include_once dirname( __FILE__ ) . '/meta-boxes/map/fields.php';
     include_once dirname( __FILE__ ) . '/meta-boxes/marker/fields.php';
@@ -49,8 +52,22 @@ class TWER_Admin_Meta_Boxes {
 
 
     add_action( 'add_meta_boxes', [ $this, 'remove_meta_boxes' ], 10 );
+    add_action( 'add_meta_boxes', [ $this, 'rename_meta_boxes' ], 20 );
     add_action( 'add_meta_boxes', [ $this, 'add_meta_boxes' ], 30 );
     add_action( 'save_post', [ $this, 'save_meta_boxes' ], 1, 2 );
+  }
+
+  /**
+   * Rename core meta boxes.
+   */
+  public function rename_meta_boxes() {
+    global $post;
+
+    // Post Attributes/Marker Attributes.
+    if ( isset( $post ) && post_type_supports( 'marker', 'page-attributes' ) ) {
+      remove_meta_box( 'pageparentdiv', 'marker', 'side' );
+      add_meta_box( 'pageparentdiv', __( 'Marker Attributes', 'treweler' ), 'page_attributes_meta_box', 'marker', 'side' );
+    }
   }
 
   /**
@@ -86,17 +103,20 @@ class TWER_Admin_Meta_Boxes {
         // Marker CPT metaboxes
         add_meta_box( 'treweler_map_marker_settings_controls-meta', esc_html__( 'Marker Settings', 'treweler' ),
           'TWER_Meta_Box_Marker_Settings::output', 'marker', 'side', 'core' );
+        add_meta_box( 'treweler_map_marker_primary_category-meta', esc_html__( 'Primary Category', 'treweler' ),
+          'TWER_Meta_Box_Marker_Primary_Category::output', 'marker', 'side', 'core' );
         add_meta_box( 'treweler_marker_details', esc_html__( 'Marker Details', 'treweler' ),
           'TWER_Meta_Box_Marker_Details::output', 'marker', 'normal', 'default' );
       }
 
       if($screen_id === 'route') {
-        // Route CPT metaboxes
-        add_meta_box( 'treweler-route-settings', esc_html__( 'Route Settings', 'treweler' ),
-          'TWER_Meta_Box_Route_Settings::output', 'route', 'side', 'low' );
+        $shape_settings              = new TWER_Meta_Box_Route_Settings();
+        $shape_settings->meta_box_id = 'treweler-route-settings';
+        $shape_settings->add_meta_box( $shape_settings->meta_box_id, esc_html__( 'Route Settings', 'treweler' ), 'output', $screen_id, 'side', 'core' );
 
-        add_meta_box( 'treweler-route-details', esc_html__( 'Route Details', 'treweler' ),
-          'TWER_Meta_Box_Route_Details::output', 'route', 'normal', 'default' );
+        $route_details              = new TWER_Meta_Box_Route_Details();
+        $route_details->meta_box_id = 'treweler-route-details';
+        $route_details->add_meta_box( $route_details->meta_box_id, esc_html__( 'Route Details', 'treweler' ), 'output', $screen_id, 'normal', 'high' );
       }
     }
   }
@@ -115,11 +135,8 @@ class TWER_Admin_Meta_Boxes {
         remove_meta_box( 'commentstatusdiv', $screen, 'normal' );
         remove_meta_box( 'commentstatusdiv', $screen, 'normal' );
         remove_meta_box( 'slugdiv', $screen, 'normal' );
-
-        // Remove Metabox In Category
-        if ( 'map' === $screen ) {
-          remove_meta_box( 'map-categorydiv', $screen, 'side' );
-        }
+        remove_meta_box( 'postcustom', $screen, 'normal' );
+        remove_meta_box( 'acf_after_title', $screen, 'normal' );
       }
     }
 
@@ -169,6 +186,13 @@ class TWER_Admin_Meta_Boxes {
       if ( strpos( $key, '_treweler' ) !== false ) {
         update_post_meta( $post_id, $key, $value );
       }
+    }
+
+    if(get_post_type($post_id) === 'marker') {
+      twer_update_marker_data( $post_id );
+    }
+    if(get_post_type($post_id) === 'map') {
+      twer_update_map_data( $post_id );
     }
   }
 }

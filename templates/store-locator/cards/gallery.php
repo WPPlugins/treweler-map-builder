@@ -19,18 +19,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 
 <template id="js-twer-store-locator-gallery-card">
-    <figure class="twer-store-locator-card twer-store-locator-card--has-media hide js-twer-store-locator-card">
-        <button type="button" class="twer-btn-close js-twer-store-locator-card-close"></button>
+    <figure <?php twer_card_class( 'twer-store-locator-card--has-media' ); ?>>
+        <div class="twer-store-locator-card__body">
+          <?php do_action( 'twer_extended_store_locator_card_header' ); ?>
 
-        <div class="twer-store-locator-card__gallery js-twer-store-locator-gallery">
-            <a href="#" class="twer-store-locator-card__gallery__item no-event js-twer-store-locator-gallery-feature-image-link" title="">
-                <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="  class="js-twer-store-locator-image" alt="">
-                <div class="twer-popup__indicate js-twer-store-locator-indicate"></div>
-            </a>
-            <div class="js-twer-store-locator-gallery-list hide"></div>
+            <div class="twer-store-locator-card__gallery js-twer-store-locator-gallery">
+                <div class="twer-store-locator-card__gallery-inner">
+                    <a href="#" class="twer-store-locator-card__gallery__item no-event js-twer-store-locator-gallery-feature-image-link" title="">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" loading="lazy" class="js-twer-store-locator-image" alt="">
+                        <div class="twer-popup__indicate js-twer-store-locator-indicate"></div>
+                    </a>
+                    <div class="js-twer-store-locator-gallery-list hide"></div>
+                </div>
+            </div>
+
+            <figcaption class="twer-wrap-custom-fields">
+                <div class="twer-custom-fields js-twer-store-locator-custom-fields clearfix"></div>
+            </figcaption>
         </div>
-        <figcaption>
-            <div class="twer-custom-fields js-twer-store-locator-custom-fields"></div>
-        </figcaption>
     </figure>
 </template>

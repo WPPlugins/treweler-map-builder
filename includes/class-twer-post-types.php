@@ -38,9 +38,46 @@ class TWER_Post_Types {
       return;
     }
 
+    if ( defined( 'TWER_IS_FREE' ) && TWER_IS_FREE ) {
+      self::register_free_map_category_taxonomy();
+    }
+
     do_action( 'treweler_register_taxonomy' );
 
     do_action( 'treweler_after_register_taxonomy' );
+  }
+
+  /**
+   * Register the internal map category taxonomy required by shared Free code.
+   *
+   * Category management remains a Pro feature, so the taxonomy has no Free
+   * management UI.
+   */
+  private static function register_free_map_category_taxonomy() {
+    if ( taxonomy_exists( 'map-category' ) ) {
+      return;
+    }
+
+    register_taxonomy(
+      'map-category',
+      [ 'map', 'marker', 'route' ],
+      [
+        'labels'            => [
+          'name'          => esc_html_x( 'Categories', 'Taxonomy General Name', 'treweler' ),
+          'singular_name' => esc_html_x( 'Category', 'Taxonomy Singular Name', 'treweler' ),
+        ],
+        'hierarchical'      => true,
+        'public'            => true,
+        'show_ui'           => false,
+        'show_admin_column' => false,
+        'show_in_nav_menus' => false,
+        'query_var'         => true,
+        'show_tagcloud'     => false,
+        'show_in_menu'      => false,
+        'rewrite'           => false,
+        'show_in_rest'      => false,
+      ]
+    );
   }
 
 
@@ -116,14 +153,14 @@ class TWER_Post_Types {
           'can_export'          => true,
           'show_in_menu'        => current_user_can( 'edit_treweler' ) ? 'treweler' : true,
           'menu_position'       => null,
-          'public'              => false,  // it's not public, it shouldn't have it's own permalink, and so on
-          'publicly_queryable'  => true,  // you should be able to query it
-          'show_ui'             => true,  // you should be able to edit it in wp-admin
-          'exclude_from_search' => true,  // you should exclude it from search results
-          'show_in_nav_menus'   => false,  // you shouldn't be able to add it to menus
-          'has_archive'         => false,  // it shouldn't have archive page
+          'public'              => false,
+          'publicly_queryable'  => true,
+          'show_ui'             => true,
+          'exclude_from_search' => true,
+          'show_in_nav_menus'   => false,
+          'has_archive'         => false,
           'rewrite'             => [ 'slug' => 'treweler-map', 'with_front' => false ],
-          'supports'            => [ 'title', 'page-attributes' ],
+          'supports'            => [ 'title', 'custom-fields' ],
           'taxonomies'          => [ 'map-category' ]
         ]
       )
@@ -187,7 +224,7 @@ class TWER_Post_Types {
           'menu_position'       => null,
           'rewrite'             => [ 'slug' => null, 'with_front' => false ],
           'exclude_from_search' => true,
-          'supports'            => [ 'title', 'page-attributes' ],
+          'supports'            => [ 'title', 'page-attributes', 'custom-fields'  ],
           'taxonomies'          => [ 'map-category' ]
         ]
       )
@@ -214,7 +251,7 @@ class TWER_Post_Types {
             'name_admin_bar'        => esc_html_x( 'Route', 'Add New on Toolbar', 'treweler' ),
             'parent_item_colon'     => esc_html__( 'Parent Routes:', 'treweler' ),
             'featured_image'        => esc_html_x( 'Import a GPS File', 'treweler' ),
-            'set_featured_image'    => esc_html_x( 'Upload file here', 'treweler' ),
+            'set_featured_image'    => esc_html_x( 'Select File', 'treweler' ),
             'remove_featured_image' => esc_html_x( 'Remove this file', 'treweler' ),
             'use_featured_image'    => esc_html_x( 'Use as route', 'treweler' ),
             'archives'              => esc_html_x( 'Route archives',
@@ -251,7 +288,7 @@ class TWER_Post_Types {
           'menu_position'       => null,
           'rewrite'             => [ 'slug' => null, 'with_front' => false ],
           'exclude_from_search' => true,
-          'supports'            => [ 'title', 'page-attributes' ],
+          'supports'            => [ 'title', 'custom-fields'  ],
           'taxonomies'          => [ 'map-category' ]
         ]
       )

@@ -35,6 +35,14 @@ class TWER_Smarty extends Smarty {
     $this->setConfigDir( $views_folder . 'configs' );
     $this->setPluginsDir( $views_folder . 'plugins' );
 
+    // Smarty 3 triggers PHP 8.2 deprecation notices. Keep the remaining
+    // WordPress debug output enabled while hiding only these notices in Free.
+    if ( defined( 'TWER_IS_FREE' ) && TWER_IS_FREE ) {
+      $this->setErrorReporting( error_reporting() & ~E_DEPRECATED );
+    }
+
+
+	  //$this->clearAllCache();
 
 
 //    // Enable Smarty Cache

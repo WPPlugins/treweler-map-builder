@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Treweler Map Builder
- * Description: Create customized maps and describe the surroundings with a multi-featured, WordPress and Mapbox based, Treweler plugin.
- * Version: 1.02
+ * Description: Create interactive, customizable maps using the full power of the Mapbox mapping platform.
+ * Version: 1.03
  * Author: Aisconverse
  * Plugin URI: https://treweler.com/
  * Author URI: https://aisconverse.com/
@@ -11,7 +11,8 @@
  * Text Domain: treweler
  * Domain Path: /languages/
  * Requires at least: 5.7
- * Requires PHP: 7.2
+ * Requires PHP: 7.4
+ * Tested up to: 7.0.3
  *
  * @package Treweler
  */
@@ -21,12 +22,26 @@ defined( 'ABSPATH' ) || exit;
 @ini_set('memory_limit', '4000M');
 
 if ( ! defined( 'TWER_VERSION' ) ) {
-  define( 'TWER_VERSION', '1.02' );
+  define( 'TWER_VERSION', '1.03' );
 }
 
 if ( ! defined( 'TWER_PLUGIN_FILE' ) ) {
   define( 'TWER_PLUGIN_FILE', __FILE__ );
 }
+
+if ( ! defined( 'TWER_OLD_POPUP_FIELDS' ) ) {
+  define( 'TWER_OLD_POPUP_FIELDS', true );
+}
+
+/**
+ * Block Pro-only GeoJSON generation endpoints in Free.
+ */
+function twer_free_block_geojson_ajax() {
+  wp_send_json_error( [ 'message' => 'This feature requires Treweler Pro.' ], 403 );
+}
+add_action( 'wp_ajax_twer_generate_geojson', 'twer_free_block_geojson_ajax', 0 );
+add_action( 'wp_ajax_twer_stop_generate_geojson', 'twer_free_block_geojson_ajax', 0 );
+add_action( 'wp_ajax_twer_generate_geojson_status', 'twer_free_block_geojson_ajax', 0 );
 
 // Load core packages and the autoloader.
 require __DIR__ . '/libs/autoload.php';

@@ -61,6 +61,7 @@ class TWER_Template_Loader {
 			}
 		}
 
+
 		return $template;
 	}
 

@@ -15,7 +15,7 @@
 ?>
 <template id="js-twer-custom-field-multiselect">
     <div class="twer-custom-field js-twer-custom-field">
-        <div class="twer-custom-field-multiselect">
+        <div class="twer-custom-field-multiselect js-twer-custom-field-multiselect">
             <div class="twer-custom-field-multiselect__name js-twer-custom-field-name"></div>
             <div class="twer-custom-field-multiselect__value">
                 <div class="twer-custom-field-multiselect__list js-twer-custom-field-multiselect-list">
@@ -25,3 +25,5 @@
         </div>
     </div>
 </template>
+
+

@@ -1,4 +1,27 @@
 <?php
+
+function twer_get_control_style($name, $meta_data) : array {
+  return [
+    'type'  => 'select',
+    'name'  => $name,
+    'class' => 'col-fixed col-fixed--250',
+    'value' => [
+      [
+        'label'    => esc_html__( 'Mapbox Style', 'treweler' ),
+        'selected' => in_array( 'mapbox-style',
+          isset( $meta_data->map_controls[$name] ) ? (array) $meta_data->map_controls[$name] : ['mapbox-style'] ),
+        'value'    => 'mapbox-style'
+      ],
+      [
+        'label'    => esc_html__( 'Treweler Style', 'treweler' ),
+        'selected' => in_array( 'treweler-style',
+          isset( $meta_data->map_controls[$name] ) ? (array) $meta_data->map_controls[$name] : [ ] ),
+        'value'    => 'treweler-style'
+      ],
+    ]
+  ];
+}
+
 function getControlsSettings() {
 	global $post;
 	$post_id = isset( $post->ID ) ? $post->ID : 0;
@@ -15,7 +38,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'checkbox',
 					'name'  => 'distance_scale',
-					'class' => 'col-fixed col-fixed--90',
+					'class' => 'col-fixed col-fixed--47',
 					'value' => [
 						[
 							'label'   => '',
@@ -28,7 +51,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'select',
 					'name'  => 'distance_position',
-					'class' => 'col-fixed col-fixed--150',
+					'class' => 'col-fixed col-fixed--250--15',
 					'value' => [
 						[
 							'label'    => esc_html__( 'Top Left', 'treweler' ),
@@ -59,7 +82,7 @@ function getControlsSettings() {
         [
           'type'  => 'select',
           'name'  => 'distance_unit',
-          'class' => 'col-fixed col-fixed--150',
+          'class' => 'col-fixed col-fixed--250',
           'value' => [
             [
               'label'    => esc_html__( 'Imperial', 'treweler' ),
@@ -91,7 +114,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'checkbox',
 					'name'  => 'fullscreen',
-					'class' => 'col-fixed col-fixed--90',
+					'class' => 'col-fixed col-fixed--47',
 					'value' => [
 						[
 							'label'   => '',
@@ -104,7 +127,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'select',
 					'name'  => 'fullscreen_position',
-					'class' => 'col-fixed col-fixed--150',
+					'class' => 'col-fixed col-fixed--250--15',
 					'value' => [
 						[
 							'label'    => esc_html__( 'Top Left', 'treweler' ),
@@ -132,6 +155,7 @@ function getControlsSettings() {
 						],
 					]
 				],
+        twer_get_control_style('fullscreen_style', $meta_data)
 			]
 		],
 		[
@@ -142,7 +166,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'checkbox',
 					'name'  => 'search',
-					'class' => 'col-fixed col-fixed--90',
+					'class' => 'col-fixed col-fixed--47',
 					'value' => [
 						[
 							'label'   => '',
@@ -155,7 +179,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'select',
 					'name'  => 'search_position',
-					'class' => 'col-fixed col-fixed--150',
+					'class' => 'col-fixed col-fixed--250--15',
 					'value' => [
 						[
 							'label'    => esc_html__( 'Top Left', 'treweler' ),
@@ -183,6 +207,7 @@ function getControlsSettings() {
 						],
 					]
 				],
+        twer_get_control_style('search_style', $meta_data)
 			]
 		],
 		[
@@ -193,7 +218,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'checkbox',
 					'name'  => 'zoom_pan',
-					'class' => 'col-fixed col-fixed--90',
+					'class' => 'col-fixed col-fixed--47',
 					'value' => [
 						[
 							'label'   => '',
@@ -206,7 +231,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'select',
 					'name'  => 'zoom_pan_position',
-					'class' => 'col-fixed col-fixed--150',
+					'class' => 'col-fixed col-fixed--250--15',
 					'value' => [
 						[
 							'label'    => esc_html__( 'Top Left', 'treweler' ),
@@ -234,6 +259,33 @@ function getControlsSettings() {
 						],
 					]
 				],
+
+
+
+        [
+          'type'  => 'select',
+          'name'  => 'zoom_pan_elements',
+          'class' => 'col-fixed col-fixed--250--15',
+          'value' => [
+            [
+              'label'    => esc_html__( 'Zoom & Compass', 'treweler' ),
+              'selected' => in_array( 'zoom_compass', isset( $meta_data->map_controls['zoom_pan_elements'] ) ? (array) $meta_data->map_controls['zoom_pan_elements'] : ['zoom_compass'] ),
+              'value'    => 'zoom_compass'
+            ],
+            [
+              'label'    => esc_html__( 'Zoom', 'treweler' ),
+              'selected' => in_array( 'zoom', isset( $meta_data->map_controls['zoom_pan_elements'] ) ? (array) $meta_data->map_controls['zoom_pan_elements'] : [ ] ),
+              'value'    => 'zoom'
+            ],
+            [
+              'label'    => esc_html__( 'Compass', 'treweler' ),
+              'selected' => in_array( 'compass', isset( $meta_data->map_controls['zoom_pan_elements'] ) ? (array) $meta_data->map_controls['zoom_pan_elements'] : [ ] ),
+              'value'    => 'compass'
+            ],
+          ]
+        ],
+
+        twer_get_control_style('zoom_pan_style', $meta_data)
 			]
 		],
 		[
@@ -244,7 +296,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'checkbox',
 					'name'  => 'geolocate',
-					'class' => 'col-fixed col-fixed--90',
+					'class' => 'col-fixed col-fixed--47',
 					'value' => [
 						[
 							'label'   => '',
@@ -257,7 +309,7 @@ function getControlsSettings() {
 				[
 					'type'  => 'select',
 					'name'  => 'geolocate_position',
-					'class' => 'col-fixed col-fixed--150',
+					'class' => 'col-fixed col-fixed--250--15',
 					'value' => [
 						[
 							'label'    => esc_html__( 'Top Left', 'treweler' ),
@@ -285,25 +337,7 @@ function getControlsSettings() {
 						],
 					]
 				],
-				[
-					'type'  => 'select',
-					'name'  => 'geolocate_style',
-					'class' => 'col-fixed col-fixed--150',
-					'value' => [
-						[
-							'label'    => esc_html__( 'Mapbox Style', 'treweler' ),
-							'selected' => in_array( 'mapbox-style',
-								isset( $meta_data->map_controls['geolocate_style'] ) ? (array) $meta_data->map_controls['geolocate_style'] : ['mapbox-style'] ),
-							'value'    => 'mapbox-style'
-						],
-						[
-							'label'    => esc_html__( 'Treweler Style', 'treweler' ),
-							'selected' => in_array( 'treweler-style',
-								isset( $meta_data->map_controls['geolocate_style'] ) ? (array) $meta_data->map_controls['geolocate_style'] : [ ] ),
-							'value'    => 'treweler-style'
-						],
-					]
-				],
+        twer_get_control_style('geolocate_style', $meta_data)
 			]
 		],
 	];

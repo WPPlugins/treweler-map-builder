@@ -1,0 +1,4996 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Treweler\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-07-17 16:19+0300\n"
+"PO-Revision-Date: 2025-07-17 16:20+0300\n"
+"Last-Translator: Anton Lokotkov <ant.lokotkov@gmail.com>\n"
+"Language-Team: Aisconverse\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Poedit-KeywordsList: __;_e;esc_attr__;esc_html__;esc_attr_e;esc_html_e;_n\n"
+"X-Poedit-Basepath: ..\n"
+"X-Generator: Poedit 3.4.2\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: includes\n"
+"X-Poedit-SearchPath-1: treweler.php\n"
+"X-Poedit-SearchPath-2: templates\n"
+"X-Poedit-SearchPath-3: pro/includes\n"
+
+#: includes/admin/class-twer-admin-assets.php:153
+#: includes/admin/meta-boxes/map/details/store-locator.php:15
+#: includes/admin/meta-boxes/map/details/store-locator.php:63
+#: includes/admin/meta-boxes/map/details/store-locator.php:130
+#: includes/twer-core-functions.php:509 includes/twer-map-functions.php:415
+#: includes/twer-map-functions.php:1571
+#: pro/includes/admin/class-twer-admin-assets.php:123
+msgid "Unlimited"
+msgstr "Без границ"
+
+#: includes/admin/class-twer-admin-assets.php:222
+msgid "Store Locator Order"
+msgstr "Сортировка в стор локаторе"
+
+#: includes/admin/class-twer-admin-menus.php:50
+#: pro/includes/class-twer-post-types.php:108
+msgid "Shapes"
+msgstr "Фигуры"
+
+#: includes/admin/class-twer-admin-menus.php:54
+#: includes/admin/list-tables/class-twer-admin-list-table-marker.php:115
+#: includes/admin/list-tables/class-twer-admin-list-table-route.php:74
+#: includes/admin/meta-boxes/map/details/permalinks.php:53
+#: includes/admin/meta-boxes/map/fields.php:524
+#: includes/admin/meta-boxes/map/fields.php:555
+#: includes/admin/meta-boxes/map/fields.php:661
+#: includes/admin/meta-boxes/map/fields.php:675
+#: includes/admin/views/html-map-details-panel-free.php:1208
+#: includes/admin/views/html-map-details-panel.php:1236
+#: pro/includes/admin/class-twer-admin.php:317
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:64
+#: pro/includes/class-twer-post-types.php:46
+#: pro/includes/twer-map-functions.php:113
+msgid "Categories"
+msgstr "Категории"
+
+#: includes/admin/class-twer-admin-menus.php:58
+#: includes/admin/meta-boxes/marker/details/badge.php:48
+#: includes/admin/views/html-marker-details-panel-free.php:525
+#: includes/admin/views/html-marker-details-panel.php:1165
+#: includes/admin/views/html-marker-details-panel.php:1169
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:108
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:104
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:373
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:847
+#: pro/includes/class-twer-post-types.php:154
+msgid "Custom Fields"
+msgstr "Кастомные поля"
+
+#: includes/admin/class-twer-admin-menus.php:62
+#: pro/includes/class-twer-post-types.php:199
+msgid "Templates"
+msgstr "Шаблоны"
+
+#: includes/admin/class-twer-admin-menus.php:66
+#: includes/admin/class-twer-admin.php:159
+#: pro/includes/admin/class-twer-admin.php:233
+#: pro/includes/class-twer-post-types.php:244
+msgid "Import"
+msgstr "Импорт"
+
+#: includes/admin/class-twer-admin-menus.php:79
+#: includes/admin/twer-admin-functions.php:255
+#: includes/class-twer-install.php:245
+msgid "Treweler Pro"
+msgstr "Тревелер ПРО"
+
+#: includes/admin/class-twer-admin-menus.php:84
+#: includes/admin/class-twer-admin-menus.php:85
+msgid "Addons"
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:95
+msgid "Treweler Settings"
+msgstr "Настройки Тревелера"
+
+#: includes/admin/class-twer-admin-menus.php:96
+#: includes/class-twer-install.php:241
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/admin/class-twer-admin-menus.php:112
+msgid "GeoJSON"
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:113
+msgid ""
+"Extends the Treweler plugin functionality by adding support for GeoJSON file "
+"loading, enabling the display and styling of geodata directly from GeoJSON "
+"file format."
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:119
+msgid "3D Models"
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:120
+msgid ""
+"Extends the Treweler plugin functionality by adding support for 3D model "
+"integration, enabling the addition, configuration, and interactivity with 3D "
+"models directly on the map."
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:126
+#, fuzzy
+#| msgid "Marker Settings"
+msgid "Marker Submission"
+msgstr "Настройки маркера"
+
+#: includes/admin/class-twer-admin-menus.php:127
+msgid ""
+"Extends the functionality of the Treweler plugin by allowing users to easily "
+"submit locations and their associated data directly through the map "
+"interface, enabling effective collaboration to build a detailed and dynamic "
+"map."
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:136
+msgid "Download"
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:144
+msgid "Active"
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:152
+msgid "Deactivated"
+msgstr ""
+
+#: includes/admin/class-twer-admin-menus.php:206
+#: includes/admin/twer-admin-functions.php:25 templates/page-map.php:376
+#: templates/page-map.php:524 templates/page-map.php:645
+msgid "Treweler"
+msgstr "Тревелер"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:69
+msgid "Marker Attributes"
+msgstr "Атрибуты маркера"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:86
+msgid "Map Settings"
+msgstr "Настройки карты"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:87
+msgid "Map Details"
+msgstr "Детали карты"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:92
+msgid "Map Shortcode"
+msgstr "Шорткод карты"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:99
+msgid "Treweler Fullscreen Map"
+msgstr ""
+
+#: includes/admin/class-twer-admin-meta-boxes.php:104
+msgid "Marker Settings"
+msgstr "Настройки маркера"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:106
+#: includes/admin/views/html-marker-primary-category-settings.php:17
+msgid "Primary Category"
+msgstr "Категория по умолчанию"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:108
+#: includes/admin/meta-boxes/map/details/store-locator.php:353
+#: includes/admin/meta-boxes/map/details/store-locator.php:371
+msgid "Marker Details"
+msgstr "Детали маркера"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:115
+msgid "Route Settings"
+msgstr "Настройки пути"
+
+#: includes/admin/class-twer-admin-meta-boxes.php:119
+msgid "Route Details"
+msgstr "Детали пути"
+
+#: includes/admin/class-twer-admin-post-types.php:102
+#: includes/admin/class-twer-admin-post-types.php:105
+msgid "Map updated."
+msgstr "Карта обновлена."
+
+#: includes/admin/class-twer-admin-post-types.php:103
+#: includes/admin/class-twer-admin-post-types.php:123
+#: includes/admin/class-twer-admin-post-types.php:142
+#: pro/includes/admin/class-twer-admin-post-types.php:102
+#: pro/includes/admin/class-twer-admin-post-types.php:103
+#: pro/includes/admin/class-twer-admin-post-types.php:105
+#: pro/includes/admin/class-twer-admin-post-types.php:107
+#: pro/includes/admin/class-twer-admin-post-types.php:160
+msgid "Custom field updated."
+msgstr "Кастомное поле обновлено."
+
+#: includes/admin/class-twer-admin-post-types.php:104
+#: includes/admin/class-twer-admin-post-types.php:124
+#: includes/admin/class-twer-admin-post-types.php:143
+#: pro/includes/admin/class-twer-admin-post-types.php:104
+msgid "Custom field deleted."
+msgstr "Кастомное поле удалено."
+
+#: includes/admin/class-twer-admin-post-types.php:106
+#: includes/admin/class-twer-admin-post-types.php:126
+#: includes/admin/class-twer-admin-post-types.php:145
+msgid "Revision restored."
+msgstr "Ревизия восстановлена."
+
+#: includes/admin/class-twer-admin-post-types.php:107
+msgid "Map published."
+msgstr "Карта опубликована."
+
+#: includes/admin/class-twer-admin-post-types.php:108
+msgid "Map saved."
+msgstr "Карта сохранена."
+
+#: includes/admin/class-twer-admin-post-types.php:109
+msgid "Map submitted."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:113
+msgid "Map scheduled for:"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:114
+#: includes/admin/class-twer-admin-post-types.php:134
+#: includes/admin/class-twer-admin-post-types.php:153
+#: pro/includes/admin/class-twer-admin-post-types.php:114
+#: pro/includes/admin/class-twer-admin-post-types.php:133
+#: pro/includes/admin/class-twer-admin-post-types.php:152
+#: pro/includes/admin/class-twer-admin-post-types.php:170
+msgid "M j, Y @ G:i"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:117
+msgid "Map draft updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:122
+#: includes/admin/class-twer-admin-post-types.php:125
+#: includes/admin/class-twer-admin-post-types.php:127
+msgid "Route updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:128
+msgid "Route saved."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:129
+msgid "Route submitted."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:133
+msgid "Route scheduled for:"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:136
+msgid "Route draft updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:141
+#: includes/admin/class-twer-admin-post-types.php:144
+#: includes/admin/class-twer-admin-post-types.php:146
+msgid "Marker updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:147
+msgid "Marker saved."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:148
+msgid "Marker submitted."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:152
+msgid "Marker scheduled for:"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:155
+msgid "Marker draft updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:172
+#, php-format
+msgid "%s map updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:174
+#, php-format
+msgid "%s map not updated, somebody is editing it."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:177
+#, php-format
+msgid "%s map permanently deleted."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:180
+#, php-format
+msgid "%s map moved to the Trash."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:183
+#, php-format
+msgid "%s map restored from the Trash."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:189
+#, php-format
+msgid "%s route updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:191
+#, php-format
+msgid "%s route not updated, somebody is editing it."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:194
+#, php-format
+msgid "%s route permanently deleted."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:197
+#, php-format
+msgid "%s route moved to the Trash."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:200
+#, php-format
+msgid "%s route restored from the Trash."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:206
+#, php-format
+msgid "%s marker updated."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:208
+#, php-format
+msgid "%s marker not updated, somebody is editing it."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:211
+#, php-format
+msgid "%s marker permanently deleted."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:214
+#, php-format
+msgid "%s marker moved to the Trash."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:217
+#, php-format
+msgid "%s marker restored from the Trash."
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:245
+msgid "Map name"
+msgstr "Имя карты"
+
+#: includes/admin/class-twer-admin-post-types.php:248
+msgid "Marker name"
+msgstr "Имя маркера"
+
+#: includes/admin/class-twer-admin-post-types.php:251
+msgid "Route name"
+msgstr "Имя пути"
+
+#: includes/admin/class-twer-admin-post-types.php:278
+msgid "No Match"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:282
+#: includes/admin/meta-boxes/map/details/directions.php:36
+msgid "Driving"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:286
+#: includes/admin/meta-boxes/map/details/directions.php:42
+msgid "Walking"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:290
+#: includes/admin/meta-boxes/map/details/directions.php:48
+msgid "Cycling"
+msgstr ""
+
+#: includes/admin/class-twer-admin-post-types.php:296
+msgid ""
+"Draw your route using the draw tools in the upper right corner of the map. "
+"To get the most accurate route match, draw points at regular intervals."
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:116
+#: includes/admin/class-twer-admin.php:186
+msgid "Mapbox Access Token"
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:128
+#: pro/includes/admin/class-twer-admin.php:110
+msgid "Google Sheets Credentials "
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:143
+#: pro/includes/admin/class-twer-admin.php:196
+#: pro/includes/admin/class-twer-admin.php:207
+msgid "Select JSON File"
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:153
+#: pro/includes/admin/class-twer-admin.php:227
+msgid "Upload a valid"
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:155
+#: pro/includes/admin/class-twer-admin.php:229
+msgid "Google Sheets API JSON File"
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:157
+#: pro/includes/admin/class-twer-admin.php:231
+msgid "to enable the"
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:161
+#: pro/includes/admin/class-twer-admin.php:235
+msgid "functionality."
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:184
+msgid "Enter a valid"
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:188
+msgid "to enable all plugin features."
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:210
+#, php-format
+msgid "Something went wrong: %s"
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:216
+msgid "Enter a valid Mapbox Access Token."
+msgstr ""
+
+#: includes/admin/class-twer-admin.php:220
+msgid "API key cannot be empty."
+msgstr ""
+
+#: includes/admin/list-tables/class-twer-admin-list-table-map.php:71
+#: includes/admin/list-tables/class-twer-admin-list-table-marker.php:113
+#: includes/admin/list-tables/class-twer-admin-list-table-route.php:72
+#: includes/admin/meta-boxes/map/fields.php:122
+#: includes/admin/views/html-map-details-panel-free.php:1162
+#: includes/admin/views/html-map-details-panel.php:1189
+#: includes/admin/views/html-map-details-panel.php:4488
+#: pro/includes/admin/class-twer-admin-post-types.php:276
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-custom-fields.php:132
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:106
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-shapes.php:76
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-templates.php:89
+msgid "Name"
+msgstr ""
+
+#: includes/admin/list-tables/class-twer-admin-list-table-map.php:73
+msgid "Map ID"
+msgstr ""
+
+#: includes/admin/list-tables/class-twer-admin-list-table-map.php:74
+#: includes/admin/list-tables/class-twer-admin-list-table-marker.php:119
+#: includes/admin/list-tables/class-twer-admin-list-table-route.php:77
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-custom-fields.php:135
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:109
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-shapes.php:79
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-templates.php:91
+msgid "Date"
+msgstr ""
+
+#: includes/admin/list-tables/class-twer-admin-list-table-marker.php:117
+msgid "Marker Map"
+msgstr ""
+
+#: includes/admin/list-tables/class-twer-admin-list-table-marker.php:118
+msgid "Order"
+msgstr ""
+
+#: includes/admin/list-tables/class-twer-admin-list-table-marker.php:143
+#: includes/admin/list-tables/class-twer-admin-list-table-route.php:101
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-custom-fields.php:197
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:135
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-shapes.php:105
+#, php-format
+msgid "ID: %d"
+msgstr ""
+
+#: includes/admin/list-tables/class-twer-admin-list-table-route.php:76
+msgid "Route Map"
+msgstr ""
+
+#: includes/admin/meta-boxes/abstract-class-twer-meta-boxes.php:564
+#: includes/admin/meta-boxes/map/fields.php:240
+#: includes/admin/meta-boxes/map/fields.php:391
+#: includes/admin/meta-boxes/map/fields.php:1111
+#: includes/admin/meta-boxes/marker/fields.php:140
+#: includes/admin/meta-boxes/marker/fields.php:164
+#: includes/admin/meta-boxes/marker/fields.php:349
+#: includes/admin/meta-boxes/marker/fields.php:472
+#: includes/admin/meta-boxes/marker/fields.php:638
+#: includes/admin/meta-boxes/marker/fields.php:835
+#: includes/admin/meta-boxes/marker/fields.php:1513
+#: includes/admin/meta-boxes/marker/fields.php:2178
+#: includes/admin/twer-admin-functions.php:327
+#: includes/admin/views/html-map-details-panel-free.php:1475
+#: includes/admin/views/html-map-details-panel-free.php:1583
+#: includes/admin/views/html-map-details-panel-free.php:2030
+#: includes/admin/views/html-map-details-panel-free.php:2206
+#: includes/admin/views/html-map-details-panel-free.php:2239
+#: includes/admin/views/html-map-details-panel.php:1706
+#: includes/admin/views/html-map-details-panel.php:1814
+#: includes/admin/views/html-map-details-panel.php:2256
+#: includes/admin/views/html-map-details-panel.php:2646
+#: includes/admin/views/html-map-details-panel.php:2825
+#: includes/admin/views/html-map-details-panel.php:2858
+#: includes/admin/views/html-map-details-panel.php:3063
+#: includes/admin/views/html-map-details-panel.php:3304
+#: includes/admin/views/html-map-details-panel.php:3338
+#: includes/admin/views/html-map-details-panel.php:4409
+#: includes/admin/views/html-marker-details-panel-free.php:640
+#: includes/admin/views/html-marker-details-panel-free.php:664
+#: includes/admin/views/html-marker-details-panel-free.php:849
+#: includes/admin/views/html-marker-details-panel-free.php:972
+#: includes/admin/views/html-marker-details-panel.php:1297
+#: includes/admin/views/html-marker-details-panel.php:1384
+#: includes/admin/views/html-route-details-panel-free.php:71
+#: pro/includes/admin/class-twer-admin-taxonomies.php:445
+#: pro/includes/admin/class-twer-admin-taxonomies.php:611
+msgid "Select Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/abstract-class-twer-meta-boxes.php:569
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:435
+#: includes/admin/meta-boxes/map/fields.php:89
+#: includes/admin/meta-boxes/map/fields.php:98
+#: includes/admin/meta-boxes/map/fields.php:311
+#: includes/admin/meta-boxes/map/fields.php:320
+#: includes/admin/meta-boxes/marker/fields.php:256
+#: includes/admin/meta-boxes/marker/fields.php:286
+#: includes/admin/meta-boxes/marker/fields.php:716
+#: includes/admin/meta-boxes/marker/fields.php:736
+#: includes/admin/meta-boxes/marker/fields.php:745
+#: includes/admin/twer-admin-functions.php:307
+#: includes/admin/views/html-map-details-panel-free.php:1731
+#: includes/admin/views/html-map-details-panel-free.php:2294
+#: includes/admin/views/html-map-details-panel.php:1964
+#: includes/admin/views/html-map-details-panel.php:2373
+#: includes/admin/views/html-map-details-panel.php:2460
+#: includes/admin/views/html-map-details-panel.php:2915
+#: includes/admin/views/html-map-details-panel.php:4259
+#: includes/admin/views/html-marker-details-panel-free.php:756
+#: includes/admin/views/html-marker-details-panel-free.php:786
+#: pro/includes/admin/class-twer-admin.php:213
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/meta-boxes/abstract-class-twer-meta-boxes.php:570
+#: includes/admin/meta-boxes/marker/fields.php:289
+#: includes/admin/meta-boxes/marker/fields.php:719
+#: includes/admin/views/html-map-details-panel-free.php:1734
+#: includes/admin/views/html-map-details-panel-free.php:2297
+#: includes/admin/views/html-map-details-panel.php:1967
+#: includes/admin/views/html-map-details-panel.php:2918
+#: includes/admin/views/html-map-details-panel.php:4262
+#: includes/admin/views/html-marker-details-panel-free.php:789
+msgid "Change image"
+msgstr ""
+
+#: includes/admin/meta-boxes/abstract-class-twer-meta-boxes.php:571
+#: includes/admin/meta-boxes/marker/fields.php:274
+#: includes/admin/meta-boxes/marker/fields.php:705
+#: includes/admin/views/html-map-details-panel-free.php:1719
+#: includes/admin/views/html-map-details-panel-free.php:2282
+#: includes/admin/views/html-map-details-panel.php:1950
+#: includes/admin/views/html-map-details-panel.php:2901
+#: includes/admin/views/html-map-details-panel.php:4247
+#: includes/admin/views/html-marker-details-panel-free.php:774
+#: pro/includes/admin/class-twer-admin-taxonomies.php:431
+#: pro/includes/admin/class-twer-admin-taxonomies.php:590
+msgid "Select Image"
+msgstr "Выберите изображение"
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:49
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:162
+#: includes/admin/views/html-route-details-panel-free.php:44
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:74
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:210
+msgid "Styles"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:51
+msgid "Streets"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:52
+msgid "Outdoors"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:53
+msgid "Streets Light"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:54
+msgid "Streets Dark"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:55
+#: includes/admin/meta-boxes/map/details/categories.php:69
+#: includes/admin/meta-boxes/map/fields.php:597
+#: includes/admin/views/html-map-details-panel.php:2142
+msgid "Standard"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:56
+msgid "Satellite"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:57
+msgid "Satellite Streets"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:58
+msgid "Navigation Day"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:59
+msgid "Navigation Night"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:60
+msgid "Navigations Guidance Day"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:61
+msgid "Navigations Guidance Night"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:70
+msgid "Day"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:71
+msgid "Night"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:72
+msgid "Dusk"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:73
+msgid "Dawn"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:82
+msgid "Custom Style"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:89
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:128
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:107
+msgid "Initial Point"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:98
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:136
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:115
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:46
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:69
+msgid "Latitude"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:107
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:144
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:123
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:54
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:77
+#: includes/admin/views/html-marker-settings-panel.php:127
+#: includes/admin/views/html-marker-template-settings-panel.php:95
+msgid "Longitude"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:115
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:149
+msgid "Use the map preview"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:123
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:132
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:153
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:161
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:132
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:140
+msgid "Initial Zoom Level"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:158
+msgid "Zoom Range"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:167
+msgid "Min Zoom Level"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:177
+msgid "Max Zoom Level"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:203
+msgid "Overlay Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:206
+msgid "To load the map smoothly, use the preloader settings"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-settings.php:214
+msgid "Render world copies"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:50
+msgid "Fullwidth map"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:58
+msgid "Disable scroll zoom"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:66
+msgid "Zoom by gesture"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:74
+msgid "All Devices"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:75
+msgid "Touch devices"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:76
+msgid "Not touch devices"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:85
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:480
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1749
+msgid "Width"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:93
+#: includes/admin/views/html-marker-details-panel-free.php:330
+#: includes/admin/views/html-marker-details-panel.php:492
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1150
+msgid "%"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:94
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:117
+#: includes/admin/views/html-marker-details-panel-free.php:335
+#: includes/admin/views/html-marker-details-panel.php:497
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1151
+msgid "px"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:95
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:118
+msgid "em"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:109
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:471
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:740
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1741
+msgid "Height"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:176
+msgid "Shortcode"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:190
+msgid "Copy to Clipboard"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-map-shortcode.php:200
+msgid "Use the page settings to add a fullscreen map."
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:53
+msgid "&mdash; Select Map &mdash;"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:59
+msgid "(no title)"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-page-map.php:101
+msgid "Custom Settings"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:36
+#: pro/includes/admin/class-twer-admin-taxonomies.php:344
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:40
+msgid "Default"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:37
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:524
+#: includes/admin/views/html-map-details-panel-free.php:1047
+#: includes/admin/views/html-map-details-panel.php:1074
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:41
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1784
+msgid "Hover"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:64
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:223
+msgid "Enable Hover Style"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:77
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:338
+#: includes/admin/views/html-route-details-panel-free.php:62
+msgid "Route line color"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:93
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:351
+#: includes/admin/views/html-route-details-panel-free.php:88
+msgid "Route Line Width"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:110
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:367
+#: includes/admin/views/html-route-details-panel-free.php:107
+msgid "Route line opacity"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:119
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:369
+#: includes/admin/views/html-route-details-panel-free.php:116
+msgid "Value between 0 and 1 (Example 0.8)"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:130
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:381
+msgid "Route Border Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:144
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:395
+msgid "Route Border Width"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:163
+#: includes/admin/views/html-route-details-panel-free.php:47
+msgid "Import GPX"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:164
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:75
+msgid "Actions"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:191
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:210
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:129
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:151
+#, fuzzy
+#| msgid "Select Image"
+msgid "Select Marker"
+msgstr "Выберите изображение"
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:203
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:142
+msgid "Trigger Marker on Click"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:219
+msgid "Auto Zoom to Route"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:232
+msgid "Enable GPX Download"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:248
+msgid "Download Button Position"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:254
+#: includes/admin/meta-boxes/map/details/attribution.php:19
+#: includes/admin/meta-boxes/map/details/attribution.php:51
+#: includes/admin/meta-boxes/map/details/categories.php:31
+#: includes/admin/meta-boxes/map/details/controls.php:34
+#: includes/admin/meta-boxes/map/details/controls.php:110
+#: includes/admin/meta-boxes/map/details/controls.php:161
+#: includes/admin/meta-boxes/map/details/controls.php:212
+#: includes/admin/meta-boxes/map/details/controls.php:288
+#: includes/admin/meta-boxes/map/details/directions.php:61
+#: includes/admin/meta-boxes/map/details/store-locator.php:427
+#: includes/admin/meta-boxes/map/details/store-locator.php:604
+#: includes/admin/twer-admin-functions.php:461
+#: includes/admin/views/html-map-details-panel-free.php:54
+#: includes/admin/views/html-map-details-panel-free.php:470
+#: includes/admin/views/html-map-details-panel-free.php:1678
+#: includes/admin/views/html-map-details-panel.php:54
+#: includes/admin/views/html-map-details-panel.php:471
+#: includes/admin/views/html-map-details-panel.php:1909
+#: includes/admin/views/html-marker-details-panel.php:899
+msgid "Top Left"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:255
+#: includes/admin/meta-boxes/map/details/store-locator.php:598
+msgid "Top Center"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:256
+#: includes/admin/meta-boxes/map/details/attribution.php:25
+#: includes/admin/meta-boxes/map/details/attribution.php:57
+#: includes/admin/meta-boxes/map/details/categories.php:37
+#: includes/admin/meta-boxes/map/details/controls.php:40
+#: includes/admin/meta-boxes/map/details/controls.php:116
+#: includes/admin/meta-boxes/map/details/controls.php:167
+#: includes/admin/meta-boxes/map/details/controls.php:218
+#: includes/admin/meta-boxes/map/details/controls.php:294
+#: includes/admin/meta-boxes/map/details/directions.php:67
+#: includes/admin/meta-boxes/map/details/store-locator.php:433
+#: includes/admin/meta-boxes/map/details/store-locator.php:610
+#: includes/admin/twer-admin-functions.php:462
+#: includes/admin/views/html-map-details-panel-free.php:114
+#: includes/admin/views/html-map-details-panel-free.php:476
+#: includes/admin/views/html-map-details-panel-free.php:1680
+#: includes/admin/views/html-map-details-panel.php:114
+#: includes/admin/views/html-map-details-panel.php:477
+#: includes/admin/views/html-map-details-panel.php:1911
+#: includes/admin/views/html-marker-details-panel.php:905
+msgid "Top Right"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:257
+#: includes/admin/meta-boxes/map/details/attribution.php:31
+#: includes/admin/meta-boxes/map/details/attribution.php:63
+#: includes/admin/meta-boxes/map/details/categories.php:43
+#: includes/admin/meta-boxes/map/details/controls.php:46
+#: includes/admin/meta-boxes/map/details/controls.php:122
+#: includes/admin/meta-boxes/map/details/controls.php:173
+#: includes/admin/meta-boxes/map/details/controls.php:224
+#: includes/admin/meta-boxes/map/details/controls.php:300
+#: includes/admin/meta-boxes/map/details/directions.php:73
+#: includes/admin/meta-boxes/map/details/store-locator.php:439
+#: includes/admin/meta-boxes/map/details/store-locator.php:622
+#: includes/admin/twer-admin-functions.php:464
+#: includes/admin/views/html-map-details-panel-free.php:93
+#: includes/admin/views/html-map-details-panel-free.php:482
+#: includes/admin/views/html-map-details-panel-free.php:1682
+#: includes/admin/views/html-map-details-panel.php:93
+#: includes/admin/views/html-map-details-panel.php:483
+#: includes/admin/views/html-map-details-panel.php:1913
+#: includes/admin/views/html-marker-details-panel.php:917
+msgid "Bottom Left"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:258
+#: includes/admin/meta-boxes/map/details/store-locator.php:616
+msgid "Bottom Center"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:259
+#: includes/admin/meta-boxes/map/details/attribution.php:37
+#: includes/admin/meta-boxes/map/details/attribution.php:69
+#: includes/admin/meta-boxes/map/details/categories.php:49
+#: includes/admin/meta-boxes/map/details/controls.php:52
+#: includes/admin/meta-boxes/map/details/controls.php:128
+#: includes/admin/meta-boxes/map/details/controls.php:179
+#: includes/admin/meta-boxes/map/details/controls.php:230
+#: includes/admin/meta-boxes/map/details/controls.php:306
+#: includes/admin/meta-boxes/map/details/directions.php:79
+#: includes/admin/meta-boxes/map/details/store-locator.php:445
+#: includes/admin/meta-boxes/map/details/store-locator.php:628
+#: includes/admin/twer-admin-functions.php:465
+#: includes/admin/views/html-map-details-panel-free.php:152
+#: includes/admin/views/html-map-details-panel-free.php:488
+#: includes/admin/views/html-map-details-panel-free.php:1684
+#: includes/admin/views/html-map-details-panel.php:152
+#: includes/admin/views/html-map-details-panel.php:489
+#: includes/admin/views/html-map-details-panel.php:1915
+#: includes/admin/views/html-marker-details-panel.php:923
+msgid "Bottom Right"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:276
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:810
+msgid "Some Fake Field"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:375
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:366
+msgid "Dash and Gap"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:425
+#: includes/admin/meta-boxes/marker/fields.php:243
+#: includes/admin/twer-admin-functions.php:306
+#: includes/admin/views/html-marker-details-panel-free.php:743
+msgid "Select File"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:439
+#: includes/admin/twer-admin-functions.php:308
+msgid "Change File"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:445
+msgid "This type of GPX file is not supported."
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-details.php:455
+msgid "GPX File"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-settings.php:102
+#: includes/admin/views/html-marker-settings-panel.php:41
+#: includes/admin/views/html-marker-template-settings-panel.php:76
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-settings.php:57
+msgid "Untitled Map"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-settings.php:131
+#: includes/admin/views/html-marker-settings-panel.php:101
+msgid "No maps selected"
+msgstr ""
+
+#: includes/admin/meta-boxes/class-twer-meta-box-route-settings.php:156
+msgid "Route Maps"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/attribution.php:14
+msgid "Wordmark position"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/attribution.php:46
+msgid "Attribution position"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/attribution.php:79
+msgid "Force compact attribution"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/categories.php:13
+msgid "Show Category Filter"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/categories.php:26
+#: includes/admin/views/html-map-details-panel-free.php:1670
+#: includes/admin/views/html-map-details-panel.php:1901
+#: includes/admin/views/html-marker-details-panel-free.php:385
+#: includes/admin/views/html-marker-details-panel.php:571
+#: includes/admin/views/html-marker-details-panel.php:685
+#: includes/admin/views/html-marker-details-panel.php:878
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1347
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1411
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2084
+msgid "Position"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/categories.php:58
+msgid "Selection Method"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/categories.php:63
+msgid "Inverted"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/categories.php:78
+msgid "Show Uncategorized"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:13
+#: includes/admin/meta-boxes/marker/details/general.php:22
+#: includes/admin/views/html-marker-details-panel-free.php:474
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1864
+msgid "Enable Clustering"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:27
+msgid "Clustering Max Zoom"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:35
+msgid "Cluster Radius"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:56
+msgid ""
+"Used for the following marker styles: Point, Dot, Baloon, Triangle, Custom."
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:62
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:420
+#: includes/admin/views/html-map-details-panel-free.php:187
+#: includes/admin/views/html-map-details-panel-free.php:416
+#: includes/admin/views/html-map-details-panel.php:416
+#: pro/includes/admin/class-twer-admin-taxonomies.php:346
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:757
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1609
+msgid "Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:80
+msgid "Used for the following marker styles: Dot Optimized, Custom Optimized."
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:85
+msgid "Background"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:107
+#: includes/admin/views/html-marker-details-panel-free.php:182
+#: includes/admin/views/html-marker-details-panel-free.php:287
+#: includes/admin/views/html-marker-details-panel.php:293
+#: includes/admin/views/html-marker-details-panel.php:398
+#: includes/admin/views/html-marker-details-panel.php:451
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1054
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1108
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1231
+msgid "Border"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/clustering.php:129
+msgid "Font"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:13
+msgid "Distance Scale"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:65
+msgid "Imperial"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:71
+msgid "Metric"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:77
+msgid "Nautical"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:89
+msgid "Fullscreen"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:140
+msgid "Search"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:191
+msgid "Zoom & Pan"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:246
+msgid "Zoom & Compass"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:251
+msgid "Zoom"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:256
+msgid "Compass"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:267
+msgid "Geolocate"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:319
+msgid "Mapbox Style"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/controls.php:325
+msgid "Treweler Style"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/directions.php:13
+msgid "Enable Directions"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/directions.php:26
+msgid "Routing Profile"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/directions.php:30
+msgid "Traffic"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/directions.php:57
+msgid "Reset Icon Position"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/directions.php:88
+msgid "Start Direction Marker"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/directions.php:92
+msgid "User Geolocation"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/directions.php:98
+msgid "Manual Location"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/geolocation.php:18
+#: includes/admin/views/html-map-details-panel-free.php:1329
+#: includes/admin/views/html-map-details-panel.php:1420
+#: includes/admin/views/html-map-details-panel.php:1446
+#: includes/admin/views/html-map-details-panel.php:1471
+#: includes/admin/views/html-marker-details-panel.php:1116
+msgid "Select a Template"
+msgstr "Выберите шаблон"
+
+#: includes/admin/meta-boxes/map/details/geolocation.php:24
+msgid "Mapbox Location Dot"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/geolocation.php:42
+#: includes/admin/views/html-map-details-panel-free.php:1347
+#: includes/admin/views/html-map-details-panel.php:1429
+#: includes/admin/views/html-map-details-panel.php:1455
+#: includes/admin/views/html-map-details-panel.php:1480
+#: includes/admin/views/html-marker-details-panel-free.php:511
+#: includes/admin/views/html-marker-details-panel.php:1092
+#: includes/admin/views/html-marker-details-panel.php:1151
+msgid "Template"
+msgstr "Шаблон"
+
+#: includes/admin/meta-boxes/map/details/geolocation.php:59
+msgid "Show User Location"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/geolocation.php:77
+msgid "Center Map On Load"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/geolocation.php:90
+msgid "Geolocation Marker Template"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/language.php:56
+msgid "Browser Language"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/language.php:76
+msgid "Languanges"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:10
+#: includes/admin/views/html-map-details-panel-free.php:944
+#: includes/admin/views/html-map-details-panel-free.php:1251
+#: includes/admin/views/html-map-details-panel.php:971
+#: includes/admin/views/html-map-details-panel.php:1280
+msgid "Boundaries"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:11
+msgid "Place Labels"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:12
+msgid "Points Of Interest"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:13
+msgid "Natural Features"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:14
+msgid "Transit Labels"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:15
+msgid "Transit"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:16
+msgid "Building Labels"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:17
+msgid "Buildings"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:18
+msgid "Pedestrian Labels"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:19
+msgid "Pedestrian Roads"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:20
+msgid "Road Labels"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:21
+msgid "Roads"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:22
+msgid "Contour Lines"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:23
+msgid "Hillshade"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:24
+msgid "Land Structure"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/layers.php:25
+msgid "Water Depth"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/performance.php:18
+msgid "Never"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/performance.php:33
+msgid "Generate GeoJSON Files"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/performance.php:53
+msgid "Last Generated:"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/performance.php:67
+msgid "GeoJSON Source"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/performance.php:72
+msgid ""
+"Use GeoJSON files as a data source to speed up loading large datasets. "
+"Regenerate GeoJSON files after any changes to markers, templates, custom "
+"fields, or categories to keep data up to date."
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/performance.php:95
+msgid "Dynamic Loading"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/performance.php:101
+msgid ""
+"Enables dynamic loading of HTML marker styles. Optimized marker styles are "
+"always loaded dynamically."
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/permalinks.php:13
+msgid "Coordinates and zoom level"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/permalinks.php:33
+msgid "Marker ID"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:14
+msgid "Disable Drag Pan"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:27
+msgid "Enable Restrict Panning"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:40
+msgid "Southwest"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/restrict-panning.php:63
+msgid "Northeast"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:69
+#: includes/admin/views/html-route-details-panel-free.php:136
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1217
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:591
+msgid "1"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:75
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1221
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:595
+msgid "5"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:81
+#: includes/admin/meta-boxes/map/details/store-locator.php:116
+msgid "10"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:87
+msgid "25"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:93
+msgid "50"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:99
+msgid "100"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:105
+msgid "500"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:178
+msgid "Enable Store Locator"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:191
+msgid "Locator Type"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:195
+msgid "Extended"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:200
+msgid "Simple"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:211
+msgid "Close Sidebar by Default"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:227
+msgid "Sidebar Position"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:231
+#: includes/admin/meta-boxes/map/details/store-locator.php:318
+#: includes/admin/meta-boxes/marker/details/badge.php:223
+#: includes/admin/meta-boxes/marker/details/badge.php:268
+#: includes/admin/meta-boxes/marker/details/general.php:118
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:444
+#: includes/admin/twer-admin-functions.php:458
+#: includes/admin/views/html-map-details-panel-free.php:289
+#: includes/admin/views/html-map-details-panel-free.php:748
+#: includes/admin/views/html-map-details-panel-free.php:796
+#: includes/admin/views/html-map-details-panel-free.php:894
+#: includes/admin/views/html-map-details-panel.php:289
+#: includes/admin/views/html-map-details-panel.php:761
+#: includes/admin/views/html-map-details-panel.php:809
+#: includes/admin/views/html-map-details-panel.php:921
+#: includes/admin/views/html-marker-details-panel-free.php:403
+#: includes/admin/views/html-marker-details-panel.php:589
+#: includes/admin/views/html-marker-details-panel.php:703
+#: includes/admin/views/html-marker-details-panel.php:858
+#: includes/admin/views/html-marker-details-panel.php:881
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:131
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:225
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:303
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:374
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:966
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1148
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:246
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:295
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1627
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1927
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2066
+msgid "Left"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:236
+msgid "Left Sequential"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:241
+#: includes/admin/meta-boxes/marker/details/badge.php:232
+#: includes/admin/meta-boxes/marker/details/badge.php:277
+#: includes/admin/meta-boxes/marker/details/general.php:127
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:374
+#: includes/admin/twer-admin-functions.php:459
+#: includes/admin/views/html-map-details-panel-free.php:295
+#: includes/admin/views/html-map-details-panel-free.php:759
+#: includes/admin/views/html-map-details-panel-free.php:805
+#: includes/admin/views/html-map-details-panel-free.php:903
+#: includes/admin/views/html-map-details-panel.php:295
+#: includes/admin/views/html-map-details-panel.php:772
+#: includes/admin/views/html-map-details-panel.php:818
+#: includes/admin/views/html-map-details-panel.php:930
+#: includes/admin/views/html-marker-details-panel-free.php:408
+#: includes/admin/views/html-marker-details-panel.php:594
+#: includes/admin/views/html-marker-details-panel.php:708
+#: includes/admin/views/html-marker-details-panel.php:867
+#: includes/admin/views/html-marker-details-panel.php:887
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:133
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:227
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:305
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:376
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:968
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1150
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:256
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:305
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1713
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1937
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2076
+msgid "Right"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:246
+msgid "Right Sequential"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:256
+msgid "Sidebar Grid"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:260
+msgid "One column"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:265
+msgid "Two columns"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:276
+msgid "Sidebar Width"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:284
+msgid "One Column"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:294
+msgid "Two Columns"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:309
+msgid "Sidebar Image Position"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:313
+#: includes/admin/meta-boxes/map/details/store-locator.php:338
+#: includes/admin/meta-boxes/marker/details/badge.php:205
+#: includes/admin/meta-boxes/marker/details/badge.php:250
+#: includes/admin/meta-boxes/marker/details/general.php:100
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:380
+#: includes/admin/twer-admin-functions.php:460
+#: includes/admin/views/html-map-details-panel-free.php:726
+#: includes/admin/views/html-map-details-panel-free.php:778
+#: includes/admin/views/html-map-details-panel-free.php:876
+#: includes/admin/views/html-map-details-panel.php:739
+#: includes/admin/views/html-map-details-panel.php:791
+#: includes/admin/views/html-map-details-panel.php:903
+#: includes/admin/views/html-marker-details-panel-free.php:393
+#: includes/admin/views/html-marker-details-panel.php:579
+#: includes/admin/views/html-marker-details-panel.php:693
+#: includes/admin/views/html-marker-details-panel.php:840
+#: includes/admin/views/html-marker-details-panel.php:893
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:176
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:276
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:346
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:417
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:568
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:597
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:857
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:918
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1029
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1078
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1169
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1240
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:226
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:275
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:553
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1714
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1907
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2046
+msgid "Top"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:329
+msgid "Sidebar Open Button"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:333
+msgid "Middle"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:349
+msgid "Marker Click Event"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:358
+#: includes/admin/meta-boxes/map/details/store-locator.php:376
+msgid "Focus on Card"
+msgstr "Фокусировать на карточке"
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:367
+msgid "Card Click Event"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:386
+msgid "Card Sorting"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:390
+msgid "Newest First"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:395
+msgid "Oldest First"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:400
+msgid "Alphabetically"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:409
+msgid "Zoom Level On Card Click"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:423
+msgid "Controls Position"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:457
+msgid "Search Control"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:478
+#: includes/admin/meta-boxes/map/details/store-locator.php:547
+msgid "Locations"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:484
+#: includes/admin/meta-boxes/map/details/store-locator.php:553
+#: includes/class-twer-post-types.php:145
+msgid "Markers"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:490
+#: includes/admin/meta-boxes/map/details/store-locator.php:559
+msgid "Locations & Markers"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:510
+msgid "Geolocation Control"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:526
+msgid "Search & Geolocation Control"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:576
+msgid "Search Visible Area Control"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:637
+msgid "Enable by default"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:654
+msgid "Radius Control"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:682
+#: includes/twer-core-functions.php:510 includes/twer-map-functions.php:361
+#: includes/twer-map-functions.php:1572
+msgid "km"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:688
+#: includes/twer-core-functions.php:511 includes/twer-map-functions.php:364
+#: includes/twer-map-functions.php:1573
+msgid "mi"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:699
+msgid "Default Radius"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:708
+msgid "Display Radius Area"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:733
+#: includes/admin/views/html-map-details-panel-free.php:1036
+#: includes/admin/views/html-map-details-panel.php:1063
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:239
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:397
+msgid "Fill Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:749
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:277
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:406
+msgid "Stroke Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/details/store-locator.php:764
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:317
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:420
+msgid "Stroke Width"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:123
+#: includes/admin/views/html-map-details-panel-free.php:983
+#: includes/admin/views/html-map-details-panel.php:1010
+#: includes/admin/views/html-map-details-panel.php:4489
+msgid "Region"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:124
+#: includes/admin/views/html-map-details-panel-free.php:1168
+#: includes/admin/views/html-map-details-panel.php:1195
+#: includes/admin/views/html-map-details-panel.php:4490
+msgid "Custom Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:125
+#: includes/admin/views/html-map-details-panel-free.php:59
+#: includes/admin/views/html-map-details-panel-free.php:78
+#: includes/admin/views/html-map-details-panel-free.php:98
+#: includes/admin/views/html-map-details-panel-free.php:119
+#: includes/admin/views/html-map-details-panel-free.php:138
+#: includes/admin/views/html-map-details-panel-free.php:157
+#: includes/admin/views/html-map-details-panel.php:59
+#: includes/admin/views/html-map-details-panel.php:78
+#: includes/admin/views/html-map-details-panel.php:98
+#: includes/admin/views/html-map-details-panel.php:119
+#: includes/admin/views/html-map-details-panel.php:138
+#: includes/admin/views/html-map-details-panel.php:157
+#: includes/admin/views/html-map-details-panel.php:4491
+#: includes/admin/views/html-marker-details-panel.php:1432
+msgid "Value"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:127
+#: includes/admin/views/html-map-details-panel.php:4493
+msgid "Hide"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:517
+#: includes/admin/meta-boxes/map/fields.php:566
+#: includes/admin/meta-boxes/map/fields.php:652
+#: includes/admin/meta-boxes/map/fields.php:669
+#: includes/twer-map-functions.php:1570 pro/includes/twer-map-functions.php:99
+#, fuzzy
+#| msgid "Search Maps"
+msgid "Search Radius"
+msgstr "Поиск карт"
+
+#: includes/admin/meta-boxes/map/fields.php:588
+msgid "Show Filters"
+msgstr "Показывать фильтры"
+
+#: includes/admin/meta-boxes/map/fields.php:592
+#: includes/admin/views/html-map-details-panel-free.php:1087
+#: includes/admin/views/html-map-details-panel-free.php:1111
+#: includes/admin/views/html-map-details-panel.php:1114
+#: includes/admin/views/html-map-details-panel.php:1138
+msgid "None"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:602
+msgid "Filters & Marker Details"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:641
+#: includes/admin/meta-boxes/marker/fields.php:1049
+#: includes/admin/meta-boxes/marker/fields.php:1744
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:862
+msgid "Select a Field"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:688
+#: includes/admin/meta-boxes/marker/fields.php:1062
+#: includes/admin/meta-boxes/marker/fields.php:1757
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:883
+#, php-format
+msgid "Field: %d"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:708
+#: includes/admin/meta-boxes/marker/fields.php:1082
+#: includes/admin/meta-boxes/marker/fields.php:1772
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:893
+msgid "Add fields"
+msgstr ""
+
+#: includes/admin/meta-boxes/map/fields.php:722
+#: includes/admin/meta-boxes/marker/fields.php:1096
+#: includes/admin/meta-boxes/marker/fields.php:1786
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:910
+msgid "Add Field"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:25
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:81
+#, fuzzy
+#| msgid "Select Image"
+msgid "Select Field"
+msgstr "Выберите изображение"
+
+#: includes/admin/meta-boxes/marker/details/badge.php:57
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:119
+msgid "Show Badge"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:77
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:133
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Custom Field"
+msgstr "Кастомные поля"
+
+#: includes/admin/meta-boxes/marker/details/badge.php:91
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:143
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1118
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:148
+msgid "Text Style"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:107
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:58
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:138
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:218
+#: includes/admin/twer-admin-functions.php:444
+#: includes/admin/views/html-map-details-panel-free.php:196
+#: includes/admin/views/html-map-details-panel-free.php:644
+#: includes/admin/views/html-map-details-panel.php:196
+#: includes/admin/views/html-map-details-panel.php:657
+#: includes/admin/views/html-marker-details-panel.php:958
+msgid "Thin 100"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:112
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:64
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:144
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:224
+#: includes/admin/twer-admin-functions.php:445
+#: includes/admin/views/html-map-details-panel-free.php:202
+#: includes/admin/views/html-map-details-panel-free.php:650
+#: includes/admin/views/html-map-details-panel.php:202
+#: includes/admin/views/html-map-details-panel.php:663
+#: includes/admin/views/html-marker-details-panel.php:964
+msgid "Extra Light 200"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:117
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:70
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:150
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:230
+#: includes/admin/twer-admin-functions.php:446
+#: includes/admin/views/html-map-details-panel-free.php:208
+#: includes/admin/views/html-map-details-panel-free.php:656
+#: includes/admin/views/html-map-details-panel.php:208
+#: includes/admin/views/html-map-details-panel.php:669
+#: includes/admin/views/html-marker-details-panel.php:970
+msgid "Light 300"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:122
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:76
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:156
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:236
+#: includes/admin/twer-admin-functions.php:447
+#: includes/admin/views/html-map-details-panel-free.php:214
+#: includes/admin/views/html-map-details-panel-free.php:662
+#: includes/admin/views/html-map-details-panel.php:214
+#: includes/admin/views/html-map-details-panel.php:675
+#: includes/admin/views/html-marker-details-panel.php:976
+msgid "Regular 400"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:127
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:82
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:162
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:242
+#: includes/admin/twer-admin-functions.php:448
+#: includes/admin/views/html-map-details-panel-free.php:220
+#: includes/admin/views/html-map-details-panel-free.php:668
+#: includes/admin/views/html-map-details-panel.php:220
+#: includes/admin/views/html-map-details-panel.php:681
+#: includes/admin/views/html-marker-details-panel.php:982
+msgid "Medium 500"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:132
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:88
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:168
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:248
+#: includes/admin/twer-admin-functions.php:449
+#: includes/admin/views/html-map-details-panel-free.php:226
+#: includes/admin/views/html-map-details-panel-free.php:674
+#: includes/admin/views/html-map-details-panel.php:226
+#: includes/admin/views/html-map-details-panel.php:687
+#: includes/admin/views/html-marker-details-panel.php:988
+msgid "Semi Bold 600"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:137
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:94
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:174
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:254
+#: includes/admin/twer-admin-functions.php:450
+#: includes/admin/views/html-map-details-panel-free.php:232
+#: includes/admin/views/html-map-details-panel-free.php:680
+#: includes/admin/views/html-map-details-panel.php:232
+#: includes/admin/views/html-map-details-panel.php:693
+#: includes/admin/views/html-marker-details-panel.php:994
+msgid "Bold 700"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:142
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:100
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:180
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:260
+#: includes/admin/twer-admin-functions.php:451
+#: includes/admin/views/html-map-details-panel-free.php:238
+#: includes/admin/views/html-map-details-panel-free.php:686
+#: includes/admin/views/html-map-details-panel.php:238
+#: includes/admin/views/html-map-details-panel.php:699
+#: includes/admin/views/html-marker-details-panel.php:1000
+msgid "Extra Bold 800"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:147
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:106
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:186
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:266
+#: includes/admin/twer-admin-functions.php:452
+#: includes/admin/views/html-map-details-panel-free.php:244
+#: includes/admin/views/html-map-details-panel-free.php:692
+#: includes/admin/views/html-map-details-panel.php:244
+#: includes/admin/views/html-map-details-panel.php:705
+#: includes/admin/views/html-marker-details-panel.php:1006
+msgid "Black 900"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:158
+#: includes/admin/views/html-marker-details-panel.php:940
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:171
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2092
+msgid "Font Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:163
+#: includes/admin/meta-boxes/marker/details/badge.php:182
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:176
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:199
+msgid "Positive Value"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:169
+#: includes/admin/meta-boxes/marker/details/badge.php:188
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:184
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:207
+msgid "Negative Value"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:177
+#: includes/admin/views/html-map-details-panel-free.php:399
+#: includes/admin/views/html-map-details-panel.php:399
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:495
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:194
+msgid "Background Color"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:196
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:217
+msgid "Paddings"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:214
+#: includes/admin/meta-boxes/marker/details/badge.php:259
+#: includes/admin/meta-boxes/marker/details/general.php:109
+#: includes/admin/twer-admin-functions.php:463
+#: includes/admin/views/html-map-details-panel-free.php:737
+#: includes/admin/views/html-map-details-panel-free.php:787
+#: includes/admin/views/html-map-details-panel-free.php:885
+#: includes/admin/views/html-map-details-panel.php:750
+#: includes/admin/views/html-map-details-panel.php:800
+#: includes/admin/views/html-map-details-panel.php:912
+#: includes/admin/views/html-marker-details-panel-free.php:398
+#: includes/admin/views/html-marker-details-panel.php:584
+#: includes/admin/views/html-marker-details-panel.php:698
+#: includes/admin/views/html-marker-details-panel.php:849
+#: includes/admin/views/html-marker-details-panel.php:911
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:186
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:286
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:356
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:427
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:578
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:606
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:867
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:928
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1039
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1088
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1179
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1250
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:236
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:285
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:563
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1917
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2056
+msgid "Bottom"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:241
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:266
+msgid "Margins"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:286
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:490
+#: includes/admin/views/html-marker-details-panel-free.php:312
+#: includes/admin/views/html-marker-details-panel-free.php:320
+#: includes/admin/views/html-marker-details-panel.php:476
+#: includes/admin/views/html-marker-details-panel.php:483
+#: includes/admin/views/html-marker-details-panel.php:822
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:542
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:814
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:316
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1134
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1760
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2029
+msgid "Corner Radius"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:302
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:332
+msgid "Visibility"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:308
+#: includes/admin/views/html-map-details-panel-free.php:1117
+#: includes/admin/views/html-map-details-panel.php:1144
+#: includes/admin/views/html-marker-details-panel.php:1433
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:40
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:336
+msgid "Popup"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:321
+#: includes/admin/views/html-marker-details-panel.php:1434
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:41
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:344
+msgid "Locator Preview"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/badge.php:334
+#: includes/admin/views/html-marker-details-panel.php:1435
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:42
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:352
+msgid "Locator"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:36
+#: includes/admin/views/html-marker-details-panel-free.php:486
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1871
+msgid "Center On Click"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:49
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1878
+msgid "Hide in Locator"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:63
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1885
+msgid "Ignore Filters"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:77
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1892
+msgid "Ignore Radius Filter"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:91
+#: includes/admin/views/html-map-details-panel-free.php:770
+#: includes/admin/views/html-map-details-panel-free.php:868
+#: includes/admin/views/html-map-details-panel.php:783
+#: includes/admin/views/html-map-details-panel.php:895
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1898
+msgid "Marker Offset"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:138
+#: includes/admin/views/html-map-details-panel.php:832
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1949
+msgid "Offset disable breakpoint"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:156
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1968
+msgid "Open Link On Click"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:170
+#: includes/admin/views/html-map-details-panel-free.php:1773
+#: includes/admin/views/html-map-details-panel.php:2006
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:54
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1976
+msgid "Link"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:175
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:414
+#: includes/admin/views/html-map-details-panel-free.php:1780
+#: includes/admin/views/html-map-details-panel.php:2013
+#: includes/twer-core-functions.php:1842
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:250
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:464
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:717
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1602
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1981
+msgid "URL"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/general.php:181
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:426
+#: includes/admin/views/html-map-details-panel-free.php:1789
+#: includes/admin/views/html-map-details-panel.php:2022
+#: includes/twer-core-functions.php:1961 includes/twer-core-functions.php:1983
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:258
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:472
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:772
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:781
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1616
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1988
+msgid "Open in new tab"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:22
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1639
+msgid "Show popup"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:38
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1501
+msgid "Heading"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:118
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1530
+msgid "Subheading"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:198
+#: includes/admin/views/html-map-details-panel-free.php:65
+#: includes/admin/views/html-map-details-panel-free.php:85
+#: includes/admin/views/html-map-details-panel-free.php:104
+#: includes/admin/views/html-map-details-panel-free.php:125
+#: includes/admin/views/html-map-details-panel-free.php:144
+#: includes/admin/views/html-map-details-panel-free.php:163
+#: includes/admin/views/html-map-details-panel.php:65
+#: includes/admin/views/html-map-details-panel.php:85
+#: includes/admin/views/html-map-details-panel.php:104
+#: includes/admin/views/html-map-details-panel.php:125
+#: includes/admin/views/html-map-details-panel.php:144
+#: includes/admin/views/html-map-details-panel.php:163
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1559
+msgid "Description"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:282
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1649
+msgid "Images"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:289
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1656
+msgid "Enable Image Gallery"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:305
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1662
+msgid "Popup Position"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:308
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1665
+msgid "Above Marker"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:314
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1666
+msgid "Fixed"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:338
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1674
+msgid "Position Options"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:344
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1682
+msgid "Popup Offset"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:352
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1690
+msgid "Vertical"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:361
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1699
+msgid "Horizontal"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:371
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1710
+msgid "Image position"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:392
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1725
+msgid "Image width"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:401
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:58
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1591
+msgid "Button"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:407
+#: includes/admin/views/html-map-details-panel-free.php:410
+#: includes/admin/views/html-map-details-panel.php:410
+#: includes/twer-core-functions.php:1926
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:243
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:321
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:392
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:457
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1106
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:750
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1596
+msgid "Text"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:441
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1625
+msgid "Content align"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:450
+#: includes/admin/twer-admin-functions.php:466
+#: includes/admin/views/html-marker-details-panel-free.php:388
+#: includes/admin/views/html-marker-details-panel.php:574
+#: includes/admin/views/html-marker-details-panel.php:688
+#: includes/admin/views/html-marker-details-panel.php:929
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:132
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:226
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:304
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:375
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:967
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1149
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1628
+msgid "Center"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:463
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1734
+msgid "Min width and height"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:497
+#: includes/admin/views/html-marker-details-panel-free.php:33
+#: includes/admin/views/html-marker-details-panel-free.php:327
+#: includes/admin/views/html-marker-details-panel.php:170
+#: includes/admin/views/html-marker-details-panel.php:489
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:633
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:941
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:931
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1766
+msgid "Style"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:500
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:607
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1768
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1841
+msgid "Light"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:506
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:601
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1769
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1840
+msgid "Dark"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:516
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:521
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1776
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1782
+msgid "Open popup on"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:530
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1785
+msgid "Click"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:536
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1786
+msgid "Always open"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:546
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1795
+msgid "Open by default"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:563
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1807
+msgid "Visibility breakpoint"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/details/popup-styles.php:579
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1827
+msgid "Show Close Icon"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/fields.php:112
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:943
+msgid ""
+"Prefer the Dot Optimized or Custom Optimized styles to ensure optimal map "
+"performance with a large number of markers."
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/fields.php:259
+#: includes/admin/views/html-marker-details-panel-free.php:759
+msgid "Change file"
+msgstr ""
+
+#: includes/admin/meta-boxes/marker/fields.php:1008
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:842
+msgid "Show Custom Fields"
+msgstr ""
+
+#: includes/admin/twer-admin-functions.php:243
+msgid ""
+"This feature is only available with a Treweler Pro license. Upgrade to Pro "
+"version to get access to all plugin features and premium support."
+msgstr ""
+
+#: includes/admin/twer-admin-functions.php:260
+msgid "Upgrade Now"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:35
+#: includes/admin/views/html-map-details-panel.php:35
+msgid "Show Widgets"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:48
+#: includes/admin/views/html-map-details-panel.php:48
+msgid "Widgets"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:73
+#: includes/admin/views/html-map-details-panel.php:73
+msgid "Middle Left"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:133
+#: includes/admin/views/html-map-details-panel.php:133
+msgid "Middle Right"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:174
+#: includes/admin/views/html-map-details-panel.php:174
+#: includes/admin/views/html-marker-details-panel.php:803
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2020
+msgid "Show Background"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:193
+#: includes/admin/views/html-map-details-panel.php:193
+#: includes/admin/views/html-marker-details-panel.php:955
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2107
+msgid "Font Weight"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:254
+#: includes/admin/views/html-map-details-panel.php:254
+msgid "Show Gradient"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:267
+#: includes/admin/views/html-map-details-panel.php:267
+msgid "Gradient Color"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:273
+#: includes/admin/views/html-map-details-panel.php:273
+msgid "Gradient Opacity"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:280
+#: includes/admin/views/html-map-details-panel.php:280
+#: includes/admin/views/html-marker-details-panel-free.php:252
+#: includes/admin/views/html-marker-details-panel.php:365
+msgid ""
+"The opacity property can take a value from 0.0 - 1.0. The lower value, the "
+"more transparent."
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:286
+#: includes/admin/views/html-map-details-panel.php:286
+msgid "Gradient Position"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:301
+#: includes/admin/views/html-map-details-panel.php:301
+msgid "Left and Right"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:314
+#: includes/admin/views/html-map-details-panel.php:314
+msgid "Initial Bearing"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:321
+#: includes/admin/views/html-map-details-panel.php:321
+msgid ""
+"The map's angle of rotation, measured in degrees counter-clockwise from "
+"north."
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:327
+#: includes/admin/views/html-map-details-panel.php:327
+msgid "Initial Pitch"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:334
+#: includes/admin/views/html-map-details-panel.php:334
+msgid "The map's angle towards the horizon measured in degrees."
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:340
+#: includes/admin/views/html-map-details-panel.php:340
+msgid "Allow Pitch & Bearing"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:354
+#: includes/admin/views/html-map-details-panel.php:354
+msgid "Pitch Range"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:358
+#: includes/admin/views/html-map-details-panel.php:358
+msgid "Minimum Pitch"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:368
+#: includes/admin/views/html-map-details-panel.php:368
+msgid "Maximum Pitch"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:386
+#: includes/admin/views/html-map-details-panel.php:386
+msgid "Enable Preloader"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:405
+#: includes/admin/views/html-map-details-panel.php:405
+msgid "Preloader Text"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:424
+#: includes/admin/views/html-map-details-panel.php:424
+msgid "Enable Percentage"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:437
+#: includes/admin/views/html-map-details-panel.php:437
+msgid "Percentage Color"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:443
+#: includes/admin/views/html-map-details-panel.php:443
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:694
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:895
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1192
+msgid "Image"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:452
+#: includes/admin/views/html-map-details-panel.php:453
+msgid "Enable Tour"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:465
+#: includes/admin/views/html-map-details-panel.php:466
+msgid "Arrows Position"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:497
+#: includes/admin/views/html-map-details-panel.php:498
+msgid "Tour Information"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:502
+#: includes/admin/views/html-map-details-panel.php:503
+msgid "Start Message"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:508
+#: includes/admin/views/html-map-details-panel.php:509
+msgid "Show Marker Names"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:523
+#: includes/admin/views/html-map-details-panel.php:536
+msgid "Tour Type"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:528
+#: includes/admin/views/html-map-details-panel.php:541
+msgid "Jump"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:534
+#: includes/admin/views/html-map-details-panel.php:547
+msgid "Fly"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:543
+#: includes/admin/views/html-map-details-panel.php:556
+msgid "Marker Zoom Level"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:554
+#: includes/admin/views/html-map-details-panel.php:567
+msgid "Speed"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:567
+#: includes/admin/views/html-map-details-panel.php:580
+msgid "Curve"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:580
+#: includes/admin/views/html-map-details-panel.php:593
+msgid "Show Marker Popups"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:594
+#: includes/admin/views/html-map-details-panel.php:607
+msgid "Start Tour After Load"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:607
+#: includes/admin/views/html-map-details-panel.php:620
+msgid "Numbered Markers"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:620
+#: includes/admin/views/html-map-details-panel.php:633
+msgid "Number Styles"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:704
+#: includes/admin/views/html-map-details-panel.php:717
+msgid "Start Number"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:716
+#: includes/admin/views/html-map-details-panel.php:729
+msgid "Numbers Offset"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:813
+#: includes/admin/views/html-map-details-panel.php:840
+msgid "Tour Markers"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:818
+#: includes/admin/views/html-map-details-panel.php:845
+#: includes/admin/views/html-marker-details-panel-free.php:157
+#: includes/admin/views/html-marker-details-panel-free.php:259
+#: includes/admin/views/html-marker-details-panel-free.php:266
+#: includes/admin/views/html-marker-details-panel.php:268
+#: includes/admin/views/html-marker-details-panel.php:371
+#: includes/admin/views/html-marker-details-panel.php:378
+#: includes/admin/views/html-marker-details-panel.php:423
+#: includes/admin/views/html-marker-details-panel.php:430
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1026
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1081
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1206
+msgid "Marker"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:824
+#: includes/admin/views/html-map-details-panel.php:851
+msgid "Advanced Settings"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:837
+#: includes/admin/views/html-map-details-panel.php:864
+msgid "Markers zoom level"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:843
+#: includes/admin/views/html-map-details-panel.php:870
+msgid "Show markers popup"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:856
+#: includes/admin/views/html-map-details-panel.php:883
+msgid "Bearing"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:862
+#: includes/admin/views/html-map-details-panel.php:889
+msgid "Pitch"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:931
+#: includes/admin/views/html-map-details-panel.php:958
+msgid "Enable Boundaries"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:950
+#: includes/admin/views/html-map-details-panel.php:977
+msgid "Accuracy"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:954
+#: includes/admin/views/html-map-details-panel.php:981
+msgid "Very High"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:959
+#: includes/admin/views/html-map-details-panel.php:986
+msgid "High"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:964
+#: includes/admin/views/html-map-details-panel.php:991
+msgid "Medium"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:969
+#: includes/admin/views/html-map-details-panel.php:996
+msgid "Low"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:974
+#: includes/admin/views/html-map-details-panel.php:1001
+msgid "Very Low"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:993
+#: includes/admin/views/html-map-details-panel.php:1020
+msgid "Region Selected"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1000
+#: includes/admin/views/html-map-details-panel.php:1027
+msgid "Regions Properties"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1006
+#: includes/admin/views/html-map-details-panel.php:1033
+msgid "Regions Custom Colors"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1012
+#: includes/admin/views/html-map-details-panel.php:1039
+msgid "Regions Hide"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1018
+#: includes/admin/views/html-map-details-panel.php:1045
+msgid "All Check Checkboxes States"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1024
+#: includes/admin/views/html-map-details-panel.php:1051
+msgid "All links for regions"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1030
+#: includes/admin/views/html-map-details-panel.php:1057
+msgid "All values for regions"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1041
+#: includes/admin/views/html-map-details-panel.php:1068
+msgid "Main"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1053
+#: includes/admin/views/html-map-details-panel.php:1080
+msgid "Selected"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1061
+#: includes/admin/views/html-map-details-panel.php:1088
+msgid "Stroke Style"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1083
+#: includes/admin/views/html-map-details-panel.php:1110
+msgid "Action On Click"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1093
+#: includes/admin/views/html-map-details-panel.php:1120
+msgid "Open Link"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1102
+#: includes/admin/views/html-map-details-panel.php:1129
+msgid "Action On Hover"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1123
+#: includes/admin/views/html-map-details-panel.php:1150
+msgid "Popup with value"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1132
+#: includes/admin/views/html-map-details-panel.php:1159
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:666
+msgid "Prefix"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1141
+#: includes/admin/views/html-map-details-panel.php:1168
+msgid "Polygon settings"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1174
+#: includes/admin/views/html-map-details-panel.php:1201
+msgid "Hide Region"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1205
+#: includes/admin/views/html-map-details-panel.php:1233
+#: includes/admin/views/html-map-details-panel.php:4293
+#: includes/admin/views/html-marker-details-panel-free.php:515
+#: includes/admin/views/html-marker-details-panel.php:1155
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:368
+msgid "General"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1211
+#: includes/admin/views/html-map-details-panel.php:1239
+msgid "Controls"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1214
+#: includes/admin/views/html-map-details-panel.php:1242
+msgid "Layers"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1217
+#: includes/admin/views/html-map-details-panel.php:1245
+msgid "Geolocation"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1220
+#: includes/admin/views/html-map-details-panel.php:1248
+msgid "Attribution"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1223
+#: includes/admin/views/html-map-details-panel.php:1251
+msgid "Clustering"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1226
+#: includes/admin/views/html-map-details-panel.php:1254
+msgid "Languages"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1229
+#: includes/admin/views/html-map-details-panel.php:1257
+msgid "Information Widgets"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1233
+#: includes/admin/views/html-map-details-panel.php:1261
+msgid "Pitch & Bearing"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1237
+#: includes/admin/views/html-map-details-panel.php:1265
+msgid "Restrict Panning"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1240
+#: includes/admin/views/html-map-details-panel.php:1268
+msgid "Preloader"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1244
+#: includes/admin/views/html-map-details-panel.php:1272
+msgid "Tour"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1248
+#: includes/admin/views/html-map-details-panel.php:1276
+msgid "Store Locator"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1255
+#: includes/admin/views/html-map-details-panel.php:1294
+msgid "Directions"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1272
+#: includes/admin/views/html-map-details-panel.php:1311
+msgid "Map Projection"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1280
+#: includes/admin/views/html-map-details-panel.php:1319
+msgid "Mercator"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1281
+#: includes/admin/views/html-map-details-panel.php:1320
+msgid "Globe"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1282
+#: includes/admin/views/html-map-details-panel.php:1321
+msgid "Equirectangular"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1283
+#: includes/admin/views/html-map-details-panel.php:1322
+msgid "Lambert Conformal Conic"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1284
+#: includes/admin/views/html-map-details-panel.php:1323
+msgid "Albers"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1285
+#: includes/admin/views/html-map-details-panel.php:1324
+msgid "Winkel Tripel"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1286
+#: includes/admin/views/html-map-details-panel.php:1325
+msgid "Natural Earth"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1287
+#: includes/admin/views/html-map-details-panel.php:1326
+msgid "Equal Earth"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1302
+#: includes/admin/views/html-map-details-panel.php:1341
+msgid "Center Map On Click"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1365
+msgid "Show Location Marker"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1414
+#: includes/admin/views/html-map-details-panel.php:1645
+msgid "Show Map Description"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1455
+#: includes/admin/views/html-map-details-panel.php:1686
+msgid "Map Name"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1564
+#: includes/admin/views/html-map-details-panel.php:1795
+msgid "Map Description"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1693
+#: includes/admin/views/html-map-details-panel.php:1924
+msgid "Map Logo"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1747
+#: includes/admin/views/html-map-details-panel.php:1980
+msgid "Logo Size"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1805
+#: includes/admin/views/html-map-details-panel.php:2043
+msgid "Antialiasing"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel-free.php:1830
+#: includes/admin/views/html-map-details-panel.php:2076
+msgid "CSS Classes"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:187
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:510
+msgid "Text Color"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:524
+msgid "Show Navigation Images"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:1283
+msgid "Permalinks"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:1289
+msgid "Performance"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:1374
+msgid "Auto Zoom to Markers"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:1496
+msgid "Show Center Marker"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:1545
+msgid "Show Search Marker"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:1595
+msgid "Show Focused Marker"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:2145
+msgid "Optimized"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:2479
+msgid "Add new"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:3734
+#: includes/admin/views/html-map-details-panel.php:4169
+msgid "Remove Marker"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:4211
+msgid "Marker not found"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:4220
+msgid "Add Marker"
+msgstr ""
+
+#: includes/admin/views/html-map-details-panel.php:4296
+#: includes/class-twer-frontend-scripts.php:533
+msgid "Filters"
+msgstr "Фильтры"
+
+#: includes/admin/views/html-marker-details-panel-free.php:36
+#: includes/admin/views/html-marker-details-panel.php:133
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:934
+msgid "Point"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:41
+#: includes/admin/views/html-marker-details-panel-free.php:207
+#: includes/admin/views/html-marker-details-panel.php:138
+#: includes/admin/views/html-marker-details-panel.php:318
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:935
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1256
+msgid "Dot"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:46
+#: includes/admin/views/html-marker-details-panel.php:143
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:936
+msgid "Balloon"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:51
+#: includes/admin/views/html-marker-details-panel.php:148
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:937
+msgid "Triangle"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:56
+#: includes/admin/views/html-marker-details-panel-free.php:377
+#: includes/admin/views/html-marker-details-panel.php:538
+#: includes/admin/views/html-marker-details-panel.php:654
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1317
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1383
+msgid "Custom Marker"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:65
+#: includes/admin/views/html-marker-details-panel-free.php:111
+#: includes/admin/views/html-marker-details-panel.php:176
+#: includes/admin/views/html-marker-details-panel.php:222
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:983
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1163
+msgid "Show Icon"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:79
+#: includes/admin/views/html-marker-details-panel-free.php:125
+#: includes/admin/views/html-marker-details-panel.php:190
+#: includes/admin/views/html-marker-details-panel.php:236
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:994
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1174
+msgid "Select Icon"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:86
+#: includes/admin/views/html-marker-details-panel-free.php:92
+#: includes/admin/views/html-marker-details-panel-free.php:132
+#: includes/admin/views/html-marker-details-panel-free.php:138
+#: includes/admin/views/html-marker-details-panel.php:197
+#: includes/admin/views/html-marker-details-panel.php:203
+#: includes/admin/views/html-marker-details-panel.php:243
+#: includes/admin/views/html-marker-details-panel.php:249
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1001
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1181
+msgid "Icon"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:102
+#: includes/admin/views/html-marker-details-panel-free.php:148
+#: includes/admin/views/html-marker-details-panel.php:213
+#: includes/admin/views/html-marker-details-panel.php:259
+msgid "Icon Size"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:163
+#: includes/admin/views/html-marker-details-panel-free.php:233
+#: includes/admin/views/html-marker-details-panel-free.php:348
+#: includes/admin/views/html-marker-details-panel.php:274
+#: includes/admin/views/html-marker-details-panel.php:346
+#: includes/admin/views/html-marker-details-panel.php:510
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:951
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1285
+msgid "Marker Color"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:173
+#: includes/admin/views/html-marker-details-panel-free.php:277
+#: includes/admin/views/html-marker-details-panel-free.php:443
+#: includes/admin/views/html-marker-details-panel.php:284
+#: includes/admin/views/html-marker-details-panel.php:388
+#: includes/admin/views/html-marker-details-panel.php:441
+#: includes/admin/views/html-marker-details-panel.php:627
+#: includes/admin/views/html-marker-details-panel.php:741
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1360
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1423
+msgid "Marker Size"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:188
+#: includes/admin/views/html-marker-details-panel-free.php:293
+#: includes/admin/views/html-marker-details-panel.php:299
+#: includes/admin/views/html-marker-details-panel.php:404
+#: includes/admin/views/html-marker-details-panel.php:457
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1059
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1114
+msgid "Border Color"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:198
+#: includes/admin/views/html-marker-details-panel-free.php:303
+#: includes/admin/views/html-marker-details-panel.php:309
+#: includes/admin/views/html-marker-details-panel.php:414
+#: includes/admin/views/html-marker-details-panel.php:467
+msgid "Border Width"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:213
+#: includes/admin/views/html-marker-details-panel.php:324
+msgid "Dot Color"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:223
+#: includes/admin/views/html-marker-details-panel.php:334
+msgid "Dot size"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:241
+#: includes/admin/views/html-marker-details-panel.php:354
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:960
+msgid "Halo Color"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:250
+#: includes/admin/views/html-marker-details-panel.php:363
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:973
+msgid "Halo Opacity"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:358
+#: includes/admin/views/html-marker-details-panel.php:520
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1295
+msgid "Marker Width"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:368
+#: includes/admin/views/html-marker-details-panel.php:530
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1307
+msgid "Marker Height"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:413
+#: includes/admin/views/html-marker-details-panel.php:599
+#: includes/admin/views/html-marker-details-panel.php:713
+msgid "Top-left"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:418
+#: includes/admin/views/html-marker-details-panel.php:604
+#: includes/admin/views/html-marker-details-panel.php:718
+msgid "Top-right"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:423
+#: includes/admin/views/html-marker-details-panel.php:609
+#: includes/admin/views/html-marker-details-panel.php:723
+msgid "Bottom-left"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:428
+#: includes/admin/views/html-marker-details-panel.php:614
+#: includes/admin/views/html-marker-details-panel.php:728
+msgid "Bottom-right"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:452
+#: includes/admin/views/html-marker-details-panel.php:635
+#: includes/admin/views/html-marker-details-panel.php:749
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1368
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1431
+msgid "Cursor on Hover"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:455
+#: includes/admin/views/html-marker-details-panel.php:638
+#: includes/admin/views/html-marker-details-panel.php:752
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1370
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1433
+msgid "Pointer"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:460
+#: includes/admin/views/html-marker-details-panel.php:643
+#: includes/admin/views/html-marker-details-panel.php:757
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1371
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1434
+msgid "Grab"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:518
+#: includes/admin/views/html-marker-details-panel.php:1158
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:369
+msgid "Marker Styles"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:521
+#: includes/admin/views/html-marker-details-panel.php:1161
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:370
+msgid "Popup Styles"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel-free.php:528
+#: includes/admin/views/html-marker-details-panel.php:1174
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:375
+msgid "Text Label"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:41
+#: includes/admin/views/html-marker-primary-category-settings.php:26
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1489
+msgid "&mdash;&nbsp;Select a Category&nbsp;&mdash;"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:110
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1445
+msgid "Default Style"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:115
+#: includes/admin/views/html-marker-details-panel.php:123
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:933
+msgid "Dot Optimized"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:153
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:938
+msgid "Custom"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:158
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:939
+msgid "Custom Optimized"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:545
+#: includes/admin/views/html-marker-details-panel.php:661
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1326
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1392
+msgid "Use Category Marker"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:561
+#: includes/admin/views/html-marker-details-panel.php:676
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1337
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:1403
+msgid "Featured Category"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:781
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2003
+msgid "Show Text Label"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:794
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2011
+msgid "Label Text"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:831
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2036
+msgid "Text Padding"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:948
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2101
+msgid "Font Size"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1018
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2117
+msgid "Letter Spacing"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1026
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2125
+msgid "Line Height"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1035
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2134
+msgid "Margin"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1042
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:2141
+msgid "Hide Marker"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1082
+msgid "Custom Template"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1105
+msgid "Templates Not Found"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1436
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:43
+msgid "Badge"
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1460
+msgid "No editable custom fields were added."
+msgstr ""
+
+#: includes/admin/views/html-marker-details-panel.php:1472
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:402
+#, fuzzy
+#| msgid "Custom field updated."
+msgid "No custom field created."
+msgstr "Кастомное поле обновлено."
+
+#: includes/admin/views/html-marker-settings-panel.php:95
+msgid "Marker Maps"
+msgstr ""
+
+#: includes/admin/views/html-marker-settings-panel.php:121
+#: includes/admin/views/html-marker-template-settings-panel.php:89
+msgid "Marker Coordinates"
+msgstr ""
+
+#: includes/admin/views/html-marker-settings-panel.php:124
+#: includes/admin/views/html-marker-template-settings-panel.php:92
+msgid "Latitude "
+msgstr ""
+
+#: includes/admin/views/html-marker-template-settings-panel.php:56
+msgid "Preview Map"
+msgstr ""
+
+#: includes/admin/views/html-marker-template-settings-panel.php:62
+msgid "No map selected"
+msgstr ""
+
+#: includes/admin/views/html-route-details-panel-free.php:128
+msgid "Dash and gap"
+msgstr ""
+
+#: includes/admin/views/html-route-details-panel-free.php:141
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1216
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:590
+msgid "0"
+msgstr ""
+
+#: includes/class-treweler.php:219 pro/includes/class-treweler-pro.php:77
+msgid "Cloning is forbidden."
+msgstr ""
+
+#: includes/class-treweler.php:228 pro/includes/class-treweler-pro.php:86
+msgid "Unserializing instances of this class is forbidden."
+msgstr ""
+
+#: includes/class-twer-ajax.php:301
+msgid "Generate GeoJson error"
+msgstr ""
+
+#: includes/class-twer-ajax.php:357
+msgid "Map is not defined"
+msgstr ""
+
+#: includes/class-twer-cache-helper.php:187
+#, php-format
+msgid ""
+"In order for <strong>database caching</strong> to work with Treweler you "
+"must add %1$s to the \"Ignored Query Strings\" option in <a href=\"%2$s\">W3 "
+"Total Cache settings</a>."
+msgstr ""
+
+#: includes/class-twer-frontend-scripts.php:525
+msgid "All Categories"
+msgstr ""
+
+#: includes/class-twer-frontend-scripts.php:526
+msgid "Categories selected"
+msgstr "Выбранные категории"
+
+#: includes/class-twer-frontend-scripts.php:527
+msgid "Category selected"
+msgstr "Выбрана категория"
+
+#: includes/class-twer-frontend-scripts.php:528
+msgid "No category selected"
+msgstr "Нет выбранных  категорий"
+
+#: includes/class-twer-frontend-scripts.php:529
+msgid "No Categories Found"
+msgstr "Категории не найдены"
+
+#: includes/class-twer-frontend-scripts.php:532
+#: pro/includes/twer-map-functions.php:188
+msgid "Select Items"
+msgstr ""
+
+#: includes/class-twer-install.php:50
+#, php-format
+msgid ""
+"Error connecting to %s directory. Please change the permissions from %s to "
+"0777"
+msgstr ""
+
+#: includes/class-twer-install.php:54
+#, php-format
+msgid "The directory  %s must be writable"
+msgstr ""
+
+#: includes/class-twer-install.php:77
+msgid "Treweler says:"
+msgstr ""
+
+#: includes/class-twer-install.php:241
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:90
+msgid "View Settings settings"
+msgstr ""
+
+#: includes/class-twer-install.php:245
+msgid "Go to Treweler Website"
+msgstr ""
+
+#: includes/class-twer-post-types.php:75 includes/class-twer-post-types.php:140
+#: includes/class-twer-post-types.php:204
+#: pro/includes/class-twer-post-types.php:103
+#: pro/includes/class-twer-post-types.php:149
+#: pro/includes/class-twer-post-types.php:194
+#: pro/includes/class-twer-post-types.php:239
+msgid "Add New"
+msgstr ""
+
+#: includes/class-twer-post-types.php:76
+msgid "Add New Map"
+msgstr "Добавить новую карту"
+
+#: includes/class-twer-post-types.php:77
+#: includes/twer-template-functions.php:203
+msgid "Edit Map"
+msgstr "Редактировать карту"
+
+#: includes/class-twer-post-types.php:78
+msgid "New Map"
+msgstr "Новая карта"
+
+#: includes/class-twer-post-types.php:79
+msgid "View Map"
+msgstr "Просмотреть карту"
+
+#: includes/class-twer-post-types.php:80
+msgid "Maps"
+msgstr "Карты"
+
+#: includes/class-twer-post-types.php:81
+msgid "Search Maps"
+msgstr "Поиск карт"
+
+#: includes/class-twer-post-types.php:82
+msgid "No Maps found."
+msgstr "Карты не найдены."
+
+#: includes/class-twer-post-types.php:83
+msgid "No Maps found in Trash."
+msgstr ""
+
+#: includes/class-twer-post-types.php:86
+msgid "Parent Maps:"
+msgstr ""
+
+#: includes/class-twer-post-types.php:112
+#: includes/class-twer-post-types.php:175
+#: includes/class-twer-post-types.php:239
+msgid ""
+"Describe travels, routes, locations and other interesting events that can be "
+"described using maps."
+msgstr ""
+
+#: includes/class-twer-post-types.php:141
+msgid "Add New Marker"
+msgstr ""
+
+#: includes/class-twer-post-types.php:142
+msgid "Edit Marker"
+msgstr ""
+
+#: includes/class-twer-post-types.php:143
+msgid "New Marker"
+msgstr ""
+
+#: includes/class-twer-post-types.php:144
+msgid "View Marker"
+msgstr ""
+
+#: includes/class-twer-post-types.php:146
+msgid "Search Markers"
+msgstr ""
+
+#: includes/class-twer-post-types.php:147
+msgid "No Markers found."
+msgstr ""
+
+#: includes/class-twer-post-types.php:148
+msgid "No Markers found in Trash."
+msgstr ""
+
+#: includes/class-twer-post-types.php:151
+msgid "Parent Markers:"
+msgstr ""
+
+#: includes/class-twer-post-types.php:205
+msgid "Add New Route"
+msgstr "Добавить новый путь"
+
+#: includes/class-twer-post-types.php:206
+msgid "Edit Route"
+msgstr "Редактировать путь"
+
+#: includes/class-twer-post-types.php:207
+msgid "New Route"
+msgstr "Новый путь"
+
+#: includes/class-twer-post-types.php:208
+msgid "View Route"
+msgstr ""
+
+#: includes/class-twer-post-types.php:209
+msgid "Routes"
+msgstr ""
+
+#: includes/class-twer-post-types.php:210
+msgid "Search Routes"
+msgstr ""
+
+#: includes/class-twer-post-types.php:211
+msgid "No Routes found."
+msgstr ""
+
+#: includes/class-twer-post-types.php:212
+msgid "No Routes found in Trash."
+msgstr ""
+
+#: includes/class-twer-post-types.php:215
+msgid "Parent Routes:"
+msgstr ""
+
+#: includes/class-twer-shortcodes.php:125
+msgid "Treweler Map"
+msgstr ""
+
+#: includes/twer-core-functions.php:422 includes/twer-map-functions.php:1443
+msgid "Search visible area"
+msgstr "Поиск в видимой области"
+
+#: includes/twer-core-functions.php:513 includes/twer-map-functions.php:1575
+msgid "Search by location or address"
+msgstr ""
+
+#: includes/twer-core-functions.php:514 includes/twer-map-functions.php:1576
+msgid "No results found"
+msgstr ""
+
+#: includes/twer-core-functions.php:560 includes/twer-map-functions.php:1624
+msgid "Enter search..."
+msgstr ""
+
+#: includes/twer-core-functions.php:1849
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:55
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:328
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:724
+msgid "Email"
+msgstr ""
+
+#: includes/twer-core-functions.php:1852
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:399
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:727
+msgid "Phone Number"
+msgstr ""
+
+#: includes/twer-core-functions.php:2268
+msgid " Backtrace: "
+msgstr ""
+
+#: includes/twer-core-functions.php:2884
+msgid "Show All Maps"
+msgstr ""
+
+#: includes/twer-core-functions.php:3499
+#, php-format
+msgid "%s does not exist."
+msgstr ""
+
+#: includes/twer-core-functions.php:3518
+msgid "action_args should not be overwritten when calling twer_get_template."
+msgstr ""
+
+#: includes/twer-map-functions.php:361
+msgid "kilometers"
+msgstr "километры"
+
+#: includes/twer-map-functions.php:364
+msgid "miles"
+msgstr "мили"
+
+#: includes/twer-map-functions.php:1656
+msgid "USE BUTTONS TO START A TOUR"
+msgstr ""
+
+#: includes/twer-template-functions.php:1391
+msgid "Copy Link"
+msgstr ""
+
+#: includes/twer-template-functions.php:1392
+msgid "Copied"
+msgstr ""
+
+#: includes/twer-template-functions.php:1393
+msgid "Unable to copy to clipboard"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:89
+#, php-format
+msgid ""
+"Upload a valid Google Sheets JSON Credentials file on the plugin %ssettings "
+"page%s to enable the Import functionality."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:111
+#, fuzzy
+#| msgid "Treweler Settings"
+msgid "Preview Settings"
+msgstr "Настройки Тревелера"
+
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:113
+#, fuzzy
+#| msgid "Templates"
+msgid "Template Details"
+msgstr "Шаблоны"
+
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:119
+#, fuzzy
+#| msgid "Map Settings"
+msgid "Shape Settings"
+msgstr "Настройки карты"
+
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:123
+#, fuzzy
+#| msgid "Map Details"
+msgid "Shape Details"
+msgstr "Детали карты"
+
+#: pro/includes/admin/class-twer-admin-meta-boxes.php:134
+#, fuzzy
+#| msgid "Route Details"
+msgid "Import Details"
+msgstr "Детали пути"
+
+#: pro/includes/admin/class-twer-admin-post-types.php:106
+#, fuzzy
+#| msgid "Custom field deleted."
+msgid "Custom field restored."
+msgstr "Кастомное поле удалено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:108
+#, fuzzy
+#| msgid "Custom field updated."
+msgid "Custom field saved."
+msgstr "Кастомное поле обновлено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:109
+#, fuzzy
+#| msgid "Custom field updated."
+msgid "Custom field submitted."
+msgstr "Кастомное поле обновлено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:113
+#, fuzzy
+#| msgid "Custom field deleted."
+msgid "Custom field scheduled for:"
+msgstr "Кастомное поле удалено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:116
+#, fuzzy
+#| msgid "Custom field updated."
+msgid "Custom field draft updated."
+msgstr "Кастомное поле обновлено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:121
+#: pro/includes/admin/class-twer-admin-post-types.php:122
+#: pro/includes/admin/class-twer-admin-post-types.php:124
+#: pro/includes/admin/class-twer-admin-post-types.php:126
+#, fuzzy
+#| msgid "Map updated."
+msgid "Template updated."
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:123
+#, fuzzy
+#| msgid "Template"
+msgid "Template deleted."
+msgstr "Шаблон"
+
+#: pro/includes/admin/class-twer-admin-post-types.php:125
+#, fuzzy
+#| msgid "Templates"
+msgid "Template restored."
+msgstr "Шаблоны"
+
+#: pro/includes/admin/class-twer-admin-post-types.php:127
+#, fuzzy
+#| msgid "Templates"
+msgid "Template saved."
+msgstr "Шаблоны"
+
+#: pro/includes/admin/class-twer-admin-post-types.php:128
+#, fuzzy
+#| msgid "Templates"
+msgid "Template submitted."
+msgstr "Шаблоны"
+
+#: pro/includes/admin/class-twer-admin-post-types.php:132
+msgid "Template scheduled for:"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:135
+msgid "Template draft updated."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:140
+#: pro/includes/admin/class-twer-admin-post-types.php:141
+#: pro/includes/admin/class-twer-admin-post-types.php:143
+#: pro/includes/admin/class-twer-admin-post-types.php:145
+#, fuzzy
+#| msgid "Map updated."
+msgid "Shape updated."
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:142
+#, fuzzy
+#| msgid "Map updated."
+msgid "Shape deleted."
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:144
+#, fuzzy
+#| msgid "Revision restored."
+msgid "Shape restored."
+msgstr "Ревизия восстановлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:146
+#, fuzzy
+#| msgid "Map saved."
+msgid "Shape saved."
+msgstr "Карта сохранена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:147
+msgid "Shape submitted."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:151
+msgid "Shape scheduled for:"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:154
+#, fuzzy
+#| msgid "Map updated."
+msgid "Shape draft updated."
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:159
+#: pro/includes/admin/class-twer-admin-post-types.php:162
+msgid "Import successfully updated."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:161
+msgid "Import permanently deleted."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:163
+msgid "Import restored from the trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:164
+#, fuzzy
+#| msgid "Map published."
+msgid "Import published."
+msgstr "Карта опубликована."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:165
+msgid "Import saved as a draft."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:166
+msgid "Import submitted for review."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:169
+#, php-format
+msgid "Import scheduled for: %s."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:172
+#, fuzzy
+#| msgid "Map updated."
+msgid "Draft import updated."
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:190
+#, fuzzy, php-format
+#| msgid "Custom field updated."
+msgid "%s custom field updated."
+msgstr "Кастомное поле обновлено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:192
+#, php-format
+msgid "%s custom field not updated, somebody is editing it."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:195
+#, fuzzy, php-format
+#| msgid "Custom field deleted."
+msgid "%s custom field permanently deleted."
+msgstr "Кастомное поле удалено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:198
+#, php-format
+msgid "%s custom field moved to the Trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:201
+#, php-format
+msgid "%s custom field restored from the Trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:207
+#, fuzzy, php-format
+#| msgid "Custom field updated."
+msgid "%s template updated."
+msgstr "Кастомное поле обновлено."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:209
+#, php-format
+msgid "%s template not updated, somebody is editing it."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:212
+#, php-format
+msgid "%s template permanently deleted."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:215
+#, php-format
+msgid "%s template moved to the Trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:218
+#, php-format
+msgid "%s template restored from the Trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:224
+#, fuzzy, php-format
+#| msgid "Map updated."
+msgid "%s shape updated."
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:226
+#, php-format
+msgid "%s shape not updated, somebody is editing it."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:229
+#, php-format
+msgid "%s shape permanently deleted."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:232
+#, php-format
+msgid "%s shape moved to the Trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:235
+#, php-format
+msgid "%s shape restored from the Trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:241
+#, fuzzy, php-format
+#| msgid "Map updated."
+msgid "%s import updated."
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/class-twer-admin-post-types.php:243
+#, php-format
+msgid "%s import is being edited by someone else."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:245
+#, php-format
+msgid "%s import permanently deleted."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:247
+#, php-format
+msgid "%s import moved to the trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:249
+#, php-format
+msgid "%s import restored from the trash."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:267
+msgid "Field Name"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:270
+#, fuzzy
+#| msgid "Template"
+msgid "Template Name"
+msgstr "Шаблон"
+
+#: pro/includes/admin/class-twer-admin-post-types.php:273
+#, fuzzy
+#| msgid "Shapes"
+msgid "Shape Name"
+msgstr "Фигуры"
+
+#: pro/includes/admin/class-twer-admin-post-types.php:297
+#, php-format
+msgid ""
+"In draw mode :%s\n"
+"    - Alt + Drag with left click to create nodes with bezier handles.%s\n"
+"    - Left click to create nodes without handles."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-post-types.php:301
+#, php-format
+msgid ""
+"In edit mode :%s\n"
+"              - Drag with Left click on a handle to move it.%s\n"
+"              - Alt + Drag with left click on a handle to break handle "
+"symetry."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:60
+#: pro/includes/admin/class-twer-admin-taxonomies.php:365
+msgid "Default Marker Image"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:63
+msgid ""
+"This image will be displayed as a marker if the \"Use Category Marker\" "
+"setting is enabled for the \"Custom\" or \"Custom Optimized\" marker style "
+"and this category is assigned to the marker as the primary one."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:68
+#: pro/includes/admin/class-twer-admin-taxonomies.php:365
+msgid "Featured Marker Image"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:71
+msgid ""
+"This image will be displayed as a marker if the \"Use Category Marker\" "
+"setting is enabled for the \"Custom\" or \"Custom Optimized\" marker style, "
+"this category is assigned to the marker as the primary one, and the marker "
+"is assigned a category from the \"Featured Category\" setting."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:76
+#, fuzzy
+#| msgid "Category selected"
+msgid "Category Color"
+msgstr "Выбрана категория"
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:79
+msgid ""
+"Use this setting to customize the checkbox color in the category selection "
+"menu."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:307
+#, php-format
+msgid "Make &#8220;%s&#8221; the default category"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:308
+msgid "Make default"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:345
+msgid "Featured"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:432
+#: pro/includes/admin/class-twer-admin-taxonomies.php:591
+msgid "Remove Image"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:492
+#: pro/includes/admin/class-twer-admin-taxonomies.php:661
+msgid "Choose an image"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:494
+#: pro/includes/admin/class-twer-admin-taxonomies.php:663
+msgid "Use image"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin-taxonomies.php:587
+msgid "Thumbnail"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:84
+msgid "Invalid service account JSON file: Missing Required keys"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:93
+#, php-format
+msgid "Invalid service account JSON file: %s"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:100
+msgid "The Google Sheets JSON Credentials data is invalid"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:123
+msgid "Generate GeoJSON "
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:150
+msgid "Generate Files"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:153
+msgid "Stop Generating"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:158
+msgid ""
+"Generate all GeoJSON files for maps with the GeoJSON Source setting enabled."
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:173
+#, fuzzy
+#| msgid "Map Details"
+msgid "Map IDs:"
+msgstr "Детали карты"
+
+#: pro/includes/admin/class-twer-admin.php:196
+msgid "Upload File"
+msgstr ""
+
+#: pro/includes/admin/class-twer-admin.php:203
+#, fuzzy
+#| msgid "Filters not found"
+msgid "Attachment not found"
+msgstr "Фильтры не найдены"
+
+#: pro/includes/admin/class-twer-admin.php:214
+msgid "Change"
+msgstr ""
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-custom-fields.php:133
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:73
+msgid "Field Key"
+msgstr ""
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-custom-fields.php:134
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:51
+msgid "Field Type"
+msgstr ""
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-custom-fields.php:161
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:61
+msgid "True/False"
+msgstr ""
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-custom-fields.php:164
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:53
+msgid "Text & Title"
+msgstr ""
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:107
+msgid "Last Status"
+msgstr ""
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:108
+#, fuzzy
+#| msgid "Import"
+msgid "Last Import"
+msgstr "Импорт"
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:173
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:201
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:190
+#, fuzzy
+#| msgid "Import"
+msgid "Imported"
+msgstr "Импорт"
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:176
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:191
+#, fuzzy
+#| msgid "Map updated."
+msgid "Updated"
+msgstr "Карта обновлена."
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-import.php:179
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:192
+msgid "Removed"
+msgstr ""
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-shapes.php:78
+#, fuzzy
+#| msgid "Shapes"
+msgid "Shape Map"
+msgstr "Фигуры"
+
+#: pro/includes/admin/list-tables/class-twer-admin-list-table-templates.php:90
+#, fuzzy
+#| msgid "Template"
+msgid "Template ID"
+msgstr "Шаблон"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:56
+msgid "Phone"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:57
+msgid "Separator"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:59
+msgid "Line"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:60
+msgid "Number"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:62
+msgid "Multiselect"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:63
+msgid "Custom HTML"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:65
+msgid "Rating"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:80
+#, fuzzy
+#| msgid "Show Filters"
+msgid "Show Field Name"
+msgstr "Показывать фильтры"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:88
+msgid "Override Field Name"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:100
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:108
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:237
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:315
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:386
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:442
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:451
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:652
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:880
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1049
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1210
+msgid "Default Value"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:125
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:219
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:297
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:368
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:960
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1142
+msgid "Text Align"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:167
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:267
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:337
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:408
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:559
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:589
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:848
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:909
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1020
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1069
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1160
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1231
+msgid "Default Margins"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:197
+msgid "Display as Title"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:481
+msgid "Fullwidth Button"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:525
+msgid "Button Height"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:615
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:258
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:345
+msgid "Line Color"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:641
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:949
+msgid "Table"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:642
+msgid "Inline"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:680
+msgid "Suffix"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:710
+msgid "Start Filter from Zero"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:726
+msgid "Display Histogram"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:763
+msgid "In Range"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:771
+msgid "Out of Range"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:781
+msgid "Number of Bins"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:797
+msgid "Bin Gap"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:835
+msgid "Field Name Width"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:948
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1107
+msgid "Tags"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:950
+msgid "Grid"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:978
+#, fuzzy
+#| msgid "Filters"
+msgid "Filter Style"
+msgstr "Фильтры"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:985
+msgid "Multiple Options"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:986
+msgid "Single Option"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:996
+msgid "Options"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1008
+msgid "Enter each option on a new line and \"quote\" defaults."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1009
+msgid "Add the image shortcode after the option name to display an image."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1010
+msgid ""
+"Example: Option Name [treweler-img src=\"https://example.com/wp-content/"
+"uploads/2024/01/example.png\"]"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1059
+#, php-format
+msgid ""
+"Use [audio mp3=\"https://example.com/example.mp3\"][/audio] shortcode to "
+"display the audio player.%sUse [video mp4=\"https://example.com/example."
+"mp4\"][/video] shortcode to display the video player."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1099
+#, fuzzy
+#| msgid "Categories"
+msgid "Category Styles"
+msgstr "Категории"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1218
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:592
+msgid "2"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1219
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:593
+msgid "3"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-custom-fields-details.php:1220
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:594
+msgid "4"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:47
+#, php-format
+msgid ""
+"Verify the spreadsheet's %1$ssharing settings%3$s. Follow the plugin "
+"documentation and %2$swell-filled example%3$s to fill the spreadsheet out "
+"correctly."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:64
+msgid "Spreadsheet URL or ID"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:65
+#: pro/includes/admin/twer-admin-functions.php:231
+#: pro/includes/class-twer-ajax.php:364
+msgid "Google Spreadsheet ID"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:76
+msgid "Sheet ID"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:84
+msgid "Number of Top Rows Ignored"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:94
+msgid "Removal Rule"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:97
+msgid "Don't remove markers."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:98
+msgid ""
+"Remove markers that were added with this import but are not in this Google "
+"Spreadsheet."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:99
+msgid "Remove any markers that are not in this Google Spreadsheet."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:152
+msgid "Choose Your Sheet ID"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-import-details.php:174
+#, fuzzy
+#| msgid "Import"
+msgid "Run Import"
+msgstr "Импорт"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:103
+msgid ""
+"To edit styles, draw a new shape using the draw tools in the upper right "
+"corner of the map or select an existing shape."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:116
+msgid ""
+"To adjust the settings, create a shape and select it in the map preview."
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:161
+msgid "Auto Zoom to Shape"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:194
+#, fuzzy
+#| msgid "Map name"
+msgid "Map Coordinates"
+msgstr "Имя карты"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:201
+#, fuzzy
+#| msgid "Map name"
+msgid "Map Zoom"
+msgstr "Имя карты"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:297
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:359
+msgid "Line Width"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-details.php:427
+msgid "Stroke Dash and Gap"
+msgstr ""
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-shape-settings.php:85
+#, fuzzy
+#| msgid "Shapes"
+msgid "Shape Maps"
+msgstr "Фигуры"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:464
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Hide Custom Field"
+msgstr "Кастомные поля"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:464
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Show Custom Field"
+msgstr "Кастомные поля"
+
+#: pro/includes/admin/meta-boxes/class-twer-meta-box-templates-details.php:975
+msgid ""
+"The opacity property can take a value from 0 - 1. The lower value, the more "
+"transparent."
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:61
+msgid "Google API JSON must not be empty. Please upload a valid API JSON file."
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:73
+#, php-format
+msgid "%s file not exist. Upload a new file in settings."
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:79
+#, fuzzy
+#| msgid "Import"
+msgid "Import Markers"
+msgstr "Импорт"
+
+#: pro/includes/admin/twer-admin-functions.php:95
+msgid "Problems connecting to the API."
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:215
+#: pro/includes/class-twer-ajax.php:327
+#, php-format
+msgid "The import has failed. Please verify that the %s is correct"
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:242
+msgid "Something went wrong"
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:249
+msgid "Requested Spreadsheet ID was not found."
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:258
+msgid "Google API key not valid. Please pass a valid API key."
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:267
+msgid "The Google Sheet does not have permission."
+msgstr ""
+
+#: pro/includes/admin/twer-admin-functions.php:297
+#: pro/includes/class-twer-ajax.php:1095 pro/includes/class-twer-ajax.php:1105
+msgid "The import has failed."
+msgstr ""
+
+#: pro/includes/class-twer-ajax.php:384
+msgid "Google Spreadsheet Is Empty."
+msgstr ""
+
+#: pro/includes/class-twer-ajax.php:399
+msgid "Table header is missing. Add a header and try again."
+msgstr ""
+
+#: pro/includes/class-twer-ajax.php:539
+msgid "There are no markers to export."
+msgstr ""
+
+#: pro/includes/class-twer-ajax.php:1039 pro/includes/class-twer-ajax.php:1072
+msgid "Marker import has been successfully completed."
+msgstr ""
+
+#: pro/includes/class-twer-ajax.php:1086
+msgid ""
+"The caller does not have permission. Check that your Google Spreadsheet is "
+"allowed access to anyone with the link with the editor permissions."
+msgstr ""
+
+#: pro/includes/class-twer-mime-types.php:151
+msgid "WordPress recognizes that the file type is ["
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:47
+#, fuzzy
+#| msgid "All categories"
+msgid "All Items"
+msgstr "Все категории"
+
+#: pro/includes/class-twer-post-types.php:48
+msgid "Parent Item"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:49
+msgid "Parent Item:"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:50
+msgid "New Item Name"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:51
+#, fuzzy
+#| msgid "Add New Route"
+msgid "Add New Item"
+msgstr "Добавить новый путь"
+
+#: pro/includes/class-twer-post-types.php:52
+#, fuzzy
+#| msgid "Edit Route"
+msgid "Edit Item"
+msgstr "Редактировать путь"
+
+#: pro/includes/class-twer-post-types.php:53
+msgid "Update Item"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:54
+msgid "View Item"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:55
+msgid "Separate items with commas"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:56
+msgid "Add or remove items"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:57
+msgid "Choose from the most used"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:58
+msgid "Popular Items"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:59
+#, fuzzy
+#| msgid "Search Maps"
+msgid "Search Items"
+msgstr "Поиск карт"
+
+#: pro/includes/class-twer-post-types.php:60
+#, fuzzy
+#| msgid "No Results Found"
+msgid "Not Found"
+msgstr "Ничего не найдено"
+
+#: pro/includes/class-twer-post-types.php:61
+msgid "No items"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:62
+msgid "Items list"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:63
+msgid "Items list navigation"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:104
+#, fuzzy
+#| msgid "Add New Map"
+msgid "Add New Shape"
+msgstr "Добавить новую карту"
+
+#: pro/includes/class-twer-post-types.php:105
+#, fuzzy
+#| msgid "Edit Map"
+msgid "Edit Shape"
+msgstr "Редактировать карту"
+
+#: pro/includes/class-twer-post-types.php:106
+#, fuzzy
+#| msgid "New Map"
+msgid "New Shape"
+msgstr "Новая карта"
+
+#: pro/includes/class-twer-post-types.php:107
+#, fuzzy
+#| msgid "View Map"
+msgid "View Shape"
+msgstr "Просмотреть карту"
+
+#: pro/includes/class-twer-post-types.php:109
+#, fuzzy
+#| msgid "Search Maps"
+msgid "Search Shapes"
+msgstr "Поиск карт"
+
+#: pro/includes/class-twer-post-types.php:110
+#, fuzzy
+#| msgid "No Maps found."
+msgid "No Shapes found."
+msgstr "Карты не найдены."
+
+#: pro/includes/class-twer-post-types.php:111
+#, fuzzy
+#| msgid "No Maps found."
+msgid "No Shapes found in Trash."
+msgstr "Карты не найдены."
+
+#: pro/includes/class-twer-post-types.php:114
+#, fuzzy
+#| msgid "Shapes"
+msgid "Parent Shapes:"
+msgstr "Фигуры"
+
+#: pro/includes/class-twer-post-types.php:115
+msgid "Insert into Shape"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:116
+msgid "Uploaded to this Shape"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:117
+msgid "Filter Shapes list"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:118
+msgid "Shapes list navigation"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:119
+#, fuzzy
+#| msgid "Shapes"
+msgid "Shapes list"
+msgstr "Фигуры"
+
+#: pro/includes/class-twer-post-types.php:121
+msgid "Adds Shapes for maps."
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:150
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Add New Custom Field"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:151
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Edit Custom Field"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:152
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "New Custom Field"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:153
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "View Custom Field"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:155
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Search Custom Fields"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:156
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "No Custom Fields found."
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:157
+#, fuzzy
+#| msgid "Custom field updated."
+msgid "No Custom Fields found in Trash."
+msgstr "Кастомное поле обновлено."
+
+#: pro/includes/class-twer-post-types.php:160
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Parent Custom Fields:"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:161
+msgid "Insert into custom field"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:162
+msgid "Uploaded to this custom field"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:163
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Filter Custom Fields list"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:164
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Custom Fields list navigation"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:165
+#, fuzzy
+#| msgid "Custom Fields"
+msgid "Custom Fields list"
+msgstr "Кастомные поля"
+
+#: pro/includes/class-twer-post-types.php:167
+msgid "Adds custom fields for markers."
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:195
+#, fuzzy
+#| msgid "Add New Route"
+msgid "Add New Template"
+msgstr "Добавить новый путь"
+
+#: pro/includes/class-twer-post-types.php:196
+#, fuzzy
+#| msgid "Template"
+msgid "Edit Template"
+msgstr "Шаблон"
+
+#: pro/includes/class-twer-post-types.php:197
+#, fuzzy
+#| msgid "Template"
+msgid "New Template"
+msgstr "Шаблон"
+
+#: pro/includes/class-twer-post-types.php:198
+#, fuzzy
+#| msgid "Template"
+msgid "View Template"
+msgstr "Шаблон"
+
+#: pro/includes/class-twer-post-types.php:200
+#, fuzzy
+#| msgid "Select a Template"
+msgid "Search Templates"
+msgstr "Выберите шаблон"
+
+#: pro/includes/class-twer-post-types.php:201
+#, fuzzy
+#| msgid "No Maps found."
+msgid "No Templates found."
+msgstr "Карты не найдены."
+
+#: pro/includes/class-twer-post-types.php:202
+msgid "No Templates found in Trash."
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:205
+#, fuzzy
+#| msgid "Templates"
+msgid "Parent Templates:"
+msgstr "Шаблоны"
+
+#: pro/includes/class-twer-post-types.php:206
+#, fuzzy
+#| msgid "Select a Template"
+msgid "Insert into Template"
+msgstr "Выберите шаблон"
+
+#: pro/includes/class-twer-post-types.php:207
+#, fuzzy
+#| msgid "Select a Template"
+msgid "Uploaded to this Template"
+msgstr "Выберите шаблон"
+
+#: pro/includes/class-twer-post-types.php:208
+#, fuzzy
+#| msgid "Templates"
+msgid "Filter Templates list"
+msgstr "Шаблоны"
+
+#: pro/includes/class-twer-post-types.php:209
+msgid "Templates list navigation"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:210
+#, fuzzy
+#| msgid "Templates"
+msgid "Templates list"
+msgstr "Шаблоны"
+
+#: pro/includes/class-twer-post-types.php:212
+msgid "Adds templates for markers."
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:240
+#, fuzzy
+#| msgid "Add New Route"
+msgid "Add New Import"
+msgstr "Добавить новый путь"
+
+#: pro/includes/class-twer-post-types.php:241
+#, fuzzy
+#| msgid "Import"
+msgid "Edit Import"
+msgstr "Импорт"
+
+#: pro/includes/class-twer-post-types.php:242
+#, fuzzy
+#| msgid "Import"
+msgid "New Import"
+msgstr "Импорт"
+
+#: pro/includes/class-twer-post-types.php:243
+#, fuzzy
+#| msgid "Import"
+msgid "View Import"
+msgstr "Импорт"
+
+#: pro/includes/class-twer-post-types.php:245
+#, fuzzy
+#| msgid "Search Maps"
+msgid "Search Imports"
+msgstr "Поиск карт"
+
+#: pro/includes/class-twer-post-types.php:246
+#, fuzzy
+#| msgid "No Maps found."
+msgid "No Imports found."
+msgstr "Карты не найдены."
+
+#: pro/includes/class-twer-post-types.php:247
+#, fuzzy
+#| msgid "No Maps found."
+msgid "No Imports found in Trash."
+msgstr "Карты не найдены."
+
+#: pro/includes/class-twer-post-types.php:250
+msgid "Parent Imports:"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:251
+msgid "Insert into import"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:252
+msgid "Uploaded to this import"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:253
+msgid "Filter Imports list"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:254
+msgid "Imports list navigation"
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:255
+#, fuzzy
+#| msgid "Import"
+msgid "Imports list"
+msgstr "Импорт"
+
+#: pro/includes/class-twer-post-types.php:257
+msgid "Adds the ability to import markers."
+msgstr ""
+
+#: pro/includes/class-twer-post-types.php:288
+#, fuzzy
+#| msgid "Category selected"
+msgid "Category added."
+msgstr "Выбрана категория"
+
+#: pro/includes/class-twer-post-types.php:289
+#, fuzzy
+#| msgid "Category selected"
+msgid "Category deleted."
+msgstr "Выбрана категория"
+
+#: pro/includes/class-twer-post-types.php:290
+#, fuzzy
+#| msgid "Category selected"
+msgid "Category updated."
+msgstr "Выбрана категория"
+
+#: pro/includes/class-twer-post-types.php:291
+#, fuzzy
+#| msgid "Category selected"
+msgid "Category not added."
+msgstr "Выбрана категория"
+
+#: pro/includes/class-twer-post-types.php:292
+#, fuzzy
+#| msgid "Category selected"
+msgid "Category not updated."
+msgstr "Выбрана категория"
+
+#: pro/includes/class-twer-post-types.php:293
+#, fuzzy
+#| msgid "Categories selected"
+msgid "Categories deleted."
+msgstr "Выбранные категории"
+
+#: pro/includes/twer-map-functions.php:102
+#, fuzzy
+#| msgid "Select Image"
+msgid "Select Radius"
+msgstr "Выберите изображение"
+
+#: pro/includes/twer-map-functions.php:188
+#, fuzzy
+#| msgid "Select Image"
+msgid "Select Item"
+msgstr "Выберите изображение"
+
+#: pro/includes/twer-map-functions.php:198
+msgid "Any Rating"
+msgstr ""
+
+#: templates/controls/download-gpx.php:24
+msgid "Download GPX"
+msgstr ""
+
+#: templates/page-map.php:815
+msgid "Loading..."
+msgstr "Загрузка..."
+
+#: templates/store-locator/filter/footer.php:24
+msgid "Clear All"
+msgstr "Очистить все"
+
+#: templates/store-locator/filter/footer.php:28
+msgid "See"
+msgstr ""
+
+#: templates/store-locator/filter/footer.php:28
+#, fuzzy
+#| msgid "Results Found"
+msgid "results"
+msgstr "Найдено"
+
+#: templates/store-locator/filter/footer.php:28
+msgid "Results Found"
+msgstr "Найдено"
+
+#: templates/store-locator/no-results-message.php:24
+msgid "No Results Found"
+msgstr "Ничего не найдено"
+
+#: templates/store-locator/no-results-message.php:26
+msgid ""
+"Try adjusting your search radius or changing or removing some of your "
+"filters."
+msgstr ""
+
+#: templates/store-locator/section.php:83
+msgid "Filters not found"
+msgstr "Фильтры не найдены"
+
+#~ msgid "Radius"
+#~ msgstr "Радиус"
+
+#~ msgid "Marker Image"
+#~ msgstr "Изображение маркера"

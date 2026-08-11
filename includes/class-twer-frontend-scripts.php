@@ -42,24 +42,14 @@ class TWER_Frontend_Scripts {
 	 * Hook in methods.
 	 */
 	public static function init() {
+    add_action( 'wp_enqueue_scripts', [ __CLASS__, 'load_data_loader_script' ], -1 );
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'load_scripts' ], 999 );
-		//add_filter( 'script_loader_tag', [ __CLASS__, 'add_defer_attr' ], 10, 2 );
+    add_action( 'wp_enqueue_scripts', [ __CLASS__, 'load_scripts_permalinks' ], 1001 );
 		add_action( 'wp_print_scripts', [ __CLASS__, 'localize_printed_scripts' ], 5 );
 		add_action( 'wp_print_footer_scripts', [ __CLASS__, 'localize_printed_scripts' ], 5 );
-	}
 
 
-	public static function add_defer_attr( $tag, $handle ) {
-		// add script handles to the array below
-		$scripts_to_defer = self::get_scripts();
-
-		foreach ( $scripts_to_defer as $defer_script ) {
-			if ( $defer_script === $handle ) {
-				return str_replace( ' src', ' async defer src', $tag );
-			}
-		}
-
-		return $tag;
+    add_action( 'wp_enqueue_scripts', [ __CLASS__, 'load_inline_scripts' ], 5000 );
 	}
 
 	/**
@@ -80,6 +70,60 @@ class TWER_Frontend_Scripts {
 		return apply_filters( 'treweler_enqueue_styles', self::$styles );
 	}
 
+  public static function load_data_loader_script() {
+    global $post;
+    if ( ! did_action( 'before_treweler_init' ) ) {
+      return;
+    }
+
+    if ( twer_is_map_in_page() && twer_is_valid_apikey() ) {
+      // Include scripts for fullscreen map
+      $data_loader_url = apply_filters('twer_data_loader_url', self::get_asset_url( 'assets/scripts/front/treweler-data-loader.js' )) ;
+      self::enqueue_script( 'treweler-data-loader', $data_loader_url, null, TWER_VERSION, false );
+    }
+  }
+
+  public static function load_scripts_permalinks() {
+    global $post;
+    if ( ! did_action( 'before_treweler_init' ) ) {
+      return;
+    }
+
+    if ( twer_is_map_in_page() && twer_is_valid_apikey() ) {
+      self::enqueue_script( 'treweler-permalinks' );
+
+    }
+  }
+
+  public static function load_inline_scripts() {
+    if ( twer_is_map_in_page() && twer_is_valid_apikey() ) {
+      $treweler_options = get_option( 'treweler' );
+
+
+
+
+
+      // Placeholder style.
+      wp_register_style( 'treweler-inline', false, [], TWER_VERSION ); // phpcs:ignore
+      wp_enqueue_style( 'treweler-inline' );
+
+      $inline_css       = isset( $treweler_options['css'] ) ? $treweler_options['css'] : '';
+      if ( ! empty( $inline_css ) ) {
+        wp_add_inline_style( 'treweler-inline', $inline_css );
+      }
+
+
+
+      wp_register_script( 'treweler-inline-script',  false, [], TWER_VERSION, ['in_footer' => true]); // Register a placeholder script.
+      wp_enqueue_script( 'treweler-inline-script' );
+
+      $inline_js = isset( $treweler_options['js'] ) ? $treweler_options['js'] : '';
+      if ( ! empty( $inline_js ) ) {
+        wp_add_inline_script( 'treweler-inline-script', $inline_js );
+      }
+    }
+  }
+
 	/**
 	 * Register/queue frontend scripts.
 	 */
@@ -89,11 +133,21 @@ class TWER_Frontend_Scripts {
 			return;
 		}
 
+    wp_deregister_script('ppress-select2');
+    wp_deregister_script('ppress-flatpickr');
+
 		self::register_styles();
 		self::register_scripts();
 
 
 		if ( twer_is_map_in_page() && twer_is_valid_apikey() ) {
+      wp_dequeue_style( 'wp-block-library' );
+      wp_dequeue_style( 'wp-block-library-theme' );
+      wp_dequeue_style( 'classic-theme-styles' );
+      wp_dequeue_style( 'wc-block-style' );
+      wp_dequeue_style( 'global-styles' );
+      wp_dequeue_style( 'storefront-gutenberg-blocks' ); // Storefront theme
+
 			$map_id = twer_get_map_id();
 
 			wp_enqueue_style( 'wp-mediaelement' );
@@ -104,40 +158,32 @@ class TWER_Frontend_Scripts {
 			self::enqueue_style( 'treweler-mapbox-lib-draw' );
 			self::enqueue_style( 'treweler-icons' );
       self::enqueue_style( 'treweler-fancybox-style' );
+      self::enqueue_style('treweler-select2-style');
 
-			// Include scripts for fullscreen map
 			self::enqueue_script( 'treweler-mapbox-lib' );
 			self::enqueue_script( 'treweler-mapbox-lib-geocoder' );
 			self::enqueue_script( 'treweler-mapbox-lib-draw' );
-			self::enqueue_script( 'treweler-mapbox-lib-language' );
-			self::enqueue_script( 'treweler-libs' );
-      self::enqueue_script( 'treweler-fancybox-script' );
-			self::enqueue_script( 'treweler' );
 
-			// Include boundaries scripts
-			if ( get_post_meta( $map_id, '_treweler_boundaries', true ) ) {
-				self::enqueue_script( 'treweler-boundaries' );
-			}
+      self::enqueue_script('treweler-select2-script');
+      self::enqueue_script( 'treweler-fancybox-script' );
+
+			self::enqueue_script( 'treweler' );
+      self::enqueue_script( 'treweler-core' );
 
 			if ( twer_map_has_routes( $map_id ) ) {
 				self::enqueue_script( 'treweler-routes' );
 			}
 
-			if ( twer_map_has_shapes( $map_id ) ) {
-				self::enqueue_script( 'treweler-shapes' );
-			}
 
-			wp_add_inline_script( 'treweler', TWER_Screen_Map::generate_map_js() );
+
+			wp_add_inline_script( 'treweler-data-loader', twer_get_map_data(), 'before' );
 
 
 			if ( 'yes' === twerIsEnableGeolocation( $map_id ) || twerIsEnableStoreLocator( $map_id ) ) {
 				self::enqueue_script( 'treweler-user-location-script' );
 			}
 
-			// Include store locator scripts
-			if ( twerIsEnableStoreLocator( $map_id ) ) {
-				self::enqueue_script( 'treweler-store-locator-script' );
-			}
+
 
 
 			if ( twerIsEnableDirections( $map_id ) ) {
@@ -148,18 +194,13 @@ class TWER_Frontend_Scripts {
 				self::enqueue_style( 'treweler-directions-style' );
 			}
 
+
+
+
 			self::enqueue_style( 'treweler-style' );
 
 
-			// Placeholder style.
-			wp_register_style( 'treweler-inline', false ); // phpcs:ignore
-			wp_enqueue_style( 'treweler-inline' );
 
-			$treweler_options = get_option( 'treweler' );
-			$inline_css       = isset( $treweler_options['css'] ) ? $treweler_options['css'] : '';
-			if ( ! empty( $inline_css ) ) {
-				wp_add_inline_style( 'treweler-inline', $inline_css );
-			}
 		}
 
 		$contentHasShortcode = ( ! empty( $post->post_content ) && strpos( $post->post_content, '[treweler' ) !== false );
@@ -169,7 +210,6 @@ class TWER_Frontend_Scripts {
 
 
 		wp_set_script_translations( 'treweler', 'treweler', plugin_basename( dirname( TWER_PLUGIN_FILE ) ) . '/languages/js' );
-		wp_set_script_translations( 'treweler-store-locator-script', 'treweler', plugin_basename( dirname( TWER_PLUGIN_FILE ) ) . '/languages/js' );
 
 	}
 
@@ -177,48 +217,45 @@ class TWER_Frontend_Scripts {
 	 * Register all TWER sty;es.
 	 */
 	private static function register_styles() {
-		$suffix = defined( 'STYLE_DEBUG' ) && STYLE_DEBUG ? '' : '.min';
-
 		$register_styles = [
 			'treweler-mapbox-lib'                  => [
-				//'src'     => self::get_asset_url( 'assets/css/treweler-mapbox' . $suffix . '.css' ),
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/v3.0.0-beta.5/mapbox-gl.css',
+				'src'     => self::get_asset_url( 'libs/assets/mapbox-gl.css' ),
 				'deps'    => [],
-				'version' => TWER_VERSION,
+				'version' => '3.17.0',
 				'has_rtl' => false,
 			],
 			'treweler-mapbox-lib-geocoder'         => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css',
+				'src'     => self::get_asset_url( 'libs/assets/mapbox-gl-geocoder.css' ),
 				'deps'    => [],
 				'version' => TWER_VERSION,
 				'has_rtl' => false,
 			],
 			'treweler-mapbox-lib-draw'             => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-draw/v1.4.2/mapbox-gl-draw.css',
+				'src'     => self::get_asset_url( 'libs/assets/mapbox-gl-draw.css' ),
 				'deps'    => [],
 				'version' => TWER_VERSION,
 				'has_rtl' => false,
 			],
 			'treweler-style'                       => [
-				'src'     => self::get_asset_url( 'assets/css/treweler-style' . $suffix . '.css' ),
+				'src'     => self::get_asset_url( 'assets/css/treweler-style.css' ),
 				'deps'    => [],
 				'version' => TWER_VERSION,
 				'has_rtl' => false,
 			],
 			'treweler-mapbox-lib-directions-style' => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v' . TWER_MAPBOX_LIB_DIRECTIONS_VERSION . '/mapbox-gl-directions.css',
+				'src'     => self::get_asset_url( 'libs/assets/mapbox-gl-directions.css' ),
 				'deps'    => [],
 				'version' => TWER_VERSION,
 				'has_rtl' => false,
 			],
 			'treweler-directions-style'            => [
-				'src'     => self::get_asset_url( 'assets/css/treweler-directions' . $suffix . '.css' ),
+				'src'     => self::get_asset_url( 'assets/css/treweler-directions.css' ),
 				'deps'    => [],
 				'version' => TWER_VERSION,
 				'has_rtl' => false,
 			],
 			'treweler-shortcode'                   => [
-				'src'     => self::get_asset_url( 'assets/css/treweler-shortcode' . $suffix . '.css' ),
+				'src'     => self::get_asset_url( 'assets/styles/front/treweler-shortcode.css' ),
 				'deps'    => [],
 				'version' => TWER_VERSION,
 				'has_rtl' => false,
@@ -230,9 +267,15 @@ class TWER_Frontend_Scripts {
 				'has_rtl' => false,
 			],
       'treweler-fancybox-style' => [
-        'src'     => 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.css',
+        'src'     => self::get_asset_url( 'libs/assets/fancybox.css' ),
         'deps'    => [],
-        'version' => TWER_VERSION,
+        'version' => '4.0.31',
+        'has_rtl' => false,
+      ],
+      'treweler-select2-style' => [
+        'src'     => self::get_asset_url( 'libs/assets/select2.min.css' ),
+        'deps'    => [],
+        'version' => '4.1.0',
         'has_rtl' => false,
       ]
 		];
@@ -284,62 +327,51 @@ class TWER_Frontend_Scripts {
 	 * Register all TWER scripts.
 	 */
 	private static function register_scripts() {
-		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-
 		$register_scripts = [
 			'treweler-mapbox-lib'                            => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/v3.0.0-beta.5/mapbox-gl.js',
-				'deps'    => [ 'jquery', 'lodash', ],
-				'version' => TWER_VERSION,
+        'src'     => self::get_asset_url( 'libs/assets/mapbox-gl.js' ),
+				'deps'    => null,
+				'version' => '3.17.0',
 			],
 			'treweler-mapbox-lib-geocoder'                   => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js',
-				'deps'    => [ 'jquery', 'lodash', ],
+        'src'     => self::get_asset_url( 'libs/assets/mapbox-gl-geocoder.min.js' ),
+				'deps'    => null,
 				'version' => TWER_VERSION,
 			],
 			'treweler-mapbox-lib-draw'                       => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-draw/v1.4.2/mapbox-gl-draw.js',
-				'deps'    => [ 'jquery', 'lodash', ],
-				'version' => TWER_VERSION,
-			],
-			'treweler-mapbox-lib-language'                   => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-language/v1.0.0/mapbox-gl-language.js',
-				'deps'    => [ 'jquery', 'lodash', ],
-				'version' => TWER_VERSION,
-			],
-			'treweler-libs'                                  => [
-				'src'     => self::get_asset_url( 'assets/js/treweler-libs' . $suffix . '.js' ),
-				'deps'    => [ 'jquery', 'lodash', ],
-				'version' => TWER_VERSION,
-			],
-			'treweler-shapes'                                => [
-				'src'     => self::get_asset_url( 'assets/js/treweler-shapes' . $suffix . '.js' ),
-				'deps'    => [ 'jquery', 'lodash', ],
-				'version' => TWER_VERSION,
-			],
-			'treweler-boundaries'                            => [
-				'src'     => self::get_asset_url( 'assets/js/treweler-boundaries' . $suffix . '.js' ),
-				'deps'    => [ 'jquery', 'lodash', ],
+        'src'     => self::get_asset_url( 'libs/assets/mapbox-gl-draw.js' ),
+				'deps'    => null,
 				'version' => TWER_VERSION,
 			],
 			'treweler-routes'                                => [
-				'src'     => self::get_asset_url( 'assets/js/treweler-routes' . $suffix . '.js' ),
-				'deps'    => [ 'jquery', 'lodash', ],
+				'src'     => self::get_asset_url( 'assets/scripts/front/treweler-routes.js' ),
+				'deps'    => [ 'treweler', 'treweler-core', 'jquery', 'lodash', ],
 				'version' => TWER_VERSION,
 			],
+      /*'treweler-data-loader'                                       => [
+        'src'     => self::get_asset_url( 'assets/scripts/front/treweler-data-loader.js' ),
+        'deps'    => null,
+        'version' => TWER_VERSION,
+        'in_footer' => false
+      ],*/
 			'treweler'                                       => [
-				'src'     => self::get_asset_url( 'assets/js/treweler' . $suffix . '.js' ),
+				'src'     => self::get_asset_url( 'assets/scripts/front/treweler.js' ),
 				'deps'    => [ 'jquery', 'lodash', 'wp-i18n' ],
 				'version' => TWER_VERSION,
 			],
-			'treweler-store-locator-script'                  => [
-				'src'     => self::get_asset_url( 'assets/js/treweler-store-locator' . $suffix . '.js' ),
-				'deps'    => [ 'treweler', 'jquery', 'lodash', 'wp-i18n', 'jquery-ui-slider', 'jquery-touch-punch' ],
-				'version' => TWER_VERSION,
-			],
+      'treweler-core'                                       => [
+        'src'     => self::get_asset_url( 'assets/scripts/front/treweler-core.js' ),
+        'deps'    => ['treweler', 'jquery-touch-punch', 'jquery-ui-sortable'],
+        'version' => TWER_VERSION,
+      ],
+      'treweler-permalinks'                                       => [
+        'src'     => self::get_asset_url( 'assets/scripts/front/treweler-permalinks.js' ),
+        'deps'    => ['treweler', 'treweler-core'],
+        'version' => TWER_VERSION,
+      ],
 			'treweler-mapbox-lib-directions-script'          => [
-				'src'     => 'https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v' . TWER_MAPBOX_LIB_DIRECTIONS_VERSION . '/mapbox-gl-directions.js',
-				'deps'    => [],
+        'src'     => self::get_asset_url( 'libs/assets/mapbox-gl-directions.js' ),
+				'deps'    => null,
 				'version' => TWER_VERSION,
 			],
 			'treweler-mapbox-lib-directions-script-improved' => [
@@ -348,24 +380,45 @@ class TWER_Frontend_Scripts {
 				'version' => TWER_VERSION,
 			],
 			'treweler-directions-script'                     => [
-				'src'     => self::get_asset_url( 'assets/js/treweler-directions' . $suffix . '.js' ),
+				'src'     => self::get_asset_url( 'assets/scripts/front/treweler-directions.js' ),
 				'deps'    => [ 'treweler', 'treweler-store-locator-script', 'jquery', 'lodash', 'wp-i18n' ],
 				'version' => TWER_VERSION,
 			],
 			'treweler-user-location-script'                  => [
-				'src'     => self::get_asset_url( 'assets/js/treweler-user-location' . $suffix . '.js' ),
+				'src'     => self::get_asset_url( 'assets/scripts/front/treweler-user-location.js' ),
 				'deps'    => [ 'treweler', 'jquery', 'lodash', 'wp-i18n' ],
 				'version' => TWER_VERSION,
 			],
       'treweler-fancybox-script'                  => [
-        'src'     => 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js',
+        'src'     => self::get_asset_url( 'libs/assets/fancybox.umd.js' ),
         'deps'    => [ 'jquery', 'lodash', 'wp-i18n' ],
         'version' => TWER_VERSION,
-      ]
+      ],
+      'treweler-select2-script' => [
+        'src'     => self::get_asset_url( 'libs/assets/select2.min.js' ),
+        'deps'    => [ 'jquery' ],
+        'version' => '4.1.0',
+      ],
+      'treweler-validation-script' => [
+        'src'     => self::get_asset_url( 'libs/assets/jquery.validate.min.js' ),
+        'deps'    => [ 'jquery' ],
+        'version' => '4.1.0',
+      ],
+      'treweler-forms-script'                  => [
+        'src'     => self::get_asset_url( 'assets/scripts/front/treweler-forms.js' ),
+        'deps'    => ['treweler-validation-script', 'treweler-select2-script', 'treweler-core'],
+        'version' => TWER_VERSION,
+      ],
+      'treweler-histogram-script' => [
+        'src'     => self::get_asset_url( 'libs/assets/histogram.slider.js' ),
+        'deps'    => [ 'jquery' ],
+        'version' => '1.0.0',
+      ],
 		];
 
 		foreach ( $register_scripts as $name => $props ) {
-			self::register_script( $name, $props['src'], $props['deps'], $props['version'] );
+      $in_footer = isset($props['in_footer']) ? $props['in_footer']: true;
+			self::register_script( $name, $props['src'], $props['deps'], $props['version'], $in_footer );
 		}
 	}
 
@@ -467,12 +520,12 @@ class TWER_Frontend_Scripts {
 		global $wp;
 
 		switch ( $handle ) {
-			case 'treweler':
+ 			case 'treweler':
 				$params = array(
 					'ajax_url'        => TWER()->ajax_url(),
-					'data'            => TWER()->plugin_url() . '/assets/data/',
+					'data'            => TWER()->plugin_url() . '/pro/data/',
 					'i18n_categories' => [
-						'all'          => esc_html__( 'All categories', 'treweler' ),
+						'all'          => esc_html__( 'All Categories', 'treweler' ),
 						'selected'     => esc_html__( 'Categories selected', 'treweler' ),
 						'one_selected' => esc_html__( 'Category selected', 'treweler' ),
 						'no_selected'  => esc_html__( 'No category selected', 'treweler' ),

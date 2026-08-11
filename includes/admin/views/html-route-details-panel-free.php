@@ -39,10 +39,10 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
                     <div class="col-md-3 col-lg-3 col-xl-2 pr-md-0" style="padding-left: 15px;">
                         <nav class="twer-tabs">
                             <div class="nav nav-tabs" id="twer-nav-tab" role="tablist">
-                                <a class="nav-item nav-link active" id="twer-nav-route-style-tab" data-toggle="tab"
+                                <a class="nav-item nav-link active" id="twer-nav-route-style-tab" data-bs-toggle="tab"
                                    href="#twer-nav-route-style" role="tab" aria-controls="twer-nav-route-style"
                                    aria-selected="true"><?php echo esc_html__( 'Styles', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-route-gpx-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-route-gpx-tab" data-bs-toggle="tab"
                                    href="#twer-nav-route-gpx" role="tab" aria-controls="twer-nav-route-gpx"
                                    aria-selected="true"><?php echo esc_html__( 'Import GPX', 'treweler' ); ?></a>
                             </div>
@@ -59,7 +59,7 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
                                         <tbody>
                                         <tr class="twer-tr-route-styles">
                                             <th class="th-treweler-popup-heading">
-                                                <label for="treweler-popup-heading"><?php echo esc_html__( "Route line color",
+                                                <label for="treweler-popup-heading"><?php echo esc_html__( "Route Line Color",
 														'treweler' ); ?></label>
                                             </th>
                                             <td>
@@ -104,7 +104,7 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
                                         <tr class="twer-tr-route-styles">
                                             <th class="th-treweler-popup-heading">
                                                 <label for="treweler-popup-heading">
-													<?php echo esc_html__( "Route line opacity", 'treweler' ); ?>
+													<?php echo esc_html__( "Route Line Opacity", 'treweler' ); ?>
                                                 </label>
                                             </th>
                                             <td>
@@ -125,7 +125,7 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
                                         <tr class="twer-tr-route-styles">
                                             <th class="th-treweler-popup-heading">
                                                 <label for="treweler-popup-heading">
-													<?php echo esc_html__( "Dash and gap", 'treweler' ); ?>
+													<?php echo esc_html__( "Dash & Gap", 'treweler' ); ?>
                                                 </label>
                                             </th>
                                             <td>
@@ -154,7 +154,7 @@ $defaultColors = "#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F7
 
 
                             <!-- GPX -->
-                            <div class="tab-pane fade" style="position: relative;" id="twer-nav-route-gpx" role="tabpanel" aria-labelledby="twer-nav-popup-tab"><?php twerGoToProNotice(); ?></div>
+                            <div class="tab-pane fade" id="twer-nav-route-gpx" role="tabpanel" aria-labelledby="twer-nav-popup-tab"><?php twerGoToProNotice(); ?></div>
                             <!-- End of GPX -->
 
                         </div>

@@ -14,6 +14,8 @@ $post_id = isset( $post->ID ) ? $post->ID : '';
 
 $setMap = get_post_meta( $post_id, '_treweler_marker_map_id', true );
 
+//var_dump(get_post_meta( $post_id ));
+
 
 $maps_posts = get_posts( [
   'post_type'      => 'map',
@@ -36,10 +38,10 @@ if ( ! empty( $maps_posts ) ) {
 
 	  $mapLightPreset = get_post_meta($postId, '_treweler_map_light_preset', true);
 	  $mapLightPreset = !empty($mapLightPreset) ? $mapLightPreset : 'day';
-
+    $map_title = !empty($post_title) ? $post_title : __('Untitled Map', 'treweler');
 
     $maps[ $postId ] = [
-      'title' => $post_title,
+      'title' => $map_title,
       'style' => $map_style,
       'projection' => $mapProjection,
       'light_preset' => $map_style === twerGetDefaultMapStyle() ? $mapLightPreset : ''
@@ -96,7 +98,7 @@ $markerIconSize = isset( $cust["_treweler_marker_icon_size"] ) ? $cust["_trewele
     <p>
         <input type="hidden" name="_treweler_marker_map_id" value="">
         <select name="_treweler_marker_map_id[]" id="map_id" class="large-select js-twer-select-2" multiple="multiple">
-            <option value=""><?php echo esc_html__( 'No maps selected', 'treweler' ); ?></option>
+            <option value=""><?php echo esc_html__( 'No Maps Selected', 'treweler' ); ?></option>
           <?php
           if ( ! empty( $maps ) ) {
             foreach ( $maps as $map_id => $map_data ) {

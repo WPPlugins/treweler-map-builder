@@ -15,7 +15,7 @@ function getGeolocationSettings() {
 
   $map_user_location_marker_templates = [
     [
-      'label'    => esc_html__( 'Select a Template', 'treweler' ),
+      'label'    => esc_html__( 'Select Template', 'treweler' ),
       'selected' => in_array( 'none',
         isset( $meta_data->map_user_location_marker_template ) ? (array) $meta_data->map_user_location_marker_template : [ 'none' ] ),
       'value'    => 'none'

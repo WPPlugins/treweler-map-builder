@@ -53,6 +53,26 @@ function getCategoriesSettings() {
       ]
     ],
     [
+      'type'  => 'select',
+      'name'  => $prefix . 'category_selection_method',
+      'label' => esc_html__( 'Selection Method', 'treweler' ),
+      'id'    => 'twer-category-selection-method',
+      'value' => [
+        [
+          'value'    => 'inverted',
+          'label'    => esc_html__( 'Inverted', 'treweler' ),
+          'selected' => in_array( 'inverted',
+            isset( $meta_data->category_selection_method ) ? (array) $meta_data->category_selection_method : [ 'inverted' ] )
+        ],
+        [
+          'value'    => 'standard',
+          'label'    => esc_html__( 'Standard', 'treweler' ),
+          'selected' => in_array( 'standard',
+            isset( $meta_data->category_selection_method ) ? (array) $meta_data->category_selection_method : [] )
+        ]
+      ]
+    ],
+    [
       'type'  => 'checkbox',
       'name'  => $prefix . 'show_uncategorized',
       'label' => esc_html__( 'Show Uncategorized', 'treweler' ),
@@ -62,19 +82,6 @@ function getCategoriesSettings() {
           'checked' => in_array( 'show_uncategorized',
             isset( $meta_data->show_uncategorized ) ? (array) $meta_data->show_uncategorized : [ 'show_uncategorized' ] ),
           'value'   => 'show_uncategorized'
-        ]
-      ]
-    ],
-    [
-      'type'  => 'checkbox',
-      'name'  => $prefix . 'fitbounds',
-      'label' => esc_html__( 'Fit Bounds', 'treweler' ),
-      'value' => [
-        [
-          'label'   => '',
-          'checked' => in_array( 'fitbounds',
-            isset( $meta_data->fitbounds ) ? (array) $meta_data->fitbounds : [ 'fitbounds' ] ),
-          'value'   => 'fitbounds'
         ]
       ]
     ],

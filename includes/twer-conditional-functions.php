@@ -1,7 +1,8 @@
 <?php
 /**
  * Treweler Conditional Functions
- * Functions for determining the current query/page.
+ *
+ * Various logical functions for determining the current query/page etc.
  *
  * @package     Treweler\Functions
  * @version     1.13
@@ -11,14 +12,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Check if the current theme has Treweler support or is a FSE theme.
- *
- * @return bool
- * @since x.x.x
- */
-function twer_current_theme_supports_treweler_or_fse() {
-	return (bool) current_theme_supports( 'treweler' ) || twer_current_theme_is_fse_theme();
+if ( ! function_exists( 'twer_is_image_url' ) ) {
+	/**
+	 * Checks if a given URL points to an image file based on its extension.
+	 *
+	 * @param string $url The URL to check.
+	 *
+	 * @return bool True if the URL ends with an image file extension, false otherwise.
+	 */
+	function twer_is_image_url( string $url ): bool {
+		$parsed_url = parse_url( $url, PHP_URL_PATH );
+
+		return (bool) preg_match( '/\.(jpeg|jpg|gif|png|bmp|webp|svg|heif|heic|tiff|tif)$/i', $parsed_url );
+	}
 }
 
 /**
@@ -32,24 +38,6 @@ function twer_site_is_https() {
 }
 
 
-/**
- * Check if the current theme is a block theme.
- *
- * @return bool
- * @since x.x.x
- */
-function twer_current_theme_is_fse_theme() {
-	if ( function_exists( 'wp_is_block_theme' ) ) {
-		return (bool) wp_is_block_theme();
-	}
-	if ( function_exists( 'gutenberg_is_fse_theme' ) ) {
-		return (bool) gutenberg_is_fse_theme();
-	}
-
-	return false;
-}
-
-
 function twerStoreLocatorIsEnable( $mapId = null ) {
 	if ( empty( $mapId ) ) {
 		$mapId = twer_get_map_id();
@@ -60,12 +48,10 @@ function twerStoreLocatorIsEnable( $mapId = null ) {
 }
 
 
-function twerStoreLocatorIsExtended( $mapId = null ) {
-	if ( empty( $mapId ) ) {
-		$mapId = twer_get_map_id();
-	}
+function twerStoreLocatorIsExtended( $map_id = 0 ) {
+  $map_id = $map_id ?: twer_get_map_id();
 
-	return twerStoreLocatorIsEnable( $mapId ) && 'extended' === twerGetStoreLocatorType( $mapId );
+	return twerStoreLocatorIsEnable( $map_id ) && 'extended' === twerGetStoreLocatorType( $map_id );
 }
 
 
@@ -73,16 +59,49 @@ function twerCustomFieldsIsExist(): bool {
 	return ! empty( twerGetAllPublishedCustomFields() );
 }
 
-function twerStoreLocatorFiltersIsAvailable( $mapId = null ) {
-	if ( empty( $mapId ) ) {
-		$mapId = twer_get_map_id();
-	}
+if ( ! function_exists( 'twer_is_store_locator_has_filters' ) ) {
+  /**
+   * Determine if the store locator map has filters or if filter options are enabled.
+   *
+   * This function checks if a map identified by $mapId has associated store locator filters
+   * or if the filter options are enabled. If $mapId is not provided or is empty, the function
+   * will use the default map ID from twer_get_map_id().
+   *
+   * @param int $mapId The ID of the map to check. Defaults to 0.
+   * @return bool True if filters are available or enabled, false otherwise.
+   */
+  function twer_is_store_locator_has_filters( int $map_id = 0 ): bool {
+    $map_id = $map_id ?: twer_get_map_id();
 
-	$storeLocatorFilters = get_post_meta( $mapId, '_treweler_store_locator_filters', true );
+    $storeLocatorFilters = get_post_meta( $map_id, '_treweler_store_locator_filters', true );
 
-	return 'no' !== $storeLocatorFilters && twerStoreLocatorIsExtended( $mapId ) && twerGetStoreLocatorFiltersForMap( $mapId );
+    return 'no' !== $storeLocatorFilters && twerStoreLocatorIsExtended( $map_id ) && twer_get_store_locator_map_filters_ids( $map_id );
+  }
 }
 
+function twer_is_store_locator_search_and_geolocation_show( $map_id = 0 ) {
+  $map_id = $map_id ?: twer_get_map_id();
+  $meta_data = twer_get_data($map_id);
+  $store_locator_search_and_geolocation = false;
+  if(isset( $meta_data->store_locator_search_and_geolocation['show'])) {
+    $store_locator_search_and_geolocation = isset( $meta_data->store_locator_search_and_geolocation['show'] ) ? (bool) $meta_data->store_locator_search_and_geolocation['show'] : true;
+  } else {
+    $store_locator_search_and_geolocation = isset( $meta_data->store_locator_search_and_geolocation ) ? (bool) $meta_data->store_locator_search_and_geolocation : true;
+  }
+
+  return $store_locator_search_and_geolocation;
+}
+
+function twer_is_store_locator_radius($map_id = 0){
+  $map_id = $map_id ?: twer_get_map_id();
+  $meta_data = twer_get_data($map_id);
+  $store_locator_radius = false;
+  if ( isset( $meta_data->store_locator_radius['show'] ) ) {
+    $store_locator_radius = in_array( 'show', (array) $meta_data->store_locator_radius['show'] ) ? true : false;
+  }
+
+  return $store_locator_radius;
+}
 
 function twerIsCustomFieldTextShowAsTitle( int $fieldId ): string {
 	$result = 'no';
@@ -221,4 +240,23 @@ if ( ! function_exists( 'twerIsMaybeRegex' ) ) {
 		// If it doesn't produce any warnings, it's potentially a valid regex
 		return @preg_match( $string, '' ) !== false;
 	}
+}
+
+
+function twer_is_enable_copy_marker_link_id( int $map_id = 0 ): bool {
+  if ( empty( $map_id ) ) {
+    $map_id = twer_get_map_id();
+  }
+
+  $map_permalink = get_post_meta( $map_id, '_treweler_map_permalink', true );
+  $marker_id = $map_permalink['marker_id'] ?? false;
+  $enable_copy_marker_id = twerGetNormalMetaCheckboxValue( $marker_id ) ?? 'no';
+
+  return 'yes' === $enable_copy_marker_id;
+}
+
+function twer_is_membership_addon_active() : bool {
+  $plugin = 'treweler-membership-addon/treweler-membership-addon.php';
+
+  return in_array( $plugin, (array) get_option( 'active_plugins', array() ), true );
 }

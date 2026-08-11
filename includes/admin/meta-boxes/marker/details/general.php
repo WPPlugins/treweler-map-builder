@@ -130,6 +130,26 @@ function getMarkerGeneralSettings() {
 
       ]
     ],
+
+
+    [
+      'type'  => 'group',
+      'name'  => $prefix . 'marker',
+      'label' => esc_html__( 'Offset Disable Breakpoint', 'treweler' ),
+      'value' => [
+        [
+          'type'        => 'text',
+          'postfix'     => 'px',
+          'size'        => 'small',
+          'name'        => 'offset_breakpoint',
+          'group_class'        => 'col-fixed col-fixed--130',
+          'value'       => isset( $meta_data->marker['offset_breakpoint'] ) ? $meta_data->marker['offset_breakpoint'] : '',
+          'placeholder' => '0'
+        ]
+      ]
+    ],
+
+
     [
       'type'  => 'checkbox',
       'name'  => $prefix . 'marker_open_link_by_click',

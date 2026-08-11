@@ -702,7 +702,7 @@ $fields_tour = [
     'type'  => 'text-v2',
     'name'  => $prefix . 'tour_numbered_markers_start_from',
     'label' => esc_html__( 'Start Number', 'treweler' ),
-    'width' => '109px',
+    'width' => '130px',
     'value' => [
       'placeholder' => '1',
       'current'     => isset( $meta_data->tour_numbered_markers_start_from ) ? $meta_data->tour_numbered_markers_start_from : '',
@@ -1120,7 +1120,7 @@ $fields_boundaries = [
           ],
           [
             'value'    => 'popup_value',
-            'label'    => esc_html__( 'Popup with value', 'treweler' ),
+            'label'    => esc_html__( 'Popup With Value', 'treweler' ),
             'selected' => in_array( 'popup_value',
               isset( $meta_data->boundaries_onhover['type'] ) ? (array) $meta_data->boundaries_onhover['type'] : [] )
           ]
@@ -1200,57 +1200,63 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                     <div class="col-md-3 col-lg-3 col-xl-2 pr-md-0">
                         <nav class="twer-tabs">
                             <div class="nav nav-tabs" id="twer-nav-tab" role="tablist">
-                                <a class="nav-item nav-link active" id="twer-nav-general-tab" data-toggle="tab"
+                                <a class="nav-item nav-link active" id="twer-nav-general-tab" data-bs-toggle="tab"
                                    href="#twer-nav-general" role="tab" aria-controls="twer-nav-general"
                                    aria-selected="true"><?php echo esc_html__( 'General', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-categories-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-categories-tab" data-bs-toggle="tab"
                                    href="#twer-nav-categories" role="tab" aria-controls="twer-nav-categories"
                                    aria-selected="true"><?php echo esc_html__( 'Categories', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link" id="twer-nav-controls-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-controls-tab" data-bs-toggle="tab"
                                    href="#twer-nav-controls" role="tab" aria-controls="twer-nav-controls"
                                    aria-selected="true"><?php echo esc_html__( 'Controls', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link <?php echo 'yes' === $hasCustomStyle ? 'd-none' : ''; ?>" id="twer-nav-layers-tab" data-toggle="tab"
+                                <a class="nav-item nav-link <?php echo 'yes' === $hasCustomStyle ? 'd-none' : ''; ?>" id="twer-nav-layers-tab" data-bs-toggle="tab"
                                    href="#twer-nav-layers" role="tab" aria-controls="twer-nav-layers"
                                    aria-selected="true"><?php echo esc_html__( 'Layers', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-geolocation-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-geolocation-tab" data-bs-toggle="tab"
                                    href="#twer-nav-geolocation" role="tab" aria-controls="twer-nav-geolocation"
                                    aria-selected="true"><?php echo esc_html__( 'Geolocation', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link" id="twer-nav-attribution-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-attribution-tab" data-bs-toggle="tab"
                                    href="#twer-nav-attribution" role="tab" aria-controls="twer-nav-attribution"
                                    aria-selected="false"><?php echo esc_html__( 'Attribution', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-clusters-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-clusters-tab" data-bs-toggle="tab"
                                    href="#twer-nav-clusters" role="tab" aria-controls="twer-nav-clusters"
                                    aria-selected="false"><?php echo esc_html__( 'Clustering', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link" id="twer-nav-lang-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-lang-tab" data-bs-toggle="tab"
                                    href="#twer-nav-lang" role="tab" aria-controls="twer-nav-lang"
                                    aria-selected="false"><?php echo esc_html__( 'Languages', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-widgets-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-widgets-tab" data-bs-toggle="tab"
                                    href="#twer-nav-widgets" role="tab" aria-controls="twer-nav-widgets"
                                    aria-selected="false"><?php echo esc_html__( 'Information Widgets',
                                     'treweler' ); ?></a>
-                                <a class="nav-item nav-link" id="twer-nav-camera-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-camera-tab" data-bs-toggle="tab"
                                    href="#twer-nav-camera" role="tab" aria-controls="twer-nav-camera"
                                    aria-selected="false"><?php echo esc_html__( 'Pitch & Bearing',
                                     'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-restrict-panning-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-restrict-panning-tab" data-bs-toggle="tab"
                                    href="#twer-nav-restrict-panning" role="tab" aria-controls="twer-nav-restrict-panning"
                                    aria-selected="false"><?php echo esc_html__( 'Restrict Panning', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link" id="twer-nav-preloader-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-preloader-tab" data-bs-toggle="tab"
                                    href="#twer-nav-preloader" role="tab" aria-controls="twer-nav-preloader"
                                    aria-selected="false"><?php echo esc_html__( 'Preloader',
                                     'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-tour-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-tour-tab" data-bs-toggle="tab"
                                    href="#twer-nav-tour" role="tab" aria-controls="twer-nav-tour"
                                    aria-selected="false"><?php echo esc_html__( 'Tour',
                                     'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-store-locator-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-store-locator-tab" data-bs-toggle="tab"
                                    href="#twer-nav-store-locator" role="tab" aria-controls="twer-nav-store-locator"
                                    aria-selected="false"><?php echo esc_html__( 'Store Locator', 'treweler' ); ?></a>
-                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-boundaries-tab" data-toggle="tab"
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-boundaries-tab" data-bs-toggle="tab"
                                    href="#twer-nav-boundaries" role="tab" aria-controls="twer-nav-boundaries"
                                    aria-selected="false"><?php echo esc_html__( 'Boundaries', 'treweler' ); ?></a>
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-permalinks-tab" data-bs-toggle="tab"
+                                   href="#twer-nav-permalinks" role="tab" aria-controls="twer-nav-permalinks"
+                                   aria-selected="false"><?php echo esc_html__( 'Permalinks', 'treweler' ); ?></a>
+                                <a class="nav-item nav-link twer-is-pro-field" id="twer-nav-performance-tab" data-bs-toggle="tab"
+                                   href="#twer-nav-performance" role="tab" aria-controls="twer-nav-performance"
+                                   aria-selected="false"><?php echo esc_html__( 'Performance', 'treweler' ); ?></a>
                                 <?php if(twerIsHasDirectionsFeature()) { ?>
-                                <a class="nav-item nav-link" id="twer-nav-directions-tab" data-toggle="tab"
+                                <a class="nav-item nav-link" id="twer-nav-directions-tab" data-bs-toggle="tab"
                                    href="#twer-nav-directions" role="tab" aria-controls="twer-nav-directions"
                                    aria-selected="false"><?php echo esc_html__( 'Directions', 'treweler' ); ?></a>
                                 <?php } ?>
@@ -1323,84 +1329,97 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                             </td>
                                         </tr>
 
-                                        <?php
-                                        $map_location_marker_templates = [
-                                          [
-                                            'label'    => esc_html__( 'Select a Template', 'treweler' ),
-                                            'selected' => in_array( 'none',
-                                              isset( $meta_data->map_location_marker['template'] ) ? (array) $meta_data->map_location_marker['template'] : [ 'none' ] ),
-                                            'value'    => 'none'
-                                          ],
-                                        ];
+                                        <tr class="twer-default-row twer-is-pro-field" data-twer-free-pro-setting="map-auto-zoom-markers">
+                                            <th>
+                                                <label for="auto-zoom">
+                                                  <?php echo esc_html__( 'Auto Zoom to Markers', 'treweler' ); ?>
+                                                </label>
+                                            </th>
+                                            <td>
+                                                <div class="twer-form-group twer-form-group--checkbox">
+                                                    <label for="auto-zoom" class="twer-switcher">
+                                                        <input id="auto-zoom" type="checkbox" disabled>
+                                                        <div class="twer-switcher__slider"></div>
+                                                    </label>
+                                                </div>
+                                            </td>
+                                        </tr>
 
-                                        $cpt_templates = get_posts( [
-                                          'post_status'    => 'publish',
-                                          'post_type'      => 'twer-templates',
-                                          'numberposts'    => - 1,
-                                          'posts_per_page' => - 1,
-                                          'order'          => 'ASC',
-                                        ] );
-
-                                        if ( ! empty( $cpt_templates ) ) {
-                                          foreach ( $cpt_templates as $template ) {
-                                            $template_id = isset( $template->ID ) ? $template->ID : 0;
-                                            $template_label = isset( $template->post_title ) ? $template->post_title : esc_html__( 'Template', 'treweler' );
-                                            $template_selected = in_array( $template_id, isset( $meta_data->map_location_marker['template'] ) ? (array) $meta_data->map_location_marker['template'] : [] );
-
-                                            $map_location_marker_templates[] = [
-                                              'label'    => $template_label,
-                                              'selected' => $template_selected,
-                                              'value'    => $template_id
-                                            ];
-                                          }
-                                        }
-
-
-
-
-                                        ?>
-
-                                        <tr class="section-treweler-store-locator-marker ">
+                                        <tr class="section-treweler-store-locator-marker twer-default-row twer-is-pro-field" data-twer-free-pro-setting="map-center-marker">
                                             <th class="th-treweler-store-locator-marker">
-                                                <label for="treweler-store-locator-marker"><?php echo esc_html__( 'Show Location Marker', 'treweler' ); ?></label>
+                                                <label for="location-marker"><?php echo esc_html__( 'Show Center Marker', 'treweler' ); ?></label>
                                             </th>
                                             <td>
                                                 <div class="twer-group-elements">
                                                     <div class="row">
-                                                        <div class="col-fixed col-fixed--70 d-flex align-items-center">
-
-
-                                                          <?php
-
-
-
-                                                          $show_marker_checked = in_array( 'show',
-                                                            isset( $meta_data->map_location_marker['show'] ) ? (array) $meta_data->map_location_marker['show'] : [] );
-                                                          ?>
+                                                        <div class="col-fixed col-fixed--47 d-flex align-items-center">
                                                             <div class="twer-form-group twer-form-group--checkbox">
-                                                                <input type="hidden" name="<?php echo $prefix . 'map_location_marker[show]'; ?>"
-                                                                       value="">
                                                                 <label for="location-marker" class="twer-switcher">
-                                                                    <input id="location-marker" type="checkbox"
-                                                                           name="<?php echo $prefix . 'map_location_marker'; ?>[show][]"
-                                                                           value="show" <?php checked( $show_marker_checked ); ?>>
+                                                                    <input id="location-marker" type="checkbox" disabled>
                                                                     <div class="twer-switcher__slider"></div>
                                                                 </label>
                                                             </div>
-
-
                                                         </div>
-                                                        <div class="col-fixed">
+                                                        <div class="col-fixed col-fixed--430">
                                                             <div class="twer-form-group twer-form-group--select">
-                                                                <select name="_treweler_map_location_marker[template]" class="large-select" id="treweler-store-locator-marker-template">
-                                                                    <?php
-                                                                    foreach ($map_location_marker_templates as $localTemplate) { ?>
-                                                                        <option <?php echo $localTemplate['selected'] ? 'selected="selected"' : '';  ?> value="<?php echo $localTemplate['value']; ?>"><?php echo $localTemplate['label']; ?></option>
-                                                                    <?php } ?>
+                                                                <select class="large-select" disabled>
+                                                                    <option><?php echo esc_html__( 'Select Template', 'treweler' ); ?></option>
                                                                 </select>
                                                             </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
 
+                                        <tr class="section-treweler-store-locator-geolocator-marker twer-default-row twer-is-pro-field" data-twer-free-pro-setting="map-search-marker">
+                                            <th class="th-treweler-store-locator-geolocator-marker">
+                                                <label for="location-geolocation-marker"><?php echo esc_html__( 'Show Search Marker', 'treweler' ); ?></label>
+                                            </th>
+                                            <td>
+                                                <div class="twer-group-elements">
+                                                    <div class="row">
+                                                        <div class="col-fixed col-fixed--47 d-flex align-items-center">
+                                                            <div class="twer-form-group twer-form-group--checkbox">
+                                                                <label for="location-geolocation-marker" class="twer-switcher">
+                                                                    <input id="location-geolocation-marker" type="checkbox" disabled>
+                                                                    <div class="twer-switcher__slider"></div>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-fixed col-fixed--430">
+                                                            <div class="twer-form-group twer-form-group--select">
+                                                                <select class="large-select" disabled>
+                                                                    <option><?php echo esc_html__( 'Select Template', 'treweler' ); ?></option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
 
+                                        <tr class="section-treweler-store-locator-focused-marker twer-default-row twer-is-pro-field" data-twer-free-pro-setting="map-focused-marker">
+                                            <th class="th-treweler-store-locator-focused-marker">
+                                                <label for="location-focused-marker"><?php echo esc_html__( 'Show Focused Marker', 'treweler' ); ?></label>
+                                            </th>
+                                            <td>
+                                                <div class="twer-group-elements">
+                                                    <div class="row">
+                                                        <div class="col-fixed col-fixed--47 d-flex align-items-center">
+                                                            <div class="twer-form-group twer-form-group--checkbox">
+                                                                <label for="location-focused-marker" class="twer-switcher">
+                                                                    <input id="location-focused-marker" type="checkbox" disabled>
+                                                                    <div class="twer-switcher__slider"></div>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-fixed col-fixed--430">
+                                                            <div class="twer-form-group twer-form-group--select">
+                                                                <select class="large-select" disabled>
+                                                                    <option><?php echo esc_html__( 'Select Template', 'treweler' ); ?></option>
+                                                                </select>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1671,7 +1690,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                                 </label>
                                             </th>
                                             <td>
-                                                <div class="twer-form-group twer-form-group--select">
+                                                <div class="twer-form-group twer-form-group--select--250">
                                                     <select class="large-select"
                                                             name="_treweler_map_details_position"
                                                             id="descr_position">
@@ -1731,7 +1750,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                                                 class="button js-twer-attach-remove"><?php echo esc_html__( 'Remove',
                                                             'treweler' ); ?></button>
                                                         <button type="button"
-                                                                class="button js-twer-attach-add"><?php echo esc_html__( 'Change image',
+                                                                class="button js-twer-attach-add"><?php echo esc_html__( 'Change Image',
                                                             'treweler' ); ?></button>
                                                     </div>
                                                 </div>
@@ -1748,7 +1767,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                                 </label>
                                             </th>
                                             <td>
-                                                <div class="twer-form-group twer-form-group--text twer-form-group--small twer-form-group--append">
+                                                <div class="twer-form-group twer-form-group--text twer-form-group--small--250 twer-form-group--append">
                                                     <input type="text" id="treweler_mapbox_logo-size" name="_treweler_map_details_logo_size" class="large-text" value="<?php echo esc_attr( $logoSize ); ?>" placeholder="40">
                                                     <div class="twer-form-group-append">
                                                         <span class="twer-form-group-append__text">px</span>
@@ -1776,7 +1795,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                                 <div class="twer-group-elements">
                                                     <div class="row">
 
-                                                        <div class="col-fixed col-fixed--260">
+                                                        <div class="col-fixed col-fixed--500">
                                                             <label for="treweler-map-logo-url"><?php echo esc_html__( 'URL', 'treweler' ); ?></label>
                                                             <div class="twer-form-group twer-form-group--text ">
                                                                 <input type="url" id="treweler-map-logo-url" name="_treweler_map_logo_url" class="large-text" value="<?php echo esc_url( $logo_url ); ?>">
@@ -1785,7 +1804,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
 
                                                         </div>
 
-                                                        <div class="col-fixed">
+                                                        <div class="col-fixed--130">
                                                             <label for="treweler-map-logo-target"><?php echo esc_html__( 'Open in new tab', 'treweler' ); ?></label>
                                                             <input type="hidden" name="_treweler_map_logo_target" value="">
                                                             <label for="treweler-map-logo-target" class="twer-switcher">
@@ -1799,6 +1818,31 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                         </tr>
 
 
+                                        <tr>
+                                            <th>
+                                                <label for="show-map-antialiasing">
+                                                  <?php echo esc_html__( 'Antialiasing', 'treweler' ); ?>
+                                                </label>
+                                            </th>
+                                            <td>
+                                              <?php
+
+                                              $antialiasing_checked = in_array( 'map_antialiasing',
+                                                isset( $meta_data->map_antialiasing ) ? (array) $meta_data->map_antialiasing : [] );
+                                              ?>
+                                                <div class="twer-form-group twer-form-group--checkbox">
+                                                    <input type="hidden" name="<?php echo $prefix . 'map_antialiasing'; ?>"
+                                                           value="">
+                                                    <label for="show-map-antialiasing" class="twer-switcher">
+                                                        <input id="show-map-antialiasing" type="checkbox"
+                                                               name="<?php echo $prefix . 'map_antialiasing'; ?>[]"
+                                                               value="map_antialiasing" <?php checked( $antialiasing_checked ); ?>>
+                                                        <div class="twer-switcher__slider"></div>
+                                                    </label>
+                                                </div>
+                                            </td>
+                                        </tr>
+
 
                                         <tr class="twer-tr-toggle">
                                             <th class="th-treweler-popup-button">
@@ -1807,7 +1851,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                             <td>
                                                 <div class="twer-group-elements">
                                                     <div class="row">
-                                                        <div class="col-fixed col-fixed--260">
+                                                        <div class="col-fixed col-fixed--fw">
                                                             <div class="twer-form-group twer-form-group--text ">
                                                                 <input type="text" id="treweler-map-logo-url" name="_treweler_map_css_class" class="large-text" value="<?php echo esc_attr( $map_css_class ); ?>">
                                                             </div>
@@ -1899,7 +1943,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                                                  step="<?php echo esc_attr( $num_step ); ?>"
                                                                  min="<?php echo esc_attr( $num_min ); ?>"
                                                                  max="<?php echo esc_attr( $num_max ); ?>"
-                                                                 class="large-text" style="width: 90px">
+                                                                 class="large-text" style="width: 130px">
                                                       </div>
                                                   <?php } elseif ( 'multirange' === $field['type'] ) { ?>
                                                       <div class="multirange-wrapper">
@@ -2075,7 +2119,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                                                  step="<?php echo esc_attr( $num_step ); ?>"
                                                                  min="<?php echo esc_attr( $num_min ); ?>"
                                                                  max="<?php echo esc_attr( $num_max ); ?>"
-                                                                 class="large-text" style="width: 90px">
+                                                                 class="large-text" style="width: 130px">
                                                       </div>
                                                   <?php } elseif ( 'multirange' === $field['type'] ) { ?>
                                                       <div class="multirange-wrapper">
@@ -2269,7 +2313,7 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                                                                       class="button js-twer-attach-remove"><?php echo esc_html__( 'Remove',
                                                                   'treweler' ); ?></button>
                                                               <button type="button"
-                                                                      class="button js-twer-attach-add"><?php echo esc_html__( 'Change image',
+                                                                      class="button js-twer-attach-add"><?php echo esc_html__( 'Change Image',
                                                                   'treweler' ); ?></button>
                                                           </div>
                                                       </div>
@@ -2304,6 +2348,18 @@ $hasCustomStyle =  trim($customStyle) === '' ? 'no' : 'yes';
                               <?php twerGoToProNotice(); ?>
                             </div>
                             <!-- End of Boundaries -->
+
+                            <!-- Permalinks -->
+                            <div class="tab-pane fade" id="twer-nav-permalinks" role="tabpanel" aria-labelledby="twer-nav-permalinks-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <!-- End of Permalinks -->
+
+                            <!-- Performance -->
+                            <div class="tab-pane fade" id="twer-nav-performance" role="tabpanel" aria-labelledby="twer-nav-performance-tab">
+                              <?php twerGoToProNotice(); ?>
+                            </div>
+                            <!-- End of Performance -->
 
                             <?php if(twerIsHasDirectionsFeature()) {  ?>
                             <div class="tab-pane fade" id="twer-nav-directions" role="tabpanel" aria-labelledby="twer-nav-directions-tab">

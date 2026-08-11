@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
-        'pretty_version' => '1.0.0+no-version-set',
-        'version' => '1.0.0.0',
-        'reference' => NULL,
+        'pretty_version' => 'dev-master',
+        'version' => 'dev-master',
+        'reference' => '348f0ca31b754283dbf17bf654aeabf9e2e7f183',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,11 +11,20 @@
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => '1.0.0+no-version-set',
-            'version' => '1.0.0.0',
-            'reference' => NULL,
+            'pretty_version' => 'dev-master',
+            'version' => 'dev-master',
+            'reference' => '348f0ca31b754283dbf17bf654aeabf9e2e7f183',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'doiftrue/wp-kama-cron' => array(
+            'pretty_version' => 'v1.3',
+            'version' => '1.3.0.0',
+            'reference' => '7bc65183eb850c991c2b78b273c140886e3d40ef',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../doiftrue/wp-kama-cron',
             'aliases' => array(),
             'dev_requirement' => false,
         ),

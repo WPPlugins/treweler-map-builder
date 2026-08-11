@@ -15,7 +15,7 @@
 ?>
 <template id="js-twer-custom-field-link">
     <div class="twer-custom-field js-twer-custom-field">
-        <div class="twer-custom-field-link-universal">
+        <div class="twer-custom-field-link-universal js-twer-custom-link-universal">
             <div class="twer-custom-field-link-universal__name js-twer-custom-field-name"></div>
             <div class="twer-custom-field-link-universal__value js-twer-custom-field-value">
                 <a href="#" class="twer-custom-field-link js-twer-custom-field-link" title=""></a>

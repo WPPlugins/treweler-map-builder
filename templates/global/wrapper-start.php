@@ -19,4 +19,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-echo '<div class="twer-map-wrap">';
+echo '<div class="twer-map-wrap row">';

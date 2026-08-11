@@ -267,7 +267,7 @@ function smarty_function_html_radios_extended_output(
 
   $_output .= '<div class="form-check form-check--radios">';
 
-    $_output .= '<input '.implode(' ', $atts).' type="radio" name="' . $name . '" class="form-check-input" value="' . $value . '"';
+    $_output .= '<input '.implode(' ', $atts).' type="radio" name="' . $name . '" class="form-check-input-default" value="' . $value . '"';
     if ($labels && $label_ids) {
         $_output .= ' id="' . $_id . '"';
     }

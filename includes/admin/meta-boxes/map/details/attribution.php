@@ -6,11 +6,12 @@ function getAttributionSettings() {
   $prefix = '_treweler_';
   $meta_data = twer_get_data( $post_id );
 
+
   return [
     [
       'type'  => 'select',
       'name'  => $prefix . 'wordmark_position',
-      'label' => esc_html__( 'Wordmark position', 'treweler' ),
+      'label' => esc_html__( 'Wordmark Position', 'treweler' ),
       'id'    => 'twer-wordmark-position',
       'value' => [
         [
@@ -42,7 +43,7 @@ function getAttributionSettings() {
     [
       'type'  => 'select',
       'name'  => $prefix . 'attribution_position',
-      'label' => esc_html__( 'Attribution position', 'treweler' ),
+      'label' => esc_html__( 'Attribution Position', 'treweler' ),
       'id'    => 'twer-attribution-position',
       'value' => [
         [
@@ -71,18 +72,15 @@ function getAttributionSettings() {
         ],
       ]
     ],
-
-
     [
       'type'  => 'checkbox',
       'name'  => $prefix . 'compact_attribution',
       'id'    => 'twer-compact-attribution',
-      'label' => esc_html__( 'Compact attribution', 'treweler' ),
+      'label' => esc_html__( 'Force Compact Attribution', 'treweler' ),
       'value' => [
         [
           'label'   => '',
-          'checked' => in_array( 'compact_attribution',
-            isset( $meta_data->compact_attribution ) ? (array) $meta_data->compact_attribution : [ 'compact_attribution' ] ),
+          'checked' => in_array( 'compact_attribution', isset( $meta_data->compact_attribution ) ? (array) $meta_data->compact_attribution : [ 'compact_attribution' ] ),
           'value'   => 'compact_attribution'
         ]
       ]

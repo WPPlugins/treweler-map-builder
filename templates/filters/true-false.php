@@ -22,8 +22,8 @@
               <div class="col-auto d-flex justify-content-end">
                   <div class="custom-control custom-switch custom-switch-fixed">
                       <input type="hidden" class="js-twer-filter-true-false-hidden-checkbox" value="">
-                      <input type="checkbox" class="custom-control-input js-twer-filter-true-false-checkbox" value="no">
-                      <label class="custom-control-label js-twer-filter-switcher-label"></label>
+                      <input type="checkbox" class="custom-control-input custom-control-input--gray-light js-twer-filter-true-false-checkbox" value="no">
+                      <label class="custom-control-label custom-control-label--gray-light js-twer-filter-switcher-label"></label>
                   </div>
               </div>
           </div>

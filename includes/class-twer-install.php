@@ -59,8 +59,6 @@ class TWER_Install {
   }
 
 
-
-
   /**
    * Output Admin Notices
    */

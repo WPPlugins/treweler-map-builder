@@ -108,6 +108,7 @@ abstract class TWER_Meta_Boxes {
         $this->nestedFields = $sorted_fields;
       }
 
+
       $this->meta_box_settings = $this->set_meta_box_settings($context, $id);
       add_meta_box( $id, $title, [ $this, $callback ], $screen, $context, $priority, $callback_args );
     }
@@ -176,7 +177,7 @@ abstract class TWER_Meta_Boxes {
   }
 
   public function tabs_mapping( array $fields, $tab_name ) {
-    return array_map( function( $field ) use ( $tab_name ) {
+    return array_map( static function( $field ) use ( $tab_name ) {
       $field['tab'] = $tab_name;
 
       return $field;
@@ -186,30 +187,8 @@ abstract class TWER_Meta_Boxes {
   public function pre_init() {
     $this->unique_field_key = $this->get_unique_field_key();
 
-    $this->position_options = [
-      'left'         => esc_html__( 'Left', 'treweler' ),
-      'right'        => esc_html__( 'Right', 'treweler' ),
-      'top'          => esc_html__( 'Top', 'treweler' ),
-      'top_left'     => esc_html__( 'Top Left', 'treweler' ),
-      'top_right'    => esc_html__( 'Top Right', 'treweler' ),
-      'bottom'       => esc_html__( 'Bottom', 'treweler' ),
-      'bottom_left'  => esc_html__( 'Bottom Left', 'treweler' ),
-      'bottom_right' => esc_html__( 'Bottom Right', 'treweler' ),
-      'center'       => esc_html__( 'Center', 'treweler' ),
-    ];
-
-    $this->font_weight_options = [
-      '100' => esc_html__( 'Thin 100', 'treweler' ),
-      '200' => esc_html__( 'Extra Light 200', 'treweler' ),
-      '300' => esc_html__( 'Light 300', 'treweler' ),
-      '400' => esc_html__( 'Regular 400', 'treweler' ),
-      '500' => esc_html__( 'Medium 500', 'treweler' ),
-      '600' => esc_html__( 'Semi Bold 600', 'treweler' ),
-      '700' => esc_html__( 'Bold 700', 'treweler' ),
-      '800' => esc_html__( 'Extra Bold 800', 'treweler' ),
-      '900' => esc_html__( 'Black 900', 'treweler' ),
-    ];
-
+    $this->position_options = twer_get_positions();
+    $this->font_weight_options = twer_get_fonts_weight();
 
     $this->colorpicker_custom_colors = get_option( 'treweler_mapbox_colorpicker_custom_color' );
     $this->colorpicker_default_colors = '#F44336|#EC407A|#E046C6|#B94AEF|#8559FF|#317DFC|#426D7E|#027F71|#008A43|#238C28|#4B7715|#756B11|#C06018|#9B5A45|#505050|#00B0F6|#00C5AF|#00BC5B|#18AF1F|#5DA900|#A19100|#FF7814|#FF5D28|#FFFFFF|#000000|';
@@ -237,8 +216,18 @@ abstract class TWER_Meta_Boxes {
       $is_group = isset( $params['is_group'] ) ? $params['is_group'] : false;
       $group_name = isset( $params['group_name'] ) ? $params['group_name'] : '';
 
+      $is_repeater = isset( $params['is_repeater'] ) ? $params['is_repeater'] : false;
+      $repeater_name = isset( $params['repeater_name'] ) ? $params['repeater_name'] : '';
+
       // Build key => value for get meta params
-      $meta_name = $is_group ? [ $group_name => $field['name'] ] : [ $field['name'] => '' ];
+      if($is_group) {
+        $meta_name = [ $group_name => $field['name'] ];
+      } elseif ($is_repeater) {
+        $meta_name =  [ $repeater_name => $field['name'] ] ;
+      } else {
+        $meta_name = [ $field['name'] => '' ];
+      }
+
       $meta_key = array_keys( $meta_name )[0];
       $meta_value = reset( $meta_name );
 
@@ -253,14 +242,23 @@ abstract class TWER_Meta_Boxes {
         }
       }
 
+      if ( isset( $field['repeater_class'] ) ) {
+        if ( is_array( $field['repeater_class'] ) ) {
+          $field['repeater_class'] = implode( ' ', array_merge( [ 'form-group col' ], $field['repeater_class'] ) );
+        }
+      }
+
       switch ( $field['type'] ) {
         case 'button' :
           $field['class'] = $this->class_mapping( $field, [ 'btn', 'btn-primary', 'btn-sm' ] );
           break;
         case 'select' :
+
           if ( isset( $meta->$meta_key ) ) {
             if ( $is_group ) {
               $value = isset( $meta->$meta_key[ $meta_value ] ) ? $meta->$meta_key[ $meta_value ] : $field['selected'];
+            } elseif ($is_repeater) {
+              $value = isset( $meta->$meta_key[$params['index']][ $meta_value ] ) ? $meta->$meta_key[$params['index']][ $meta_value ] : $field['selected'];
             } else {
               $atts = isset($field['atts']) ? $field['atts'] : [];
               if(in_array('multiple', $atts, true)) {
@@ -285,11 +283,14 @@ abstract class TWER_Meta_Boxes {
         case 'textarea' :
         case 'range' :
         case 'colorpicker' :
+        case 'new-colorpicker' :
         case 'iconpicker' :
           if ( isset( $meta->$meta_key ) ) {
             if ( $is_group ) {
               $value = isset( $meta->$meta_key[ $meta_value ] ) ? $meta->$meta_key[ $meta_value ] : $field['value'];
-            } else {
+            } elseif ($is_repeater) {
+              $value = isset( $meta->$meta_key[$params['index']][ $meta_value ] ) ? $meta->$meta_key[$params['index']][ $meta_value ] : $field['value'];
+            }  else {
               $value = ! is_array( $meta->$meta_key ) ? $meta->$meta_key : $field['value'];
             }
           } else {
@@ -308,6 +309,8 @@ abstract class TWER_Meta_Boxes {
           if ( isset( $meta->$meta_key ) ) {
             if ( $is_group ) {
               $value = isset( $meta->$meta_key[ $meta_value ] ) ? $meta->$meta_key[ $meta_value ] : $field['value'];
+            } elseif ($is_repeater) {
+              $value = isset( $meta->$meta_key[$params['index']][ $meta_value ] ) ? $meta->$meta_key[$params['index']][ $meta_value ] : $field['value'];
             } else {
               $value = ! is_array( $meta->$meta_key ) ? $meta->$meta_key : $field['value'];
             }
@@ -315,20 +318,26 @@ abstract class TWER_Meta_Boxes {
             $value = $field['value'];
           }
 
-          $image = wp_get_attachment_image_src( $value, 'full' );
+          $image_url = wp_get_attachment_url( $value );
 
-          if ( $image ) {
-            $image = $image[0];
-          }
+          $image_extensions = array('jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'tiff', 'svg');
 
-          $field['image'] = $image;
+          $path_info = pathinfo($image_url);
+          $extension = isset($path_info['extension']) ? strtolower($path_info['extension']) : '';
+
+
+          $field['is_image'] = in_array($extension, $image_extensions);
+          $field['image'] = $image_url;
           $field['value'] = $value;
+          $field['value_url'] = $image_url;
           $field['class'] = $this->class_mapping( $field, [ 'form-control form-control-sm' ] );
           break;
         case 'gallery' :
           if ( isset( $meta->$meta_key ) ) {
             if ( $is_group ) {
               $value = isset( $meta->$meta_key[ $meta_value ] ) ? $meta->$meta_key[ $meta_value ] : $field['value'];
+            } elseif ($is_repeater) {
+              $value = isset( $meta->$meta_key[$params['index']][ $meta_value ] ) ? $meta->$meta_key[$params['index']][ $meta_value ] : $field['value'];
             } else {
               $value = ! is_array( $meta->$meta_key ) ? $meta->$meta_key : $field['value'];
             }
@@ -369,10 +378,11 @@ abstract class TWER_Meta_Boxes {
           }
           break;
         case 'radios' :
-
           if ( isset( $meta->$meta_key ) ) {
             if ( $is_group ) {
               $checked = isset( $meta->$meta_key[ $meta_value ] ) ? $meta->$meta_key[ $meta_value ] : $field['selected'];
+            } elseif ($is_repeater) {
+              $checked = isset( $meta->$meta_key[$params['index']][ $meta_value ] ) ? $meta->$meta_key[$params['index']][ $meta_value ] : $field['selected'];
             } else {
               $checked = $meta->$meta_key;
             }
@@ -387,6 +397,8 @@ abstract class TWER_Meta_Boxes {
           if ( isset( $meta->$meta_key ) ) {
             if ( $is_group ) {
               $checked = isset( $meta->$meta_key[ $meta_value ] ) ? $meta->$meta_key[ $meta_value ] : $field['checked'];
+            } elseif ($is_repeater) {
+              $checked = isset( $meta->$meta_key[$params['index']][ $meta_value ] ) ? $meta->$meta_key[$params['index']][ $meta_value ] : $field['checked'];
             } else {
               $checked = $meta->$meta_key;
             }
@@ -396,22 +408,89 @@ abstract class TWER_Meta_Boxes {
 
           $field['checked'] = is_array( $checked ) ? reset( $checked ) : $checked;
 
-          $field['class'] = $this->class_mapping( $field, [ 'twer-switcher' ] );
+          $field['class'] = $this->class_mapping( $field, [ 'js-twer-switcher twer-switcher' ] );
+
+          $current_class = isset($field['class_input']) ? $field['class_input'] : '';
+          $field['class_input'] = 'js-twer-checkbox-input twer-checkbox-input ' . $current_class;
+          break;
+        case 'repeater' :
+
+          $field = wp_parse_args( $field, [
+            'remove' => false,
+            'template' => [],
+            'group' => []
+          ]);
+
+          if(isset($meta->{$field['name']}) && $field['template']){
+            $value = $meta->{$field['name']};
+
+            if(!empty( reset($value) )) {
+              foreach ( $value as $index => $value_item ) {
+                $field['template']['label'] = $value_item['id'] ?? '';
+                $field['group'][ $index ] = $field['template'];
+              }
+            }
+          }
+
+
+
+          if($field['template']) {
+            $field['template']['collapse_id'] = wp_unique_id( 'repeater-repeater_counter-collapse-' );
+            $field['template']['fields'] = $this->prepare( $field['template']['fields'], [ 'is_repeater' => true, 'repeater_name' => $field['name'], 'repeater_row_id' => $field['row_id'], 'index' => 'repeater_counter' ] );
+          }
+
+          foreach ( $field['group'] as $index => $repeater_fields ) {
+            $field['group'][$index]['collapse_id'] = wp_unique_id('repeater-' . $index . '-collapse-');
+            $field['group'][$index]['fields'] = $this->prepare( $repeater_fields['fields'], [ 'is_repeater' => true, 'repeater_name' => $field['name'], 'repeater_row_id' => $field['row_id'], 'index' => $index ] );
+          }
+
+          //var_dump($field);
+
+          if(empty($field['group'])) {
+            $field['group_class'] = $field['group_class'] . ' d-none';
+          }
+
           break;
         case 'group' :
-          $field['group'] = $this->prepare( $field['group'], [ 'is_group' => true, 'group_name' => $field['name'], 'group_row_id' => $field['row_id'] ] );
+          if($is_repeater) {
+            $field['group'] = $this->prepare( $field['group'], $params );
+            if($field['template']) {
+              $field['template'] = $this->prepare( $field['template'], $params );
+            }
+          } else {
+            $field['group'] = $this->prepare( $field['group'], [ 'is_group' => true, 'group_name' => $field['name'], 'group_row_id' => $field['row_id']  ] );
+          }
+
           break;
       }
 
 
       if ( $is_group ) {
-        $field['name'] = '_treweler_' . $params['group_name'] . '[' . $field['name'] . ']';
+        $field_name_local = $field['name'];
+        $field['name'] = '_treweler_' . $params['group_name'] . '[' . $field_name_local . ']';
+        if ( $field['type'] === 'image' ) {
+          $field['name_url'] = '_treweler_' . $params['group_name'] . '[' . $field_name_local . '_url]';
+        } elseif($field['type'] === 'repeater') {
+          $field['name'] = '_treweler_' . $field_name_local . '[]';
+        }
+      } elseif($is_repeater) {
+        $field_name_local = $field['name'];
+        $field['name'] = '_treweler_' . $params['repeater_name'] . '['.$params['index'].']' . '[' . $field_name_local . ']';
+        if ( $field['type'] === 'image' ) {
+          $field['name_url'] = '_treweler_' . $params['repeater_name'] . '['.$params['index'].']' . '[' . $field_name_local . '_url]';
+        }
       } else {
-        $field['name'] = '_treweler_' . $field['name'];
+        $field_name_local = $field['name'];
+        $field['name'] = '_treweler_' .$field_name_local;
+        if ( $field['type'] === 'image' ) {
+          $field['name_url'] ='_treweler_' .$field_name_local . '_url';
+        }
       }
 
       if ( $is_group ) {
         $id = sanitize_html_class( $params['group_row_id'] . '_' . $field['row_id'] );
+      }  elseif($is_repeater) {
+        $id = sanitize_html_class( $params['repeater_name'] . '_' . '['.$params['index'].']' . '_' .  $field['row_id'] );
       } else {
         $id = sanitize_html_class( $field['row_id'] );
       }
@@ -419,6 +498,7 @@ abstract class TWER_Meta_Boxes {
 
       $tr_class = [ 'twer-tr-toggle' ];
       $tr_atts = [];
+
       if ( isset( $field['toggle_row'] ) ) {
         $tr_class[] = 'js-twer-tr-toggle';
 
@@ -456,15 +536,21 @@ abstract class TWER_Meta_Boxes {
       }
 
 
+      if(!empty($field['name_disable'])) {
+        $field['name'] = 'name_disable';
+      }
+
       $field = wp_parse_args( $field, [
         'tab'            => '',
         'append'         => '',
         'atts'           => [],
+        'name_disable'  => false,
         'row_id'         => 'field-row-id',
         'row_class'      => 'twer-row js-twer-row',
-        'group_class'    => 'form-group col col-220',
+        'group_class'    => 'form-group col col-500',
+		    'group_atts' => [],
         'class'          => 'form-control form-control-sm',
-        'checkbox_class' => 'twer-switcher',
+        'checkbox_class' => 'twer-switcher js-twer-switcher',
         'option_disabled' => null,
         'option_hidden' => null,
         'help'           => '',
@@ -481,7 +567,7 @@ abstract class TWER_Meta_Boxes {
         'custom_colors'     => $this->colorpicker_custom_colors,
 
         'label_image_remove' => esc_html__( 'Remove', 'treweler' ),
-        'label_image_change' => esc_html__( 'Change image', 'treweler' ),
+        'label_image_change' => esc_html__( 'Change Image', 'treweler' ),
         'label_image_add'    => esc_html__( 'Select Image', 'treweler' ),
         'gallery_images'     => [],
 

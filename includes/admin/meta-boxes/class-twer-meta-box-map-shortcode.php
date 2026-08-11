@@ -47,7 +47,7 @@ class TWER_Meta_Box_Map_Shortcode extends TWER_Meta_Boxes {
             'name'         => 'fullwidth',
             'group_class'  => 'form-group col-12',
             'style'        => 'default',
-            'label_inline' => esc_html__( 'Fullwidth Map', 'treweler' ),
+            'label_inline' => esc_html__( 'Fullwidth map', 'treweler' ),
             'checked'      => false
           ],
           [
@@ -57,6 +57,25 @@ class TWER_Meta_Box_Map_Shortcode extends TWER_Meta_Boxes {
             'group_class'  => 'form-group col-12',
             'label_inline' => esc_html__( 'Disable scroll zoom', 'treweler' ),
             'checked'      => false
+          ],
+          [
+            'type'         => 'checkbox',
+            'style'        => 'default',
+            'name'         => 'zoombygesture',
+            'group_class'  => 'form-group col-12',
+            'label_inline' => esc_html__( 'Zoom by gesture', 'treweler' ),
+            'checked'      => false
+          ],
+          [
+            'type'        => 'select',
+            'name'        => 'zoombygesture_type',
+            'group_class' => 'form-group col-12 d-none js-zoombygesture-type-toggle',
+            'options'     => [
+              'all'  => esc_html__( 'All Devices', 'treweler' ),
+              'touch' => esc_html__( 'Touch devices', 'treweler' ),
+              'not-touch' => esc_html__( 'Not touch devices', 'treweler' ),
+            ],
+            'selected'    => 'all'
           ],
           [
             'type'        => 'number',
@@ -178,7 +197,7 @@ class TWER_Meta_Box_Map_Shortcode extends TWER_Meta_Boxes {
         'name'  => 'message',
         'label' => '',
         'style' => 'style="padding-top:13px;padding-bottom:17px;"',
-        'value' => esc_html__( 'Use the page settings to add a fullscreen map.', 'treweler' )
+        'value' => esc_html__( 'Use the page settings to enable and display a fullscreen map.', 'treweler' )
       ],
 
     ];
