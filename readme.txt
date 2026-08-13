@@ -3,9 +3,9 @@ Contributors: aisconverse
 Donate link: https://treweler.com/
 Tags: map, mapbox, interactive map, map markers, routes
 Requires at least: 5.7
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.03
+Stable tag: 1.03.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -94,6 +94,10 @@ You can display a map as a full-screen WordPress page or place it in your conten
 10. Route appearance and color settings.
 
 == Changelog ==
+= 1.03.1 - 2026-08-13 =
+* Fixed - Minor fixes and improvements.
+* Improved - Compatibility with WordPress 7.1.
+
 = 1.03 - 2026-08-11 =
 * Updated - Free version based on the current Treweler Pro codebase.
 * Updated - Mapbox GL JS 3.17.0 version support.
@@ -131,5 +135,5 @@ You can display a map as a full-screen WordPress page or place it in your conten
 * Initial release
 
 == Upgrade Notice ==
-= 1.03 =
-Please update to 1.03 for the latest compatibility, interface and stability improvements.
+= 1.03.1 =
+Please update to 1.03.1 for improved Free editor stability and WordPress 7.1 compatibility.

@@ -103,8 +103,10 @@ class TWER_Admin_Meta_Boxes {
         // Marker CPT metaboxes
         add_meta_box( 'treweler_map_marker_settings_controls-meta', esc_html__( 'Marker Settings', 'treweler' ),
           'TWER_Meta_Box_Marker_Settings::output', 'marker', 'side', 'core' );
-        add_meta_box( 'treweler_map_marker_primary_category-meta', esc_html__( 'Primary Category', 'treweler' ),
-          'TWER_Meta_Box_Marker_Primary_Category::output', 'marker', 'side', 'core' );
+        if ( ! TWER_IS_FREE ) {
+          add_meta_box( 'treweler_map_marker_primary_category-meta', esc_html__( 'Primary Category', 'treweler' ),
+            'TWER_Meta_Box_Marker_Primary_Category::output', 'marker', 'side', 'core' );
+        }
         add_meta_box( 'treweler_marker_details', esc_html__( 'Marker Details', 'treweler' ),
           'TWER_Meta_Box_Marker_Details::output', 'marker', 'normal', 'default' );
       }
