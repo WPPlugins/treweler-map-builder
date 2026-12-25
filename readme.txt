@@ -3,9 +3,9 @@ Contributors: aisconverse
 Donate link: https://treweler.com/
 Tags: map, mapbox, interactive map, map markers, routes
 Requires at least: 5.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.03.1
+Stable tag: 1.03.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -94,6 +94,9 @@ You can display a map as a full-screen WordPress page or place it in your conten
 10. Route appearance and color settings.
 
 == Changelog ==
+= 1.03.2 - 2026-09-28 =
+* Minor fixes and improvements.
+
 = 1.03.1 - 2026-08-13 =
 * Fixed - Minor fixes and improvements.
 * Improved - Compatibility with WordPress 7.1.

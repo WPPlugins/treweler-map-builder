@@ -3474,11 +3474,13 @@ function twer_get_routes_features( int $map_id ) {
 			if ( $route['routeProfile'] != 'no' && trim( $route['routeGPX'] ) == '' && ! empty( $route['routeCoords'] && ! empty( $route['routeProfile'] ) ) ) {
 
 
-				$url_route = 'https://api.mapbox.com/directions/v5/mapbox/' . $route['routeProfile'] . '/' . $route['routeCoords'] . '?geometries=geojson&overview=full&access_token=pk.eyJ1IjoiYWw1ZHkiLCJhIjoiY2w4YTJhaXk4MDBueTNvbzdkZ2cxbDJjbCJ9.-igHnoIAUa8spUuQG4P5eQ';
+				$url_route = 'https://api.mapbox.com/directions/v5/mapbox/' . $route['routeProfile'] . '/' . $route['routeCoords'] . '?geometries=geojson&overview=full&access_token=' . rawurlencode( $api_key );
 
 
 				$response = wp_remote_get( $url_route, [
-					'sslverify' => false,
+					'headers' => [
+						'Referer' => home_url( '/' ),
+					],
 				] );
 
 				$body      = wp_remote_retrieve_body( $response );
@@ -3563,9 +3565,7 @@ function twer_get_routes_features( int $map_id ) {
 				} else {
 
 
-					$response = wp_remote_get( $route['routeGPX'], [
-						'sslverify' => false,
-					] );
+					$response = wp_remote_get( $route['routeGPX'] );
 
 					$body = wp_remote_retrieve_body( $response );
 

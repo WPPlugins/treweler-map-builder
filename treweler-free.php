@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Treweler Map Builder
  * Description: Create interactive, customizable maps using the full power of the Mapbox mapping platform.
- * Version: 1.03.1
+ * Version: 1.03.2
  * Author: Aisconverse
  * Plugin URI: https://treweler.com/
  * Author URI: https://aisconverse.com/
@@ -12,7 +12,7 @@
  * Domain Path: /languages/
  * Requires at least: 5.7
  * Requires PHP: 7.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  *
  * @package Treweler
  */
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 @ini_set('memory_limit', '4000M');
 
 if ( ! defined( 'TWER_VERSION' ) ) {
-  define( 'TWER_VERSION', '1.03.1' );
+  define( 'TWER_VERSION', '1.03.2' );
 }
 
 if ( ! defined( 'TWER_PLUGIN_FILE' ) ) {
